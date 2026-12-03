@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"required","details":{"text":"FHIR R4 Encounter requires class."},"diagnostics":"Confirm the encounter setting and populate the class Coding.","expression":["Bundle.entry[20].resource"]}]}

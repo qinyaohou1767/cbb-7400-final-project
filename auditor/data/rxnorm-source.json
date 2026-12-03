@@ -1,0 +1,16 @@
+{
+  "dataset": "NLM RxNorm RxCUIs (current and historical concepts)",
+  "version": "02-Nov-2026",
+  "apiVersion": "3.1.358",
+  "source_url": "https://rxnav.nlm.nih.gov/REST/allstatus.json?status=ALL",
+  "version_url": "https://rxnav.nlm.nih.gov/REST/version.json",
+  "terms": "https://lhncbc.nlm.nih.gov/RxNav/TermsofService.html",
+  "attribution": "Uses publicly available data from the U.S. National Library of Medicine, NIH, HHS. NLM assumes no responsibility for this product and does not endorse it.",
+  "source_response_sha256": "6b6f5e6da02200cb8587d8bc3514cf8cabebcb8bbe9064258946ab4059ff6fc4",
+  "snapshot_sha256": "898cdf9fb44299d598e8e6bf164ae52eb88af059a4800cc3b71920a2c59be3fc",
+  "unique_rxcui_count": 810968,
+  "injection_control": {
+    "code": "999999999",
+    "nlm_history_status": "UNKNOWN"
+  }
+}

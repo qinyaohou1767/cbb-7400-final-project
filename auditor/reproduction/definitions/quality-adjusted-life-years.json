@@ -1,0 +1,49 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "quality-adjusted-life-years",
+  "url": "http://synthetichealth.github.io/synthea/quality-adjusted-life-years",
+  "name": "SyntheaQualityAdjustedLifeYears",
+  "status": "active",
+  "description": "Local R4 validation definition derived from the Synthea 0857400 exporter.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "Patient"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension"
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "max": "0"
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://synthetichealth.github.io/synthea/quality-adjusted-life-years"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      }
+    ]
+  }
+}

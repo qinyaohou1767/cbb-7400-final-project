@@ -1,0 +1,5415 @@
+{
+  "experiment": 8,
+  "split": "development",
+  "inputs": {
+    "source_hashes": {
+      "evaluate_experiment_7.py": "0fb44bae3ed3d50ddd8e228d49cb8b9c1356716455455c9720e7ab572e87bf2b",
+      "evaluate.py": "031a2ed656bebf05999a4b6fd72460151e174b78a40cecfbd3deb0dc5b7246fa",
+      "fhir_auditor.py": "100df9918b48d4565e97ab96c866faefa43827918c8d0da4cdfe0ccd51c7e7f4",
+      "rxnorm-rxcuis.txt.gz": "898cdf9fb44299d598e8e6bf164ae52eb88af059a4800cc3b71920a2c59be3fc",
+      "rxnorm-source.json": "e2236f0de980d789e8d44dacf058d4ae5e20b74c426e2859780c8473cd6cb2d4",
+      "fhir_repair.py": "37d562fe50eb1445b0c273944a832e273a8936ec5248a77f338fa35e31424a2e",
+      "evaluate_experiment_8.py": "9c7094ff92d6fce782c4221c5d1cfe5b6cee79841c1bc3c6f7ad35eb40d9d6e3",
+      "test_fhir_repair.py": "dd8928b4d4defd0156b88a15aeacaf957b3f1fec8e3bb792f4b04b52dce23b79"
+    },
+    "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19",
+    "archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+    "label_sha256": {
+      "development_cases.jsonl": "95fcef369f02abf3ad6c7f9d5e823740e78cb22a2c26fa7ad91c3acf83ab6b07",
+      "experiment-7/development-cases.jsonl": "d3904be7ad08c397ccbeb233bc60bf806cffa47d23cae0ed3e9d2a5791b2447f"
+    }
+  },
+  "validator": {
+    "release": "https://github.com/gofhir/validator/releases/tag/v2.2.0",
+    "release_archive_sha256": "0fa3e0ff94330c7bf099ea13b6a7c2f7c0dc3f8b334246c6f5d0a562ad2ebcab",
+    "binary_sha256": "2a3719a4c190522724c672ad2759b588d067087720c682a6ad9aa0d0ce14257c",
+    "version_banner": "gofhir-validator v0.1.0",
+    "flags": [
+      "-version",
+      "4.0.1",
+      "-tx",
+      "n/a",
+      "-no-download",
+      "-output",
+      "json"
+    ],
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "full_bundle_pass": "The independent FHIR R4 validator reports no errors or fatal issues.",
+    "target_reference_pass": "At the exact Observation.subject path, no error, fatal issue or not-found warning is emitted by the independent validator."
+  },
+  "scoring": {
+    "coverage": "Attempted variants / all injected variants.",
+    "exact_repair_rate": "Attempts restoring the entire parsed original / attempted variants.",
+    "unchanged_variants": "One validator run is reused for both stages if the Bundle is identical."
+  },
+  "original_bundle_count": 20,
+  "paired_original_count": 17,
+  "original_controls_with_repair_activity": [],
+  "overall": {
+    "coverage": {
+      "numerator": 5,
+      "denominator": 50,
+      "rate": 0.1
+    },
+    "exact_repair_rate": {
+      "numerator": 5,
+      "denominator": 5,
+      "rate": 1.0
+    },
+    "abstained": 45,
+    "failed": 0,
+    "incorrect": 0,
+    "full_bundle_validation_pass_rate": {
+      "before": {
+        "numerator": 0,
+        "denominator": 50,
+        "rate": 0.0
+      },
+      "after": {
+        "numerator": 0,
+        "denominator": 50,
+        "rate": 0.0
+      }
+    },
+    "full_bundle_validation_pass_rate_among_attempts": {
+      "before": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "after": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      }
+    },
+    "target_reference_validation_pass_rate": {
+      "before": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "after": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    }
+  },
+  "per_category": {
+    "broken_medication_reference": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "broken_patient_reference": {
+      "coverage": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "exact_repair_rate": {
+        "numerator": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "abstained": 0,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        }
+      }
+    },
+    "incompatible_observation_unit": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "invalid_observation_status": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "missing_encounter_class": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "missing_encounter_status": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "missing_medication_rxnorm": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "reversed_encounter_period": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "unknown_medication_rxcui": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    },
+    "wrong_medication_reference_target": {
+      "coverage": {
+        "numerator": 0,
+        "denominator": 5,
+        "rate": 0.0
+      },
+      "exact_repair_rate": {
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null
+      },
+      "abstained": 5,
+      "failed": 0,
+      "incorrect": 0,
+      "full_bundle_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      },
+      "full_bundle_validation_pass_rate_among_attempts": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "target_reference_validation_pass_rate": {
+        "before": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "after": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    }
+  },
+  "failures": [],
+  "incorrect_repairs": [],
+  "case_results": [
+    {
+      "case_id": "development-01-reference",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "broken_patient_reference",
+      "json_pointer": "/entry/351/resource/subject/reference",
+      "resource": {
+        "entry_index": 351,
+        "resource_id": "2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "loinc_code": "2339-0",
+        "value": 74.12,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2025-12-09T15:28:43+00:00",
+        "subject_reference": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/351/resource/subject/reference",
+          "before": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7",
+          "value": "urn:uuid:c817f66c-71a9-51aa-8372-357819a24d41"
+        }
+      ],
+      "attempted": true,
+      "bundle_changed": true,
+      "exact": true,
+      "applied": [
+        {
+          "category": "broken_patient_reference",
+          "json_pointer": "/entry/351/resource/subject/reference",
+          "before": "urn:uuid:c817f66c-71a9-51aa-8372-357819a24d41",
+          "value": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7",
+          "evidence": [
+            "/entry/341/resource/subject/reference",
+            "/entry/377/resource/subject/reference"
+          ]
+        }
+      ],
+      "failed": [],
+      "declined": [],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": false,
+        "before": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2217,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": false,
+          "target_reference_issues": [
+            {
+              "severity": "warning",
+              "code": "not-found",
+              "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:c817f66c-71a9-51aa-8372-357819a24d41",
+              "expression": [
+                "Bundle.entry[351].resource.subject"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": true,
+          "target_reference_issues": []
+        }
+      }
+    },
+    {
+      "case_id": "development-01-status",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "invalid_observation_status",
+      "json_pointer": "/entry/351/resource/status",
+      "resource": {
+        "entry_index": 351,
+        "resource_id": "2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "loinc_code": "2339-0",
+        "value": 74.12,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2025-12-09T15:28:43+00:00",
+        "subject_reference": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/351/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "invalid_observation_status",
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+            "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+            "json_pointer": "/entry/351/resource/status",
+            "expression": "Bundle.entry[351].resource.status",
+            "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+            "review_action": "Confirm the correct status in the source system."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-01-unit",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "incompatible_observation_unit",
+      "json_pointer": "/entry/351/resource/valueQuantity/code",
+      "resource": {
+        "entry_index": 351,
+        "resource_id": "2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+        "loinc_code": "2339-0",
+        "value": 74.12,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2025-12-09T15:28:43+00:00",
+        "subject_reference": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/351/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/351/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "incompatible_observation_unit",
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality",
+            "resource_id": "2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+            "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+            "json_pointer": "/entry/351/resource/valueQuantity/code",
+            "expression": "Bundle.entry[351].resource.value.code",
+            "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+            "review_action": "Check the original result and its unit before correcting the coding or the number."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-02-reference",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "category": "broken_patient_reference",
+      "json_pointer": "/entry/218/resource/subject/reference",
+      "resource": {
+        "entry_index": 218,
+        "resource_id": "c0e3a655-c836-082c-2458-86e2d27f9287",
+        "full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+        "loinc_code": "2339-0",
+        "value": 72.49,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2020-01-17T10:34:49+00:00",
+        "subject_reference": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/218/resource/subject/reference",
+          "before": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197",
+          "value": "urn:uuid:ea0ddac5-46b3-547b-89ca-bc53ddf2ced0"
+        }
+      ],
+      "attempted": true,
+      "bundle_changed": true,
+      "exact": true,
+      "applied": [
+        {
+          "category": "broken_patient_reference",
+          "json_pointer": "/entry/218/resource/subject/reference",
+          "before": "urn:uuid:ea0ddac5-46b3-547b-89ca-bc53ddf2ced0",
+          "value": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197",
+          "evidence": [
+            "/entry/208/resource/subject/reference",
+            "/entry/245/resource/subject/reference"
+          ]
+        }
+      ],
+      "failed": [],
+      "declined": [],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": false,
+        "before": {
+          "valid": false,
+          "errors": 679,
+          "warnings": 3455,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": false,
+          "target_reference_issues": [
+            {
+              "severity": "warning",
+              "code": "not-found",
+              "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:ea0ddac5-46b3-547b-89ca-bc53ddf2ced0",
+              "expression": [
+                "Bundle.entry[218].resource.subject"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 679,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": true,
+          "target_reference_issues": []
+        }
+      }
+    },
+    {
+      "case_id": "development-02-status",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "category": "invalid_observation_status",
+      "json_pointer": "/entry/218/resource/status",
+      "resource": {
+        "entry_index": 218,
+        "resource_id": "c0e3a655-c836-082c-2458-86e2d27f9287",
+        "full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+        "loinc_code": "2339-0",
+        "value": 72.49,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2020-01-17T10:34:49+00:00",
+        "subject_reference": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/218/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "invalid_observation_status",
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "c0e3a655-c836-082c-2458-86e2d27f9287",
+            "resource_full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+            "json_pointer": "/entry/218/resource/status",
+            "expression": "Bundle.entry[218].resource.status",
+            "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+            "review_action": "Confirm the correct status in the source system."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-02-unit",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "category": "incompatible_observation_unit",
+      "json_pointer": "/entry/218/resource/valueQuantity/code",
+      "resource": {
+        "entry_index": 218,
+        "resource_id": "c0e3a655-c836-082c-2458-86e2d27f9287",
+        "full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+        "loinc_code": "2339-0",
+        "value": 72.49,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2020-01-17T10:34:49+00:00",
+        "subject_reference": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/218/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/218/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "incompatible_observation_unit",
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality",
+            "resource_id": "c0e3a655-c836-082c-2458-86e2d27f9287",
+            "resource_full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+            "json_pointer": "/entry/218/resource/valueQuantity/code",
+            "expression": "Bundle.entry[218].resource.value.code",
+            "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+            "review_action": "Check the original result and its unit before correcting the coding or the number."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 679,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 679,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|d1c4bba3-64cf-3e78-ab34-7692d5c31d0d'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-03-reference",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "category": "broken_patient_reference",
+      "json_pointer": "/entry/468/resource/subject/reference",
+      "resource": {
+        "entry_index": 468,
+        "resource_id": "bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "loinc_code": "2339-0",
+        "value": 88.39,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2022-12-23T00:38:29+00:00",
+        "subject_reference": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/subject/reference",
+          "before": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+          "value": "urn:uuid:87e10c02-3df6-5e09-b604-52f4f2712db8"
+        }
+      ],
+      "attempted": true,
+      "bundle_changed": true,
+      "exact": true,
+      "applied": [
+        {
+          "category": "broken_patient_reference",
+          "json_pointer": "/entry/468/resource/subject/reference",
+          "before": "urn:uuid:87e10c02-3df6-5e09-b604-52f4f2712db8",
+          "value": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+          "evidence": [
+            "/entry/455/resource/subject/reference",
+            "/entry/493/resource/subject/reference"
+          ]
+        }
+      ],
+      "failed": [],
+      "declined": [],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": false,
+        "before": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4429,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": false,
+          "target_reference_issues": [
+            {
+              "severity": "warning",
+              "code": "not-found",
+              "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:87e10c02-3df6-5e09-b604-52f4f2712db8",
+              "expression": [
+                "Bundle.entry[468].resource.subject"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": true,
+          "target_reference_issues": []
+        }
+      }
+    },
+    {
+      "case_id": "development-03-status",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "category": "invalid_observation_status",
+      "json_pointer": "/entry/468/resource/status",
+      "resource": {
+        "entry_index": 468,
+        "resource_id": "bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "loinc_code": "2339-0",
+        "value": 88.39,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2022-12-23T00:38:29+00:00",
+        "subject_reference": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "invalid_observation_status",
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+            "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+            "json_pointer": "/entry/468/resource/status",
+            "expression": "Bundle.entry[468].resource.status",
+            "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+            "review_action": "Confirm the correct status in the source system."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 935,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 935,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-03-unit",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "category": "incompatible_observation_unit",
+      "json_pointer": "/entry/468/resource/valueQuantity/code",
+      "resource": {
+        "entry_index": 468,
+        "resource_id": "bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+        "loinc_code": "2339-0",
+        "value": 88.39,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2022-12-23T00:38:29+00:00",
+        "subject_reference": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "incompatible_observation_unit",
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality",
+            "resource_id": "bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+            "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+            "json_pointer": "/entry/468/resource/valueQuantity/code",
+            "expression": "Bundle.entry[468].resource.value.code",
+            "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+            "review_action": "Check the original result and its unit before correcting the coding or the number."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-04-reference",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "category": "broken_patient_reference",
+      "json_pointer": "/entry/211/resource/subject/reference",
+      "resource": {
+        "entry_index": 211,
+        "resource_id": "d3af5aa4-993f-0889-231b-6f13495d5230",
+        "full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+        "loinc_code": "2339-0",
+        "value": 83.03,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2018-04-15T09:01:01+00:00",
+        "subject_reference": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/211/resource/subject/reference",
+          "before": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c",
+          "value": "urn:uuid:80560270-d1bb-5fe3-9ebb-7518bfc711ad"
+        }
+      ],
+      "attempted": true,
+      "bundle_changed": true,
+      "exact": true,
+      "applied": [
+        {
+          "category": "broken_patient_reference",
+          "json_pointer": "/entry/211/resource/subject/reference",
+          "before": "urn:uuid:80560270-d1bb-5fe3-9ebb-7518bfc711ad",
+          "value": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c",
+          "evidence": [
+            "/entry/201/resource/subject/reference",
+            "/entry/237/resource/subject/reference"
+          ]
+        }
+      ],
+      "failed": [],
+      "declined": [],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": false,
+        "before": {
+          "valid": false,
+          "errors": 1710,
+          "warnings": 7617,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": false,
+          "target_reference_issues": [
+            {
+              "severity": "warning",
+              "code": "not-found",
+              "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:80560270-d1bb-5fe3-9ebb-7518bfc711ad",
+              "expression": [
+                "Bundle.entry[211].resource.subject"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1710,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": true,
+          "target_reference_issues": []
+        }
+      }
+    },
+    {
+      "case_id": "development-04-status",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "category": "invalid_observation_status",
+      "json_pointer": "/entry/211/resource/status",
+      "resource": {
+        "entry_index": 211,
+        "resource_id": "d3af5aa4-993f-0889-231b-6f13495d5230",
+        "full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+        "loinc_code": "2339-0",
+        "value": 83.03,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2018-04-15T09:01:01+00:00",
+        "subject_reference": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/211/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "invalid_observation_status",
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "d3af5aa4-993f-0889-231b-6f13495d5230",
+            "resource_full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+            "json_pointer": "/entry/211/resource/status",
+            "expression": "Bundle.entry[211].resource.status",
+            "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+            "review_action": "Confirm the correct status in the source system."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1711,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1711,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-04-unit",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "category": "incompatible_observation_unit",
+      "json_pointer": "/entry/211/resource/valueQuantity/code",
+      "resource": {
+        "entry_index": 211,
+        "resource_id": "d3af5aa4-993f-0889-231b-6f13495d5230",
+        "full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+        "loinc_code": "2339-0",
+        "value": 83.03,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2018-04-15T09:01:01+00:00",
+        "subject_reference": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/211/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/211/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "incompatible_observation_unit",
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality",
+            "resource_id": "d3af5aa4-993f-0889-231b-6f13495d5230",
+            "resource_full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+            "json_pointer": "/entry/211/resource/valueQuantity/code",
+            "expression": "Bundle.entry[211].resource.value.code",
+            "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+            "review_action": "Check the original result and its unit before correcting the coding or the number."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1710,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1710,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|89c228b8-12e8-3436-9c1a-2bed9ee524d2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-05-reference",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "category": "broken_patient_reference",
+      "json_pointer": "/entry/607/resource/subject/reference",
+      "resource": {
+        "entry_index": 607,
+        "resource_id": "50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "loinc_code": "2339-0",
+        "value": 74.11,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2023-05-06T23:55:58+00:00",
+        "subject_reference": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/607/resource/subject/reference",
+          "before": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c",
+          "value": "urn:uuid:29012ab5-f7fd-5017-8abb-67f54c01ad95"
+        }
+      ],
+      "attempted": true,
+      "bundle_changed": true,
+      "exact": true,
+      "applied": [
+        {
+          "category": "broken_patient_reference",
+          "json_pointer": "/entry/607/resource/subject/reference",
+          "before": "urn:uuid:29012ab5-f7fd-5017-8abb-67f54c01ad95",
+          "value": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c",
+          "evidence": [
+            "/entry/593/resource/subject/reference",
+            "/entry/633/resource/subject/reference"
+          ]
+        }
+      ],
+      "failed": [],
+      "declined": [],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": false,
+        "before": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4953,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": false,
+          "target_reference_issues": [
+            {
+              "severity": "warning",
+              "code": "not-found",
+              "diagnostics": "URN reference is not locally contained within the bundle urn:uuid:29012ab5-f7fd-5017-8abb-67f54c01ad95",
+              "expression": [
+                "Bundle.entry[607].resource.subject"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ],
+          "target_reference_valid": true,
+          "target_reference_issues": []
+        }
+      }
+    },
+    {
+      "case_id": "development-05-status",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "category": "invalid_observation_status",
+      "json_pointer": "/entry/607/resource/status",
+      "resource": {
+        "entry_index": 607,
+        "resource_id": "50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "loinc_code": "2339-0",
+        "value": 74.11,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2023-05-06T23:55:58+00:00",
+        "subject_reference": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/607/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "invalid_observation_status",
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+            "resource_full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+            "json_pointer": "/entry/607/resource/status",
+            "expression": "Bundle.entry[607].resource.status",
+            "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+            "review_action": "Confirm the correct status in the source system."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1335,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1335,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-05-unit",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "category": "incompatible_observation_unit",
+      "json_pointer": "/entry/607/resource/valueQuantity/code",
+      "resource": {
+        "entry_index": 607,
+        "resource_id": "50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+        "loinc_code": "2339-0",
+        "value": 74.11,
+        "unit": "mg/dL",
+        "status": "final",
+        "effective_datetime": "2023-05-06T23:55:58+00:00",
+        "subject_reference": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/607/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/607/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "incompatible_observation_unit",
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality",
+            "resource_id": "50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+            "resource_full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+            "json_pointer": "/entry/607/resource/valueQuantity/code",
+            "expression": "Bundle.entry[607].resource.value.code",
+            "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+            "review_action": "Check the original result and its unit before correcting the coding or the number."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-broken_medication_reference-01",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "category": "broken_medication_reference",
+      "json_pointer": "/entry/1540/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 1540,
+        "resource_type": "MedicationRequest",
+        "resource_id": "bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+        "full_url": "urn:uuid:bdadb212-4430-51dc-8221-9b3bd2dfcbf2"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/1540/resource/medicationReference/reference",
+          "before": "urn:uuid:584e1089-052f-ab27-a071-9c9999c381f1",
+          "value": "urn:uuid:9195d104-7b6f-5506-ade8-a7ccebec0716"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "broken_medication_reference",
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity",
+            "resource_id": "bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+            "resource_full_url": "urn:uuid:bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+            "json_pointer": "/entry/1540/resource/medicationReference/reference",
+            "expression": "Bundle.entry[1540].resource.medication.reference",
+            "explanation": "No Bundle entry matches 'urn:uuid:9195d104-7b6f-5506-ade8-a7ccebec0716'.",
+            "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 2635,
+          "warnings": 10334,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|7dda23a6-ca59-3027-9c30-0feed6c626ea'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 2635,
+          "warnings": 10334,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|7dda23a6-ca59-3027-9c30-0feed6c626ea'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-broken_medication_reference-02",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "category": "broken_medication_reference",
+      "json_pointer": "/entry/204/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 204,
+        "resource_type": "MedicationRequest",
+        "resource_id": "bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+        "full_url": "urn:uuid:bbd222f5-64c8-c53d-1c63-54c1949f6bc6"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/204/resource/medicationReference/reference",
+          "before": "urn:uuid:0ad99c41-8708-75e7-fd63-31523e823efe",
+          "value": "urn:uuid:62a135cf-0037-52c0-8273-0667b9be2506"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "broken_medication_reference",
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity",
+            "resource_id": "bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+            "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+            "json_pointer": "/entry/204/resource/medicationReference/reference",
+            "expression": "Bundle.entry[204].resource.medication.reference",
+            "explanation": "No Bundle entry matches 'urn:uuid:62a135cf-0037-52c0-8273-0667b9be2506'.",
+            "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4429,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 934,
+          "warnings": 4429,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|adb59f43-8edb-38cf-b801-d02261e4de05'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-broken_medication_reference-03",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "category": "broken_medication_reference",
+      "json_pointer": "/entry/423/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 423,
+        "resource_type": "MedicationRequest",
+        "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/423/resource/medicationReference/reference",
+          "before": "urn:uuid:49a20788-b48f-fa40-1eeb-ce34a030d727",
+          "value": "urn:uuid:996c3852-6335-536e-af48-acaa8ce2d8e4"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "broken_medication_reference",
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity",
+            "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+            "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+            "json_pointer": "/entry/423/resource/medicationReference/reference",
+            "expression": "Bundle.entry[423].resource.medication.reference",
+            "explanation": "No Bundle entry matches 'urn:uuid:996c3852-6335-536e-af48-acaa8ce2d8e4'.",
+            "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 797,
+          "warnings": 3226,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 797,
+          "warnings": 3226,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-broken_medication_reference-04",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "broken_medication_reference",
+      "json_pointer": "/entry/39/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 39,
+        "resource_type": "MedicationRequest",
+        "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/39/resource/medicationReference/reference",
+          "before": "urn:uuid:f8956b06-d3b6-d747-5c92-c7bbbdf5ac84",
+          "value": "urn:uuid:7f23d830-817c-51fe-8322-0402b5f1577c"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "broken_medication_reference",
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity",
+            "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+            "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+            "json_pointer": "/entry/39/resource/medicationReference/reference",
+            "expression": "Bundle.entry[39].resource.medication.reference",
+            "explanation": "No Bundle entry matches 'urn:uuid:7f23d830-817c-51fe-8322-0402b5f1577c'.",
+            "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2217,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 477,
+          "warnings": 2217,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-broken_medication_reference-05",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "category": "broken_medication_reference",
+      "json_pointer": "/entry/35/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 35,
+        "resource_type": "MedicationRequest",
+        "resource_id": "7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+        "full_url": "urn:uuid:7da13671-470c-f0ce-78e8-4bc05d9e4dc6"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/35/resource/medicationReference/reference",
+          "before": "urn:uuid:30374695-4d81-e017-6029-b6e126ded83f",
+          "value": "urn:uuid:a81bbe3b-8e2e-569d-baff-d6224bf5ba1f"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "broken_medication_reference",
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity",
+            "resource_id": "7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+            "resource_full_url": "urn:uuid:7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+            "json_pointer": "/entry/35/resource/medicationReference/reference",
+            "expression": "Bundle.entry[35].resource.medication.reference",
+            "explanation": "No Bundle entry matches 'urn:uuid:a81bbe3b-8e2e-569d-baff-d6224bf5ba1f'.",
+            "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 637,
+          "warnings": 2535,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|8647538e-64a8-3c20-aaa9-fa9351f6390c'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 637,
+          "warnings": 2535,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|8647538e-64a8-3c20-aaa9-fa9351f6390c'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_class-01",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "category": "missing_encounter_class",
+      "json_pointer": "/entry/1601/resource/class",
+      "resource": {
+        "entry_index": 1601,
+        "resource_type": "Encounter",
+        "resource_id": "d3af5aa4-993f-0889-98fa-ea6d38563c81",
+        "full_url": "urn:uuid:d3af5aa4-993f-0889-98fa-ea6d38563c81"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/1601/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_class",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "d3af5aa4-993f-0889-98fa-ea6d38563c81",
+            "resource_full_url": "urn:uuid:d3af5aa4-993f-0889-98fa-ea6d38563c81",
+            "json_pointer": "/entry/1601/resource/class",
+            "expression": "Bundle.entry[1601].resource",
+            "explanation": "FHIR R4 Encounter requires class.",
+            "review_action": "Confirm the encounter setting and populate the class Coding."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1711,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[1601].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[1601].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1711,
+          "warnings": 7616,
+          "info": 52,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[1601].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[1601].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996793'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_class-02",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "category": "missing_encounter_class",
+      "json_pointer": "/entry/607/resource/class",
+      "resource": {
+        "entry_index": 607,
+        "resource_type": "Encounter",
+        "resource_id": "56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+        "full_url": "urn:uuid:56c72bfc-f95b-a94f-dc03-efb3f85c354f"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/607/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP"
+          }
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_class",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+            "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+            "json_pointer": "/entry/607/resource/class",
+            "expression": "Bundle.entry[607].resource",
+            "explanation": "FHIR R4 Encounter requires class.",
+            "review_action": "Confirm the encounter setting and populate the class Coding."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 798,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[607].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[607].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 798,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[607].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[607].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_class-03",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "category": "missing_encounter_class",
+      "json_pointer": "/entry/292/resource/class",
+      "resource": {
+        "entry_index": 292,
+        "resource_type": "Encounter",
+        "resource_id": "7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+        "full_url": "urn:uuid:7da13671-470c-f0ce-7cf2-bf30bb7ac7b6"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/292/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_class",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+            "resource_full_url": "urn:uuid:7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+            "json_pointer": "/entry/292/resource/class",
+            "expression": "Bundle.entry[292].resource",
+            "explanation": "FHIR R4 Encounter requires class.",
+            "review_action": "Confirm the encounter setting and populate the class Coding."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 638,
+          "warnings": 2534,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[292].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[292].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 638,
+          "warnings": 2534,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[292].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[292].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_class-04",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "category": "missing_encounter_class",
+      "json_pointer": "/entry/20/resource/class",
+      "resource": {
+        "entry_index": 20,
+        "resource_type": "Encounter",
+        "resource_id": "e27945b6-1301-8368-497a-8c7e3793528d",
+        "full_url": "urn:uuid:e27945b6-1301-8368-497a-8c7e3793528d"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/20/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_class",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "e27945b6-1301-8368-497a-8c7e3793528d",
+            "resource_full_url": "urn:uuid:e27945b6-1301-8368-497a-8c7e3793528d",
+            "json_pointer": "/entry/20/resource/class",
+            "expression": "Bundle.entry[20].resource",
+            "explanation": "FHIR R4 Encounter requires class.",
+            "review_action": "Confirm the encounter setting and populate the class Coding."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 411,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[20].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[20].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 411,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[20].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[20].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_class-05",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "category": "missing_encounter_class",
+      "json_pointer": "/entry/700/resource/class",
+      "resource": {
+        "entry_index": 700,
+        "resource_type": "Encounter",
+        "resource_id": "c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+        "full_url": "urn:uuid:c0e3a655-c836-082c-33d3-4b32bfdc2ad6"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/700/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_class",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+            "resource_full_url": "urn:uuid:c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+            "json_pointer": "/entry/700/resource/class",
+            "expression": "Bundle.entry[700].resource",
+            "explanation": "FHIR R4 Encounter requires class.",
+            "review_action": "Confirm the encounter setting and populate the class Coding."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[700].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[700].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[700].resource.class' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[700].resource.class"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_status-01",
+      "patient_id": "a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "category": "missing_encounter_status",
+      "json_pointer": "/entry/379/resource/status",
+      "resource": {
+        "entry_index": 379,
+        "resource_type": "Encounter",
+        "resource_id": "a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+        "full_url": "urn:uuid:a5ddf80d-3a05-2ff6-16ee-83988b6c1671"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/379/resource/status",
+          "before": "finished"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_status",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+            "resource_full_url": "urn:uuid:a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+            "json_pointer": "/entry/379/resource/status",
+            "expression": "Bundle.entry[379].resource",
+            "explanation": "FHIR R4 Encounter requires status.",
+            "review_action": "Confirm and populate the encounter status from the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1425,
+          "warnings": 5132,
+          "info": 37,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[379].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[379].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999952499'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1425,
+          "warnings": 5132,
+          "info": 37,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[379].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[379].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999952499'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_status-02",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "category": "missing_encounter_status",
+      "json_pointer": "/entry/211/resource/status",
+      "resource": {
+        "entry_index": 211,
+        "resource_type": "Encounter",
+        "resource_id": "50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+        "full_url": "urn:uuid:50f91ad9-069e-341f-afd8-dfb9962f5ac2"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/211/resource/status",
+          "before": "finished"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_status",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+            "resource_full_url": "urn:uuid:50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+            "json_pointer": "/entry/211/resource/status",
+            "expression": "Bundle.entry[211].resource",
+            "explanation": "FHIR R4 Encounter requires status.",
+            "review_action": "Confirm and populate the encounter status from the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[211].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[211].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[211].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[211].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_status-03",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "category": "missing_encounter_status",
+      "json_pointer": "/entry/625/resource/status",
+      "resource": {
+        "entry_index": 625,
+        "resource_type": "Encounter",
+        "resource_id": "c0e3a655-c836-082c-ae01-f5d74fda554e",
+        "full_url": "urn:uuid:c0e3a655-c836-082c-ae01-f5d74fda554e"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/625/resource/status",
+          "before": "finished"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_status",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "c0e3a655-c836-082c-ae01-f5d74fda554e",
+            "resource_full_url": "urn:uuid:c0e3a655-c836-082c-ae01-f5d74fda554e",
+            "json_pointer": "/entry/625/resource/status",
+            "expression": "Bundle.entry[625].resource",
+            "explanation": "FHIR R4 Encounter requires status.",
+            "review_action": "Confirm and populate the encounter status from the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[625].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[625].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 680,
+          "warnings": 3454,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[625].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[625].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999978098'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_status-04",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "category": "missing_encounter_status",
+      "json_pointer": "/entry/367/resource/status",
+      "resource": {
+        "entry_index": 367,
+        "resource_type": "Encounter",
+        "resource_id": "e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+        "full_url": "urn:uuid:e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/367/resource/status",
+          "before": "finished"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_status",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+            "resource_full_url": "urn:uuid:e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+            "json_pointer": "/entry/367/resource/status",
+            "expression": "Bundle.entry[367].resource",
+            "explanation": "FHIR R4 Encounter requires status.",
+            "review_action": "Confirm and populate the encounter status from the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 852,
+          "warnings": 2868,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[367].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[367].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 852,
+          "warnings": 2868,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[367].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[367].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_encounter_status-05",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "category": "missing_encounter_status",
+      "json_pointer": "/entry/528/resource/status",
+      "resource": {
+        "entry_index": 528,
+        "resource_type": "Encounter",
+        "resource_id": "bdadb212-4430-51dc-e13d-943c65efb0ab",
+        "full_url": "urn:uuid:bdadb212-4430-51dc-e13d-943c65efb0ab"
+      },
+      "injected_edits": [
+        {
+          "op": "remove",
+          "path": "/entry/528/resource/status",
+          "before": "finished"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_encounter_status",
+            "severity": "error",
+            "issue_code": "required",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "bdadb212-4430-51dc-e13d-943c65efb0ab",
+            "resource_full_url": "urn:uuid:bdadb212-4430-51dc-e13d-943c65efb0ab",
+            "json_pointer": "/entry/528/resource/status",
+            "expression": "Bundle.entry[528].resource",
+            "explanation": "FHIR R4 Encounter requires status.",
+            "review_action": "Confirm and populate the encounter status from the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 2636,
+          "warnings": 10333,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[528].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[528].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 2636,
+          "warnings": 10333,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "required",
+              "diagnostics": "Minimum cardinality of 'Bundle.entry[528].resource.status' is 1, but found 0",
+              "expression": [
+                "Bundle.entry[528].resource.status"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-01",
+      "patient_id": "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "category": "missing_medication_rxnorm",
+      "json_pointer": "/entry/799/resource/code",
+      "resource": {
+        "entry_index": 799,
+        "resource_type": "Medication",
+        "resource_id": "0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+        "full_url": "urn:uuid:0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/799/resource/code/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_medication_rxnorm",
+            "severity": "warning",
+            "issue_code": "business-rule",
+            "kind": "project-data-quality",
+            "resource_id": "0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+            "resource_full_url": "urn:uuid:0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+            "json_pointer": "/entry/799/resource/code",
+            "expression": "Bundle.entry[799].resource.code",
+            "explanation": "The medication concept has no usable RxNorm coding.",
+            "review_action": "Check the source medication and add a verified RxNorm coding if available."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1366,
+          "warnings": 5964,
+          "info": 76,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1366,
+          "warnings": 5964,
+          "info": 76,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-02",
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "category": "missing_medication_rxnorm",
+      "json_pointer": "/entry/3011/resource/code",
+      "resource": {
+        "entry_index": 3011,
+        "resource_type": "Medication",
+        "resource_id": "ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+        "full_url": "urn:uuid:ab1b4f32-873e-5de4-233f-b30ace36bd4f"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/3011/resource/code/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_medication_rxnorm",
+            "severity": "warning",
+            "issue_code": "business-rule",
+            "kind": "project-data-quality",
+            "resource_id": "ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+            "resource_full_url": "urn:uuid:ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+            "json_pointer": "/entry/3011/resource/code",
+            "expression": "Bundle.entry[3011].resource.code",
+            "explanation": "The medication concept has no usable RxNorm coding.",
+            "review_action": "Check the source medication and add a verified RxNorm coding if available."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 6175,
+          "warnings": 17143,
+          "info": 102,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999965897'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|b36746ab-80dd-321d-80d2-ccb8baeb3121'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 6175,
+          "warnings": 17143,
+          "info": 102,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999965897'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|b36746ab-80dd-321d-80d2-ccb8baeb3121'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-03",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "category": "missing_medication_rxnorm",
+      "json_pointer": "/entry/272/resource/medicationCodeableConcept",
+      "resource": {
+        "entry_index": 272,
+        "resource_type": "MedicationRequest",
+        "resource_id": "50de77f4-9851-2a48-5e41-4482eb61de37",
+        "full_url": "urn:uuid:50de77f4-9851-2a48-5e41-4482eb61de37"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/272/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_medication_rxnorm",
+            "severity": "warning",
+            "issue_code": "business-rule",
+            "kind": "project-data-quality",
+            "resource_id": "50de77f4-9851-2a48-5e41-4482eb61de37",
+            "resource_full_url": "urn:uuid:50de77f4-9851-2a48-5e41-4482eb61de37",
+            "json_pointer": "/entry/272/resource/medicationCodeableConcept",
+            "expression": "Bundle.entry[272].resource.medication",
+            "explanation": "The medication concept has no usable RxNorm coding.",
+            "review_action": "Check the source medication and add a verified RxNorm coding if available."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4953,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1334,
+          "warnings": 4953,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-04",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "category": "missing_medication_rxnorm",
+      "json_pointer": "/entry/129/resource/medicationCodeableConcept",
+      "resource": {
+        "entry_index": 129,
+        "resource_type": "MedicationRequest",
+        "resource_id": "7da13671-470c-f0ce-c35f-77d53fb10acc",
+        "full_url": "urn:uuid:7da13671-470c-f0ce-c35f-77d53fb10acc"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/129/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_medication_rxnorm",
+            "severity": "warning",
+            "issue_code": "business-rule",
+            "kind": "project-data-quality",
+            "resource_id": "7da13671-470c-f0ce-c35f-77d53fb10acc",
+            "resource_full_url": "urn:uuid:7da13671-470c-f0ce-c35f-77d53fb10acc",
+            "json_pointer": "/entry/129/resource/medicationCodeableConcept",
+            "expression": "Bundle.entry[129].resource.medication",
+            "explanation": "The medication concept has no usable RxNorm coding.",
+            "review_action": "Check the source medication and add a verified RxNorm coding if available."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 637,
+          "warnings": 2535,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|8647538e-64a8-3c20-aaa9-fa9351f6390c'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 637,
+          "warnings": 2535,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|8647538e-64a8-3c20-aaa9-fa9351f6390c'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-05",
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "category": "missing_medication_rxnorm",
+      "json_pointer": "/entry/944/resource/medicationCodeableConcept",
+      "resource": {
+        "entry_index": 944,
+        "resource_type": "MedicationRequest",
+        "resource_id": "023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+        "full_url": "urn:uuid:023d1fdc-faa0-dd49-07a6-48f976cd8f63"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "missing_medication_rxnorm",
+            "severity": "warning",
+            "issue_code": "business-rule",
+            "kind": "project-data-quality",
+            "resource_id": "023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+            "resource_full_url": "urn:uuid:023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+            "json_pointer": "/entry/944/resource/medicationCodeableConcept",
+            "expression": "Bundle.entry[944].resource.medication",
+            "explanation": "The medication concept has no usable RxNorm coding.",
+            "review_action": "Check the source medication and add a verified RxNorm coding if available."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1074,
+          "warnings": 4986,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999968891'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|172ca829-44df-36fa-b1be-3d5048d1b064'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1074,
+          "warnings": 4986,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999968891'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|172ca829-44df-36fa-b1be-3d5048d1b064'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-reversed_encounter_period-01",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "reversed_encounter_period",
+      "json_pointer": "/entry/181/resource/period/end",
+      "resource": {
+        "entry_index": 181,
+        "resource_type": "Encounter",
+        "resource_id": "2a34b2b5-0c16-a155-a81b-25686b49465a",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-a81b-25686b49465a"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/181/resource/period/end",
+          "before": "2022-12-20T18:51:53+00:00",
+          "value": "2022-12-20T14:28:43+00:00"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "reversed_encounter_period",
+            "severity": "error",
+            "issue_code": "invariant",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "2a34b2b5-0c16-a155-a81b-25686b49465a",
+            "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-a81b-25686b49465a",
+            "json_pointer": "/entry/181/resource/period/end",
+            "expression": "Bundle.entry[181].resource.period.end",
+            "explanation": "Encounter period ends at '2022-12-20T14:28:43+00:00', before it starts at '2022-12-20T15:28:43+00:00'.",
+            "review_action": "Check both timestamps and their time zones in the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[181].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[181].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-reversed_encounter_period-02",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "category": "reversed_encounter_period",
+      "json_pointer": "/entry/69/resource/period/end",
+      "resource": {
+        "entry_index": 69,
+        "resource_type": "Encounter",
+        "resource_id": "bdadb212-4430-51dc-74ad-6346d9ccb411",
+        "full_url": "urn:uuid:bdadb212-4430-51dc-74ad-6346d9ccb411"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/69/resource/period/end",
+          "before": "2005-06-09T16:04:28+00:00",
+          "value": "2005-06-09T10:59:28+00:00"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "reversed_encounter_period",
+            "severity": "error",
+            "issue_code": "invariant",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "bdadb212-4430-51dc-74ad-6346d9ccb411",
+            "resource_full_url": "urn:uuid:bdadb212-4430-51dc-74ad-6346d9ccb411",
+            "json_pointer": "/entry/69/resource/period/end",
+            "expression": "Bundle.entry[69].resource.period.end",
+            "explanation": "Encounter period ends at '2005-06-09T10:59:28+00:00', before it starts at '2005-06-09T11:59:28+00:00'.",
+            "review_action": "Check both timestamps and their time zones in the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 2636,
+          "warnings": 10333,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[69].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 2636,
+          "warnings": 10333,
+          "info": 218,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[69].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999958397'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-reversed_encounter_period-03",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "category": "reversed_encounter_period",
+      "json_pointer": "/entry/89/resource/period/end",
+      "resource": {
+        "entry_index": 89,
+        "resource_type": "Encounter",
+        "resource_id": "50f91ad9-069e-341f-f87f-ffa908f59381",
+        "full_url": "urn:uuid:50f91ad9-069e-341f-f87f-ffa908f59381"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/period/end",
+          "before": "2017-07-29T18:21:41+00:00",
+          "value": "2017-07-29T17:06:41+00:00"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "reversed_encounter_period",
+            "severity": "error",
+            "issue_code": "invariant",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "50f91ad9-069e-341f-f87f-ffa908f59381",
+            "resource_full_url": "urn:uuid:50f91ad9-069e-341f-f87f-ffa908f59381",
+            "json_pointer": "/entry/89/resource/period/end",
+            "expression": "Bundle.entry[89].resource.period.end",
+            "explanation": "Encounter period ends at '2017-07-29T17:06:41+00:00', before it starts at '2017-07-29T18:06:41+00:00'.",
+            "review_action": "Check both timestamps and their time zones in the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[89].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[89].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-reversed_encounter_period-04",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "category": "reversed_encounter_period",
+      "json_pointer": "/entry/484/resource/period/end",
+      "resource": {
+        "entry_index": 484,
+        "resource_type": "Encounter",
+        "resource_id": "7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+        "full_url": "urn:uuid:7da13671-470c-f0ce-0eb4-1016c0d87d4b"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/484/resource/period/end",
+          "before": "2026-06-26T17:23:18+00:00",
+          "value": "2026-06-26T12:14:39+00:00"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "reversed_encounter_period",
+            "severity": "error",
+            "issue_code": "invariant",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+            "resource_full_url": "urn:uuid:7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+            "json_pointer": "/entry/484/resource/period/end",
+            "expression": "Bundle.entry[484].resource.period.end",
+            "explanation": "Encounter period ends at '2026-06-26T12:14:39+00:00', before it starts at '2026-06-26T13:14:39+00:00'.",
+            "review_action": "Check both timestamps and their time zones in the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 638,
+          "warnings": 2534,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[484].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 638,
+          "warnings": 2534,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[484].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999960195'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-reversed_encounter_period-05",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "category": "reversed_encounter_period",
+      "json_pointer": "/entry/646/resource/period/end",
+      "resource": {
+        "entry_index": 646,
+        "resource_type": "Encounter",
+        "resource_id": "bbd222f5-64c8-c53d-6b8d-38183e59b395",
+        "full_url": "urn:uuid:bbd222f5-64c8-c53d-6b8d-38183e59b395"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/646/resource/period/end",
+          "before": "2023-12-29T01:35:32+00:00",
+          "value": "2023-12-28T23:38:29+00:00"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "reversed_encounter_period",
+            "severity": "error",
+            "issue_code": "invariant",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "bbd222f5-64c8-c53d-6b8d-38183e59b395",
+            "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-6b8d-38183e59b395",
+            "json_pointer": "/entry/646/resource/period/end",
+            "expression": "Bundle.entry[646].resource.period.end",
+            "explanation": "Encounter period ends at '2023-12-28T23:38:29+00:00', before it starts at '2023-12-29T00:38:29+00:00'.",
+            "review_action": "Check both timestamps and their time zones in the source record."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 935,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[646].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 935,
+          "warnings": 4428,
+          "info": 32,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "invariant",
+              "diagnostics": "Constraint failed: per-1: 'If present, start SHALL have a lower value than end'",
+              "expression": [
+                "Bundle.entry[646].resource.period"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999964395'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-01",
+      "patient_id": "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "category": "unknown_medication_rxcui",
+      "json_pointer": "/entry/437/resource/code/coding/0/code",
+      "resource": {
+        "entry_index": 437,
+        "resource_type": "Medication",
+        "resource_id": "69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+        "full_url": "urn:uuid:69f9f8ce-9959-9763-9f64-3c1cc0df6114"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/437/resource/code/coding/0/code",
+          "before": "313521",
+          "value": "999999999"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "unknown_medication_rxcui",
+            "severity": "warning",
+            "issue_code": "code-invalid",
+            "kind": "project-data-quality",
+            "resource_id": "69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+            "resource_full_url": "urn:uuid:69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+            "json_pointer": "/entry/437/resource/code/coding/0/code",
+            "expression": "Bundle.entry[437].resource.code.coding[0].code",
+            "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+            "review_action": "Verify the RxCUI and terminology version against the source medication."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 2157,
+          "warnings": 6903,
+          "info": 105,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999963694'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|c3bd2052-8aaf-3238-bb48-930f9c136055'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 2157,
+          "warnings": 6903,
+          "info": 105,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999963694'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|c3bd2052-8aaf-3238-bb48-930f9c136055'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-02",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "category": "unknown_medication_rxcui",
+      "json_pointer": "/entry/590/resource/code/coding/0/code",
+      "resource": {
+        "entry_index": 590,
+        "resource_type": "Medication",
+        "resource_id": "6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+        "full_url": "urn:uuid:6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/590/resource/code/coding/0/code",
+          "before": "1000126",
+          "value": "999999999"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "unknown_medication_rxcui",
+            "severity": "warning",
+            "issue_code": "code-invalid",
+            "kind": "project-data-quality",
+            "resource_id": "6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+            "resource_full_url": "urn:uuid:6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+            "json_pointer": "/entry/590/resource/code/coding/0/code",
+            "expression": "Bundle.entry[590].resource.code.coding[0].code",
+            "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+            "review_action": "Verify the RxCUI and terminology version against the source medication."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 851,
+          "warnings": 2868,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 851,
+          "warnings": 2868,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-03",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "category": "unknown_medication_rxcui",
+      "json_pointer": "/entry/468/resource/medicationCodeableConcept/coding/0/code",
+      "resource": {
+        "entry_index": 468,
+        "resource_type": "MedicationRequest",
+        "resource_id": "56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+        "full_url": "urn:uuid:56c72bfc-f95b-a94f-8cf3-c1aeac4f130e"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/medicationCodeableConcept/coding/0/code",
+          "before": "314076",
+          "value": "999999999"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "unknown_medication_rxcui",
+            "severity": "warning",
+            "issue_code": "code-invalid",
+            "kind": "project-data-quality",
+            "resource_id": "56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+            "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+            "json_pointer": "/entry/468/resource/medicationCodeableConcept/coding/0/code",
+            "expression": "Bundle.entry[468].resource.medication.coding[0].code",
+            "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+            "review_action": "Verify the RxCUI and terminology version against the source medication."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 797,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 797,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-04",
+      "patient_id": "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "category": "unknown_medication_rxcui",
+      "json_pointer": "/entry/160/resource/medicationCodeableConcept/coding/0/code",
+      "resource": {
+        "entry_index": 160,
+        "resource_type": "MedicationRequest",
+        "resource_id": "1de1434f-b0c9-eb34-093c-04fa01277a70",
+        "full_url": "urn:uuid:1de1434f-b0c9-eb34-093c-04fa01277a70"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/160/resource/medicationCodeableConcept/coding/0/code",
+          "before": "665078",
+          "value": "999999999"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "unknown_medication_rxcui",
+            "severity": "warning",
+            "issue_code": "code-invalid",
+            "kind": "project-data-quality",
+            "resource_id": "1de1434f-b0c9-eb34-093c-04fa01277a70",
+            "resource_full_url": "urn:uuid:1de1434f-b0c9-eb34-093c-04fa01277a70",
+            "json_pointer": "/entry/160/resource/medicationCodeableConcept/coding/0/code",
+            "expression": "Bundle.entry[160].resource.medication.coding[0].code",
+            "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+            "review_action": "Verify the RxCUI and terminology version against the source medication."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 684,
+          "warnings": 2573,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999951491'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|187ffa22-f0d4-3b78-9d80-cf3edbf9fe28'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 684,
+          "warnings": 2573,
+          "info": 7,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999951491'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|187ffa22-f0d4-3b78-9d80-cf3edbf9fe28'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-05",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "category": "unknown_medication_rxcui",
+      "json_pointer": "/entry/25/resource/medicationCodeableConcept/coding/0/code",
+      "resource": {
+        "entry_index": 25,
+        "resource_type": "MedicationRequest",
+        "resource_id": "e27945b6-1301-8368-b3bd-8efa53f12d57",
+        "full_url": "urn:uuid:e27945b6-1301-8368-b3bd-8efa53f12d57"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/25/resource/medicationCodeableConcept/coding/0/code",
+          "before": "313820",
+          "value": "999999999"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "unknown_medication_rxcui",
+            "severity": "warning",
+            "issue_code": "code-invalid",
+            "kind": "project-data-quality",
+            "resource_id": "e27945b6-1301-8368-b3bd-8efa53f12d57",
+            "resource_full_url": "urn:uuid:e27945b6-1301-8368-b3bd-8efa53f12d57",
+            "json_pointer": "/entry/25/resource/medicationCodeableConcept/coding/0/code",
+            "expression": "Bundle.entry[25].resource.medication.coding[0].code",
+            "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+            "review_action": "Verify the RxCUI and terminology version against the source medication."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 410,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 410,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-01",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "category": "wrong_medication_reference_target",
+      "json_pointer": "/entry/39/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 39,
+        "resource_type": "MedicationRequest",
+        "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/39/resource/medicationReference/reference",
+          "before": "urn:uuid:f8956b06-d3b6-d747-5c92-c7bbbdf5ac84",
+          "value": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "wrong_medication_reference_target",
+            "severity": "error",
+            "issue_code": "structure",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+            "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+            "json_pointer": "/entry/39/resource/medicationReference/reference",
+            "expression": "Bundle.entry[39].resource.medication.reference",
+            "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+            "review_action": "Verify the prescription and point the reference to a Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 478,
+          "warnings": 2216,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999996892'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|75397554-1bd8-310b-9764-bbff41da2814'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-02",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "category": "wrong_medication_reference_target",
+      "json_pointer": "/entry/688/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 688,
+        "resource_type": "MedicationRequest",
+        "resource_id": "50de77f4-9851-2a48-866f-4c145c5e5d3e",
+        "full_url": "urn:uuid:50de77f4-9851-2a48-866f-4c145c5e5d3e"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/688/resource/medicationReference/reference",
+          "before": "urn:uuid:820a9196-c36f-3328-17ee-c2c93c6f648f",
+          "value": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "wrong_medication_reference_target",
+            "severity": "error",
+            "issue_code": "structure",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "50de77f4-9851-2a48-866f-4c145c5e5d3e",
+            "resource_full_url": "urn:uuid:50de77f4-9851-2a48-866f-4c145c5e5d3e",
+            "json_pointer": "/entry/688/resource/medicationReference/reference",
+            "expression": "Bundle.entry[688].resource.medication.reference",
+            "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+            "review_action": "Verify the prescription and point the reference to a Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 1335,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 1335,
+          "warnings": 4952,
+          "info": 22,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999988295'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|ec828444-a329-332a-af8e-df648ced7a7a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-03",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "category": "wrong_medication_reference_target",
+      "json_pointer": "/entry/423/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 423,
+        "resource_type": "MedicationRequest",
+        "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/423/resource/medicationReference/reference",
+          "before": "urn:uuid:49a20788-b48f-fa40-1eeb-ce34a030d727",
+          "value": "urn:uuid:56c72bfc-f95b-a94f-a144-1a7303e5d3b4"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "wrong_medication_reference_target",
+            "severity": "error",
+            "issue_code": "structure",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+            "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+            "json_pointer": "/entry/423/resource/medicationReference/reference",
+            "expression": "Bundle.entry[423].resource.medication.reference",
+            "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+            "review_action": "Verify the prescription and point the reference to a Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 798,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 798,
+          "warnings": 3225,
+          "info": 27,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999993196'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|580dfad8-45bd-3de0-8636-3140d44a4ba5'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-04",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "category": "wrong_medication_reference_target",
+      "json_pointer": "/entry/130/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 130,
+        "resource_type": "MedicationRequest",
+        "resource_id": "50f91ad9-069e-341f-b604-d00ca6f6150a",
+        "full_url": "urn:uuid:50f91ad9-069e-341f-b604-d00ca6f6150a"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/130/resource/medicationReference/reference",
+          "before": "urn:uuid:c50f6002-2f11-22c6-d8b3-0f09159820a4",
+          "value": "urn:uuid:50f91ad9-069e-341f-a692-61c63f913bc9"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "wrong_medication_reference_target",
+            "severity": "error",
+            "issue_code": "structure",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "50f91ad9-069e-341f-b604-d00ca6f6150a",
+            "resource_full_url": "urn:uuid:50f91ad9-069e-341f-b604-d00ca6f6150a",
+            "json_pointer": "/entry/130/resource/medicationReference/reference",
+            "expression": "Bundle.entry[130].resource.medication.reference",
+            "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+            "review_action": "Verify the prescription and point the reference to a Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|9abf8887-4da2-3437-b6b1-cfab40b1721a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 583,
+          "warnings": 1952,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999973297'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|9abf8887-4da2-3437-b6b1-cfab40b1721a'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-05",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "category": "wrong_medication_reference_target",
+      "json_pointer": "/entry/205/resource/medicationReference/reference",
+      "resource": {
+        "entry_index": 205,
+        "resource_type": "MedicationRequest",
+        "resource_id": "e27945b6-1301-8368-9de2-34f62d6a0be1",
+        "full_url": "urn:uuid:e27945b6-1301-8368-9de2-34f62d6a0be1"
+      },
+      "injected_edits": [
+        {
+          "op": "replace",
+          "path": "/entry/205/resource/medicationReference/reference",
+          "before": "urn:uuid:b3eb31ee-bd44-c8d8-ceda-35656a73554e",
+          "value": "urn:uuid:e27945b6-1301-8368-791e-af7e499e077f"
+        }
+      ],
+      "attempted": false,
+      "bundle_changed": false,
+      "exact": false,
+      "applied": [],
+      "failed": [],
+      "declined": [
+        {
+          "finding": {
+            "category": "wrong_medication_reference_target",
+            "severity": "error",
+            "issue_code": "structure",
+            "kind": "fhir-r4-conformance",
+            "resource_id": "e27945b6-1301-8368-9de2-34f62d6a0be1",
+            "resource_full_url": "urn:uuid:e27945b6-1301-8368-9de2-34f62d6a0be1",
+            "json_pointer": "/entry/205/resource/medicationReference/reference",
+            "expression": "Bundle.entry[205].resource.medication.reference",
+            "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+            "review_action": "Verify the prescription and point the reference to a Medication resource."
+          },
+          "reason": "There is no automatic repair policy for this finding."
+        }
+      ],
+      "validator": {
+        "after_reuses_before_for_unchanged_bundle": true,
+        "before": {
+          "valid": false,
+          "errors": 411,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        },
+        "after": {
+          "valid": false,
+          "errors": 411,
+          "warnings": 1604,
+          "info": 12,
+          "example_errors": [
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Practitioner?identifier=http://hl7.org/fhir/sid/us-npi|9999950493'",
+              "expression": [
+                "Bundle.entry[1].resource.participant[0].individual.reference"
+              ]
+            },
+            {
+              "severity": "error",
+              "code": "value",
+              "diagnostics": "Invalid reference format: 'Location?identifier=https://github.com/synthetichealth/synthea|3e14aaaf-e970-3cb7-8860-c7c6bc62bcd2'",
+              "expression": [
+                "Bundle.entry[1].resource.location[0].location.reference"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

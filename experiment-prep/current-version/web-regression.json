@@ -1,0 +1,33 @@
+{
+  "scope": "Real HTTP API regression on ephemeral loopback server; no browser actions in this record.",
+  "created_utc": "2026-12-02T15:20:38.713555+00:00",
+  "python": "3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) \n[Clang 12.0.5 (clang-1205.0.22.9)]",
+  "test_ids": [
+    "__main__.WebAPITests.test_config_and_static_assets",
+    "__main__.WebAPITests.test_decimal_precision_reaches_auditor_unchanged",
+    "__main__.WebAPITests.test_empty_bundle_has_informational_outcome",
+    "__main__.WebAPITests.test_malformed_json_and_invalid_encoding",
+    "__main__.WebAPITests.test_medication_encounter_and_observation_parity",
+    "__main__.WebAPITests.test_new_observation_rule_parity_and_locations",
+    "__main__.WebAPITests.test_non_bundle_and_malformed_entries",
+    "__main__.WebAPITests.test_unknown_routes",
+    "__main__.WebAPITests.test_upload_protocol_errors_and_size_limit"
+  ],
+  "tests_run": 9,
+  "success": true,
+  "failures": [],
+  "errors": [],
+  "source_sha256": {
+    "auditor/test_web_app.py": "59f1ca9fb3a2bf61b173f9326a3a0d8b0524cb98afdb805674697962ecef5a69",
+    "auditor/web_app.py": "a98f4bec69d5052ef8ad803fd2f657d158d76c62c1bc50c61979aa52158f3fa3",
+    "auditor/fhir_auditor.py": "794822f954f403e6c1fe75e21b6a7261ad3675155faa6154dbb433a6744df85e",
+    "auditor/fhir_json.py": "2d9b7b1fe5f91d2a0ddce98e83f8bab0d966100c08881b9c0e09658de413bb70",
+    "auditor/observation_rules.py": "0c739739067811d01178a641b0866d7940a00ba4b638ab8a57dfe36d3a2f141f",
+    "auditor/data/observation-rule-policy.json": "81d19e4fad30a70ed1db2fc3e6b2bd1e1f5d974473bf3f4298290593fc5a7072",
+    "auditor/data/rxnorm-source.json": "e2236f0de980d789e8d44dacf058d4ae5e20b74c426e2859780c8473cd6cb2d4",
+    "auditor/data/rxnorm-rxcuis.txt.gz": "898cdf9fb44299d598e8e6bf164ae52eb88af059a4800cc3b71920a2c59be3fc",
+    "auditor/web/app.js": "4242efc1b50e29755e460f0bd27b7d6128f3618fda223a739ecae04a8f2e7504",
+    "auditor/web/index.html": "e123e66b18b1a7397380d15e51536fa6c48ab315e023e17fbf0ff341f0a303f1",
+    "auditor/web/styles.css": "4d2991cd21cc53901d385e017d05cf480b8389cb159dd47111dd4aeb4be560ad"
+  }
+}

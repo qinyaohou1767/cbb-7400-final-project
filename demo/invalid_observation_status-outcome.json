@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"code-invalid","details":{"text":"Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set."},"diagnostics":"Confirm the correct status in the source system.","expression":["Bundle.entry[351].resource.status"]}]}

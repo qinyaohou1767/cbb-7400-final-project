@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"structure","details":{"text":"The medication reference resolves to 'Patient'; it requires Medication."},"diagnostics":"Verify the prescription and point the reference to a Medication resource.","expression":["Bundle.entry[205].resource.medication.reference"]}]}

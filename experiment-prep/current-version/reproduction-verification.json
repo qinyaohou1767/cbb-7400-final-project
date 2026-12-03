@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-12-02T15:33:46.754169+00:00",
+  "background_reviews_match": true,
+  "demo_http_cases_match": true,
+  "demo_http_case_count": 14,
+  "source_sha256": {
+    "auditor/reproduction/review_current_background.py": "c4e7a39f2d8daef1a3fc33e9d749d1cb2112bc46a68c90eeca65384fd3e4609c",
+    "auditor/reproduction/check_demo_http.py": "b7e51adf7c48d69cfa0fefbb55ca375d2f708a73ec17fa0514a4de958ad0c860"
+  }
+}

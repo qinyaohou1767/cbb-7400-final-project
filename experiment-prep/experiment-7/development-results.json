@@ -1,0 +1,1470 @@
+{
+  "experiment": 7,
+  "split": "development",
+  "source_hashes": {
+    "evaluate_experiment_7.py": "0fb44bae3ed3d50ddd8e228d49cb8b9c1356716455455c9720e7ab572e87bf2b",
+    "evaluate.py": "031a2ed656bebf05999a4b6fd72460151e174b78a40cecfbd3deb0dc5b7246fa",
+    "fhir_auditor.py": "100df9918b48d4565e97ab96c866faefa43827918c8d0da4cdfe0ccd51c7e7f4",
+    "rxnorm-rxcuis.txt.gz": "898cdf9fb44299d598e8e6bf164ae52eb88af059a4800cc3b71920a2c59be3fc",
+    "rxnorm-source.json": "e2236f0de980d789e8d44dacf058d4ae5e20b74c426e2859780c8473cd6cb2d4"
+  },
+  "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19",
+  "archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+  "rxnorm_version": "02-Nov-2026",
+  "selection_seed": 7400,
+  "available_original_patients": 20,
+  "audited_original_patient_count": 17,
+  "variants_per_category": 5,
+  "variant_bundle_count": 35,
+  "scoring": "Paired-control subtraction. Match one new finding by category, fullUrl and JSON Pointer. Extra new findings, including duplicates, are false positives for the injection benchmark.",
+  "representation_by_category": {
+    "missing_medication_rxnorm": {
+      "reference": 2,
+      "inline": 3
+    },
+    "unknown_medication_rxcui": {
+      "reference": 2,
+      "inline": 3
+    },
+    "broken_medication_reference": {
+      "reference": 5
+    },
+    "wrong_medication_reference_target": {
+      "reference": 5
+    },
+    "missing_encounter_status": {
+      "encounter": 5
+    },
+    "missing_encounter_class": {
+      "encounter": 5
+    },
+    "reversed_encounter_period": {
+      "encounter": 5
+    }
+  },
+  "overall_micro": {
+    "tp": 35,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category": {
+    "broken_medication_reference": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "missing_encounter_class": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "missing_encounter_status": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "missing_medication_rxnorm": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "reversed_encounter_period": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "unknown_medication_rxcui": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "wrong_medication_reference_target": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "baseline_finding_counts_by_patient": {
+    "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20": {},
+    "2561f862-3e2e-bbce-98ea-ec0f70a39ed3": {},
+    "50de77f4-9851-2a48-b150-fb72d5310a2c": {},
+    "7da13671-470c-f0ce-c59d-58036273abd3": {},
+    "023d1fdc-faa0-dd49-bb75-95de866a3c67": {},
+    "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a": {},
+    "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3": {},
+    "56c72bfc-f95b-a94f-a144-1a7303e5d3b4": {},
+    "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a": {},
+    "e27945b6-1301-8368-791e-af7e499e077f": {},
+    "bdadb212-4430-51dc-60af-74867a7a6a19": {},
+    "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe": {},
+    "2a34b2b5-0c16-a155-42db-ed61788719e7": {},
+    "50f91ad9-069e-341f-a692-61c63f913bc9": {},
+    "a5ddf80d-3a05-2ff6-437a-2ce7bd335058": {},
+    "c0e3a655-c836-082c-6b0a-65a129542197": {},
+    "d3af5aa4-993f-0889-491f-c8f421989d6c": {}
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "case_results": [
+    {
+      "case_id": "development-broken_medication_reference-01",
+      "control_id": "development-bdadb212-4430-51dc-60af-74867a7a6a19-original",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "resource_full_url": "urn:uuid:bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+      "expected_issue": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "primary_json_pointer": "/entry/1540/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1540/resource/medicationReference/reference",
+          "before": "urn:uuid:584e1089-052f-ab27-a071-9c9999c381f1",
+          "value": "urn:uuid:9195d104-7b6f-5506-ade8-a7ccebec0716"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+        "resource_full_url": "urn:uuid:bdadb212-4430-51dc-8221-9b3bd2dfcbf2",
+        "json_pointer": "/entry/1540/resource/medicationReference/reference",
+        "expression": "Bundle.entry[1540].resource.medication.reference",
+        "explanation": "No Bundle entry matches 'urn:uuid:9195d104-7b6f-5506-ade8-a7ccebec0716'.",
+        "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-broken_medication_reference-02",
+      "control_id": "development-bbd222f5-64c8-c53d-4a2d-e7c11081c0fe-original",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+      "expected_issue": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "primary_json_pointer": "/entry/204/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/204/resource/medicationReference/reference",
+          "before": "urn:uuid:0ad99c41-8708-75e7-fd63-31523e823efe",
+          "value": "urn:uuid:62a135cf-0037-52c0-8273-0667b9be2506"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+        "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-1c63-54c1949f6bc6",
+        "json_pointer": "/entry/204/resource/medicationReference/reference",
+        "expression": "Bundle.entry[204].resource.medication.reference",
+        "explanation": "No Bundle entry matches 'urn:uuid:62a135cf-0037-52c0-8273-0667b9be2506'.",
+        "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-broken_medication_reference-03",
+      "control_id": "development-56c72bfc-f95b-a94f-a144-1a7303e5d3b4-original",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+      "expected_issue": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "primary_json_pointer": "/entry/423/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/423/resource/medicationReference/reference",
+          "before": "urn:uuid:49a20788-b48f-fa40-1eeb-ce34a030d727",
+          "value": "urn:uuid:996c3852-6335-536e-af48-acaa8ce2d8e4"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "json_pointer": "/entry/423/resource/medicationReference/reference",
+        "expression": "Bundle.entry[423].resource.medication.reference",
+        "explanation": "No Bundle entry matches 'urn:uuid:996c3852-6335-536e-af48-acaa8ce2d8e4'.",
+        "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-broken_medication_reference-04",
+      "control_id": "development-2a34b2b5-0c16-a155-42db-ed61788719e7-original",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+      "expected_issue": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "primary_json_pointer": "/entry/39/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/39/resource/medicationReference/reference",
+          "before": "urn:uuid:f8956b06-d3b6-d747-5c92-c7bbbdf5ac84",
+          "value": "urn:uuid:7f23d830-817c-51fe-8322-0402b5f1577c"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "json_pointer": "/entry/39/resource/medicationReference/reference",
+        "expression": "Bundle.entry[39].resource.medication.reference",
+        "explanation": "No Bundle entry matches 'urn:uuid:7f23d830-817c-51fe-8322-0402b5f1577c'.",
+        "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-broken_medication_reference-05",
+      "control_id": "development-7da13671-470c-f0ce-c59d-58036273abd3-original",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "resource_full_url": "urn:uuid:7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+      "expected_issue": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "primary_json_pointer": "/entry/35/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/35/resource/medicationReference/reference",
+          "before": "urn:uuid:30374695-4d81-e017-6029-b6e126ded83f",
+          "value": "urn:uuid:a81bbe3b-8e2e-569d-baff-d6224bf5ba1f"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_medication_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+        "resource_full_url": "urn:uuid:7da13671-470c-f0ce-78e8-4bc05d9e4dc6",
+        "json_pointer": "/entry/35/resource/medicationReference/reference",
+        "expression": "Bundle.entry[35].resource.medication.reference",
+        "explanation": "No Bundle entry matches 'urn:uuid:a81bbe3b-8e2e-569d-baff-d6224bf5ba1f'.",
+        "review_action": "Verify the prescribed medication and supply or restore the referenced Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-missing_encounter_class-01",
+      "control_id": "development-d3af5aa4-993f-0889-491f-c8f421989d6c-original",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "resource_full_url": "urn:uuid:d3af5aa4-993f-0889-98fa-ea6d38563c81",
+      "expected_issue": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/1601/resource/class"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/1601/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "d3af5aa4-993f-0889-98fa-ea6d38563c81",
+        "resource_full_url": "urn:uuid:d3af5aa4-993f-0889-98fa-ea6d38563c81",
+        "json_pointer": "/entry/1601/resource/class",
+        "expression": "Bundle.entry[1601].resource",
+        "explanation": "FHIR R4 Encounter requires class.",
+        "review_action": "Confirm the encounter setting and populate the class Coding."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_class-02",
+      "control_id": "development-56c72bfc-f95b-a94f-a144-1a7303e5d3b4-original",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+      "expected_issue": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/607/resource/class"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/607/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP"
+          }
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+        "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-dc03-efb3f85c354f",
+        "json_pointer": "/entry/607/resource/class",
+        "expression": "Bundle.entry[607].resource",
+        "explanation": "FHIR R4 Encounter requires class.",
+        "review_action": "Confirm the encounter setting and populate the class Coding."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_class-03",
+      "control_id": "development-7da13671-470c-f0ce-c59d-58036273abd3-original",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "resource_full_url": "urn:uuid:7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+      "expected_issue": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/292/resource/class"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/292/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+        "resource_full_url": "urn:uuid:7da13671-470c-f0ce-7cf2-bf30bb7ac7b6",
+        "json_pointer": "/entry/292/resource/class",
+        "expression": "Bundle.entry[292].resource",
+        "explanation": "FHIR R4 Encounter requires class.",
+        "review_action": "Confirm the encounter setting and populate the class Coding."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_class-04",
+      "control_id": "development-e27945b6-1301-8368-791e-af7e499e077f-original",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "resource_full_url": "urn:uuid:e27945b6-1301-8368-497a-8c7e3793528d",
+      "expected_issue": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/20/resource/class"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/20/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "e27945b6-1301-8368-497a-8c7e3793528d",
+        "resource_full_url": "urn:uuid:e27945b6-1301-8368-497a-8c7e3793528d",
+        "json_pointer": "/entry/20/resource/class",
+        "expression": "Bundle.entry[20].resource",
+        "explanation": "FHIR R4 Encounter requires class.",
+        "review_action": "Confirm the encounter setting and populate the class Coding."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_class-05",
+      "control_id": "development-c0e3a655-c836-082c-6b0a-65a129542197-original",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "resource_full_url": "urn:uuid:c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+      "expected_issue": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/700/resource/class"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/700/resource/class",
+          "before": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "AMB"
+          }
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_class",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+        "resource_full_url": "urn:uuid:c0e3a655-c836-082c-33d3-4b32bfdc2ad6",
+        "json_pointer": "/entry/700/resource/class",
+        "expression": "Bundle.entry[700].resource",
+        "explanation": "FHIR R4 Encounter requires class.",
+        "review_action": "Confirm the encounter setting and populate the class Coding."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_status-01",
+      "control_id": "development-a5ddf80d-3a05-2ff6-437a-2ce7bd335058-original",
+      "patient_id": "a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "resource_full_url": "urn:uuid:a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+      "expected_issue": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/379/resource/status"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/379/resource/status",
+          "before": "finished"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+        "resource_full_url": "urn:uuid:a5ddf80d-3a05-2ff6-16ee-83988b6c1671",
+        "json_pointer": "/entry/379/resource/status",
+        "expression": "Bundle.entry[379].resource",
+        "explanation": "FHIR R4 Encounter requires status.",
+        "review_action": "Confirm and populate the encounter status from the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_status-02",
+      "control_id": "development-50f91ad9-069e-341f-a692-61c63f913bc9-original",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "resource_full_url": "urn:uuid:50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+      "expected_issue": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/211/resource/status"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/211/resource/status",
+          "before": "finished"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+        "resource_full_url": "urn:uuid:50f91ad9-069e-341f-afd8-dfb9962f5ac2",
+        "json_pointer": "/entry/211/resource/status",
+        "expression": "Bundle.entry[211].resource",
+        "explanation": "FHIR R4 Encounter requires status.",
+        "review_action": "Confirm and populate the encounter status from the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_status-03",
+      "control_id": "development-c0e3a655-c836-082c-6b0a-65a129542197-original",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "resource_full_url": "urn:uuid:c0e3a655-c836-082c-ae01-f5d74fda554e",
+      "expected_issue": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/625/resource/status"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/625/resource/status",
+          "before": "finished"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "c0e3a655-c836-082c-ae01-f5d74fda554e",
+        "resource_full_url": "urn:uuid:c0e3a655-c836-082c-ae01-f5d74fda554e",
+        "json_pointer": "/entry/625/resource/status",
+        "expression": "Bundle.entry[625].resource",
+        "explanation": "FHIR R4 Encounter requires status.",
+        "review_action": "Confirm and populate the encounter status from the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_status-04",
+      "control_id": "development-e3dc59f3-8137-f8fe-63ab-81011e0cc3d3-original",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "resource_full_url": "urn:uuid:e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+      "expected_issue": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/367/resource/status"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/367/resource/status",
+          "before": "finished"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+        "resource_full_url": "urn:uuid:e3dc59f3-8137-f8fe-2f8f-941d7c5fbe24",
+        "json_pointer": "/entry/367/resource/status",
+        "expression": "Bundle.entry[367].resource",
+        "explanation": "FHIR R4 Encounter requires status.",
+        "review_action": "Confirm and populate the encounter status from the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_encounter_status-05",
+      "control_id": "development-bdadb212-4430-51dc-60af-74867a7a6a19-original",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "resource_full_url": "urn:uuid:bdadb212-4430-51dc-e13d-943c65efb0ab",
+      "expected_issue": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/528/resource/status"
+      },
+      "changes": [
+        {
+          "op": "remove",
+          "path": "/entry/528/resource/status",
+          "before": "finished"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_encounter_status",
+        "severity": "error",
+        "issue_code": "required",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "bdadb212-4430-51dc-e13d-943c65efb0ab",
+        "resource_full_url": "urn:uuid:bdadb212-4430-51dc-e13d-943c65efb0ab",
+        "json_pointer": "/entry/528/resource/status",
+        "expression": "Bundle.entry[528].resource",
+        "explanation": "FHIR R4 Encounter requires status.",
+        "review_action": "Confirm and populate the encounter status from the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-01",
+      "control_id": "development-32bd03b9-e977-8b9e-cb93-8e3f5e25ad20-original",
+      "patient_id": "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "resource_full_url": "urn:uuid:0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+      "expected_issue": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/799/resource/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/799/resource/code/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "resource_id": "0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+        "resource_full_url": "urn:uuid:0807c20d-3f0e-99c4-7dc8-7e73e08d7cb0",
+        "json_pointer": "/entry/799/resource/code",
+        "expression": "Bundle.entry[799].resource.code",
+        "explanation": "The medication concept has no usable RxNorm coding.",
+        "review_action": "Check the source medication and add a verified RxNorm coding if available."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-02",
+      "control_id": "development-2561f862-3e2e-bbce-98ea-ec0f70a39ed3-original",
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "resource_full_url": "urn:uuid:ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+      "expected_issue": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/3011/resource/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/3011/resource/code/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "resource_id": "ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+        "resource_full_url": "urn:uuid:ab1b4f32-873e-5de4-233f-b30ace36bd4f",
+        "json_pointer": "/entry/3011/resource/code",
+        "expression": "Bundle.entry[3011].resource.code",
+        "explanation": "The medication concept has no usable RxNorm coding.",
+        "review_action": "Check the source medication and add a verified RxNorm coding if available."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-03",
+      "control_id": "development-50de77f4-9851-2a48-b150-fb72d5310a2c-original",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "resource_full_url": "urn:uuid:50de77f4-9851-2a48-5e41-4482eb61de37",
+      "expected_issue": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/272/resource/medicationCodeableConcept"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/272/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "resource_id": "50de77f4-9851-2a48-5e41-4482eb61de37",
+        "resource_full_url": "urn:uuid:50de77f4-9851-2a48-5e41-4482eb61de37",
+        "json_pointer": "/entry/272/resource/medicationCodeableConcept",
+        "expression": "Bundle.entry[272].resource.medication",
+        "explanation": "The medication concept has no usable RxNorm coding.",
+        "review_action": "Check the source medication and add a verified RxNorm coding if available."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-04",
+      "control_id": "development-7da13671-470c-f0ce-c59d-58036273abd3-original",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "resource_full_url": "urn:uuid:7da13671-470c-f0ce-c35f-77d53fb10acc",
+      "expected_issue": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/129/resource/medicationCodeableConcept"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/129/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "resource_id": "7da13671-470c-f0ce-c35f-77d53fb10acc",
+        "resource_full_url": "urn:uuid:7da13671-470c-f0ce-c35f-77d53fb10acc",
+        "json_pointer": "/entry/129/resource/medicationCodeableConcept",
+        "expression": "Bundle.entry[129].resource.medication",
+        "explanation": "The medication concept has no usable RxNorm coding.",
+        "review_action": "Check the source medication and add a verified RxNorm coding if available."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-05",
+      "control_id": "development-023d1fdc-faa0-dd49-bb75-95de866a3c67-original",
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "resource_full_url": "urn:uuid:023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+      "expected_issue": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/944/resource/medicationCodeableConcept"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/medicationCodeableConcept/coding/0/system",
+          "before": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "value": "https://cbb7400.example/fhir/CodeSystem/local-medications"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "missing_medication_rxnorm",
+        "severity": "warning",
+        "issue_code": "business-rule",
+        "kind": "project-data-quality",
+        "resource_id": "023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+        "resource_full_url": "urn:uuid:023d1fdc-faa0-dd49-07a6-48f976cd8f63",
+        "json_pointer": "/entry/944/resource/medicationCodeableConcept",
+        "expression": "Bundle.entry[944].resource.medication",
+        "explanation": "The medication concept has no usable RxNorm coding.",
+        "review_action": "Check the source medication and add a verified RxNorm coding if available."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-reversed_encounter_period-01",
+      "control_id": "development-2a34b2b5-0c16-a155-42db-ed61788719e7-original",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-a81b-25686b49465a",
+      "expected_issue": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/181/resource/period/end"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/181/resource/period/end",
+          "before": "2022-12-20T18:51:53+00:00",
+          "value": "2022-12-20T14:28:43+00:00"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "2a34b2b5-0c16-a155-a81b-25686b49465a",
+        "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-a81b-25686b49465a",
+        "json_pointer": "/entry/181/resource/period/end",
+        "expression": "Bundle.entry[181].resource.period.end",
+        "explanation": "Encounter period ends at '2022-12-20T14:28:43+00:00', before it starts at '2022-12-20T15:28:43+00:00'.",
+        "review_action": "Check both timestamps and their time zones in the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-reversed_encounter_period-02",
+      "control_id": "development-bdadb212-4430-51dc-60af-74867a7a6a19-original",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "resource_full_url": "urn:uuid:bdadb212-4430-51dc-74ad-6346d9ccb411",
+      "expected_issue": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/69/resource/period/end"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/69/resource/period/end",
+          "before": "2005-06-09T16:04:28+00:00",
+          "value": "2005-06-09T10:59:28+00:00"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "bdadb212-4430-51dc-74ad-6346d9ccb411",
+        "resource_full_url": "urn:uuid:bdadb212-4430-51dc-74ad-6346d9ccb411",
+        "json_pointer": "/entry/69/resource/period/end",
+        "expression": "Bundle.entry[69].resource.period.end",
+        "explanation": "Encounter period ends at '2005-06-09T10:59:28+00:00', before it starts at '2005-06-09T11:59:28+00:00'.",
+        "review_action": "Check both timestamps and their time zones in the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-reversed_encounter_period-03",
+      "control_id": "development-50f91ad9-069e-341f-a692-61c63f913bc9-original",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "resource_full_url": "urn:uuid:50f91ad9-069e-341f-f87f-ffa908f59381",
+      "expected_issue": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/89/resource/period/end"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/period/end",
+          "before": "2017-07-29T18:21:41+00:00",
+          "value": "2017-07-29T17:06:41+00:00"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "50f91ad9-069e-341f-f87f-ffa908f59381",
+        "resource_full_url": "urn:uuid:50f91ad9-069e-341f-f87f-ffa908f59381",
+        "json_pointer": "/entry/89/resource/period/end",
+        "expression": "Bundle.entry[89].resource.period.end",
+        "explanation": "Encounter period ends at '2017-07-29T17:06:41+00:00', before it starts at '2017-07-29T18:06:41+00:00'.",
+        "review_action": "Check both timestamps and their time zones in the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-reversed_encounter_period-04",
+      "control_id": "development-7da13671-470c-f0ce-c59d-58036273abd3-original",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "resource_full_url": "urn:uuid:7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+      "expected_issue": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/484/resource/period/end"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/484/resource/period/end",
+          "before": "2026-06-26T17:23:18+00:00",
+          "value": "2026-06-26T12:14:39+00:00"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+        "resource_full_url": "urn:uuid:7da13671-470c-f0ce-0eb4-1016c0d87d4b",
+        "json_pointer": "/entry/484/resource/period/end",
+        "expression": "Bundle.entry[484].resource.period.end",
+        "explanation": "Encounter period ends at '2026-06-26T12:14:39+00:00', before it starts at '2026-06-26T13:14:39+00:00'.",
+        "review_action": "Check both timestamps and their time zones in the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-reversed_encounter_period-05",
+      "control_id": "development-bbd222f5-64c8-c53d-4a2d-e7c11081c0fe-original",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-6b8d-38183e59b395",
+      "expected_issue": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/646/resource/period/end"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/646/resource/period/end",
+          "before": "2023-12-29T01:35:32+00:00",
+          "value": "2023-12-28T23:38:29+00:00"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "reversed_encounter_period",
+        "severity": "error",
+        "issue_code": "invariant",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "bbd222f5-64c8-c53d-6b8d-38183e59b395",
+        "resource_full_url": "urn:uuid:bbd222f5-64c8-c53d-6b8d-38183e59b395",
+        "json_pointer": "/entry/646/resource/period/end",
+        "expression": "Bundle.entry[646].resource.period.end",
+        "explanation": "Encounter period ends at '2023-12-28T23:38:29+00:00', before it starts at '2023-12-29T00:38:29+00:00'.",
+        "review_action": "Check both timestamps and their time zones in the source record."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "encounter"
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-01",
+      "control_id": "development-2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a-original",
+      "patient_id": "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "resource_full_url": "urn:uuid:69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+      "expected_issue": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/437/resource/code/coding/0/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/437/resource/code/coding/0/code",
+          "before": "313521",
+          "value": "999999999"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "resource_id": "69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+        "resource_full_url": "urn:uuid:69f9f8ce-9959-9763-9f64-3c1cc0df6114",
+        "json_pointer": "/entry/437/resource/code/coding/0/code",
+        "expression": "Bundle.entry[437].resource.code.coding[0].code",
+        "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+        "review_action": "Verify the RxCUI and terminology version against the source medication."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-02",
+      "control_id": "development-e3dc59f3-8137-f8fe-63ab-81011e0cc3d3-original",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "resource_full_url": "urn:uuid:6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+      "expected_issue": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/590/resource/code/coding/0/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/590/resource/code/coding/0/code",
+          "before": "1000126",
+          "value": "999999999"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "resource_id": "6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+        "resource_full_url": "urn:uuid:6f0365fe-83e7-bac9-a53b-ad4dce9ecdcd",
+        "json_pointer": "/entry/590/resource/code/coding/0/code",
+        "expression": "Bundle.entry[590].resource.code.coding[0].code",
+        "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+        "review_action": "Verify the RxCUI and terminology version against the source medication."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-03",
+      "control_id": "development-56c72bfc-f95b-a94f-a144-1a7303e5d3b4-original",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+      "expected_issue": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/468/resource/medicationCodeableConcept/coding/0/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/468/resource/medicationCodeableConcept/coding/0/code",
+          "before": "314076",
+          "value": "999999999"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "resource_id": "56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+        "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-8cf3-c1aeac4f130e",
+        "json_pointer": "/entry/468/resource/medicationCodeableConcept/coding/0/code",
+        "expression": "Bundle.entry[468].resource.medication.coding[0].code",
+        "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+        "review_action": "Verify the RxCUI and terminology version against the source medication."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-04",
+      "control_id": "development-1de1434f-b0c9-eb34-66a1-b68a35cf1d4a-original",
+      "patient_id": "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "resource_full_url": "urn:uuid:1de1434f-b0c9-eb34-093c-04fa01277a70",
+      "expected_issue": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/160/resource/medicationCodeableConcept/coding/0/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/160/resource/medicationCodeableConcept/coding/0/code",
+          "before": "665078",
+          "value": "999999999"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "resource_id": "1de1434f-b0c9-eb34-093c-04fa01277a70",
+        "resource_full_url": "urn:uuid:1de1434f-b0c9-eb34-093c-04fa01277a70",
+        "json_pointer": "/entry/160/resource/medicationCodeableConcept/coding/0/code",
+        "expression": "Bundle.entry[160].resource.medication.coding[0].code",
+        "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+        "review_action": "Verify the RxCUI and terminology version against the source medication."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-05",
+      "control_id": "development-e27945b6-1301-8368-791e-af7e499e077f-original",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "resource_full_url": "urn:uuid:e27945b6-1301-8368-b3bd-8efa53f12d57",
+      "expected_issue": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "primary_json_pointer": "/entry/25/resource/medicationCodeableConcept/coding/0/code"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/25/resource/medicationCodeableConcept/coding/0/code",
+          "before": "313820",
+          "value": "999999999"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "unknown_medication_rxcui",
+        "severity": "warning",
+        "issue_code": "code-invalid",
+        "kind": "project-data-quality",
+        "resource_id": "e27945b6-1301-8368-b3bd-8efa53f12d57",
+        "resource_full_url": "urn:uuid:e27945b6-1301-8368-b3bd-8efa53f12d57",
+        "json_pointer": "/entry/25/resource/medicationCodeableConcept/coding/0/code",
+        "expression": "Bundle.entry[25].resource.medication.coding[0].code",
+        "explanation": "RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot.",
+        "review_action": "Verify the RxCUI and terminology version against the source medication."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "inline"
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-01",
+      "control_id": "development-2a34b2b5-0c16-a155-42db-ed61788719e7-original",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+      "expected_issue": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/39/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/39/resource/medicationReference/reference",
+          "before": "urn:uuid:f8956b06-d3b6-d747-5c92-c7bbbdf5ac84",
+          "value": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "resource_full_url": "urn:uuid:2a34b2b5-0c16-a155-30fe-0a23a17ef1a3",
+        "json_pointer": "/entry/39/resource/medicationReference/reference",
+        "expression": "Bundle.entry[39].resource.medication.reference",
+        "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+        "review_action": "Verify the prescription and point the reference to a Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-02",
+      "control_id": "development-50de77f4-9851-2a48-b150-fb72d5310a2c-original",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "resource_full_url": "urn:uuid:50de77f4-9851-2a48-866f-4c145c5e5d3e",
+      "expected_issue": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/688/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/688/resource/medicationReference/reference",
+          "before": "urn:uuid:820a9196-c36f-3328-17ee-c2c93c6f648f",
+          "value": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "50de77f4-9851-2a48-866f-4c145c5e5d3e",
+        "resource_full_url": "urn:uuid:50de77f4-9851-2a48-866f-4c145c5e5d3e",
+        "json_pointer": "/entry/688/resource/medicationReference/reference",
+        "expression": "Bundle.entry[688].resource.medication.reference",
+        "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+        "review_action": "Verify the prescription and point the reference to a Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-03",
+      "control_id": "development-56c72bfc-f95b-a94f-a144-1a7303e5d3b4-original",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+      "expected_issue": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/423/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/423/resource/medicationReference/reference",
+          "before": "urn:uuid:49a20788-b48f-fa40-1eeb-ce34a030d727",
+          "value": "urn:uuid:56c72bfc-f95b-a94f-a144-1a7303e5d3b4"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "resource_full_url": "urn:uuid:56c72bfc-f95b-a94f-7b3f-e773e2d729bb",
+        "json_pointer": "/entry/423/resource/medicationReference/reference",
+        "expression": "Bundle.entry[423].resource.medication.reference",
+        "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+        "review_action": "Verify the prescription and point the reference to a Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-04",
+      "control_id": "development-50f91ad9-069e-341f-a692-61c63f913bc9-original",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "resource_full_url": "urn:uuid:50f91ad9-069e-341f-b604-d00ca6f6150a",
+      "expected_issue": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/130/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/130/resource/medicationReference/reference",
+          "before": "urn:uuid:c50f6002-2f11-22c6-d8b3-0f09159820a4",
+          "value": "urn:uuid:50f91ad9-069e-341f-a692-61c63f913bc9"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "50f91ad9-069e-341f-b604-d00ca6f6150a",
+        "resource_full_url": "urn:uuid:50f91ad9-069e-341f-b604-d00ca6f6150a",
+        "json_pointer": "/entry/130/resource/medicationReference/reference",
+        "expression": "Bundle.entry[130].resource.medication.reference",
+        "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+        "review_action": "Verify the prescription and point the reference to a Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-05",
+      "control_id": "development-e27945b6-1301-8368-791e-af7e499e077f-original",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "resource_full_url": "urn:uuid:e27945b6-1301-8368-9de2-34f62d6a0be1",
+      "expected_issue": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "primary_json_pointer": "/entry/205/resource/medicationReference/reference"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/205/resource/medicationReference/reference",
+          "before": "urn:uuid:b3eb31ee-bd44-c8d8-ceda-35656a73554e",
+          "value": "urn:uuid:e27945b6-1301-8368-791e-af7e499e077f"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "wrong_medication_reference_target",
+        "severity": "error",
+        "issue_code": "structure",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "e27945b6-1301-8368-9de2-34f62d6a0be1",
+        "resource_full_url": "urn:uuid:e27945b6-1301-8368-9de2-34f62d6a0be1",
+        "json_pointer": "/entry/205/resource/medicationReference/reference",
+        "expression": "Bundle.entry[205].resource.medication.reference",
+        "explanation": "The medication reference resolves to 'Patient'; it requires Medication.",
+        "review_action": "Verify the prescription and point the reference to a Medication resource."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": [],
+      "representation": "reference"
+    }
+  ],
+  "case_labels_sha256": "d3904be7ad08c397ccbeb233bc60bf806cffa47d23cae0ed3e9d2a5791b2447f"
+}

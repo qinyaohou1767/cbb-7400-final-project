@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"required","details":{"text":"FHIR R4 Encounter requires status."},"diagnostics":"Confirm and populate the encounter status from the source record.","expression":["Bundle.entry[211].resource"]}]}

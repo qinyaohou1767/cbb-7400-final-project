@@ -1,0 +1,42 @@
+{
+  "policy_version": "2026-12-02-v1",
+  "purpose": "Three narrowly scoped project data-quality warnings. None automatically changes data.",
+  "sources_checked": "2026-12-02",
+  "rules": {
+    "missing_observation_loinc": {
+      "severity": "warning",
+      "issue_code": "business-rule",
+      "kind": "project-data-quality",
+      "scope": "Observation.category contains system http://terminology.hl7.org/CodeSystem/observation-category and code laboratory. Observation.code has no coding at http://loinc.org with a nonblank code.",
+      "limitations": "Project interoperability policy; core R4 binds Observation.code to LOINC as an example. Does not require LOINC for questionnaires, validate LOINC membership, inspect components, or infer laboratory category from text."
+    },
+    "duplicate_observation": {
+      "severity": "warning",
+      "issue_code": "duplicate",
+      "kind": "project-data-quality",
+      "scope": "A final/amended/corrected Observation has subject.reference, encounter.reference or specimen.reference, a system/code coding, one nonempty value[x], and a valid effectiveDateTime with seconds and timezone. All clinical JSON equals an earlier eligible result, excluding id, meta and text. Decimal precision is retained. Each later occurrence is flagged once.",
+      "limitations": "Potential duplicate only, never an automatic deletion. History Bundles are excluded. Different timestamp, result, clinical identifier, status, specimen, encounter, method, or any other clinical payload is not considered equal. Equivalent representations are not normalized; legitimate simultaneous repeat measurements may still require review."
+    },
+    "implausible_observation_value": {
+      "severity": "warning",
+      "issue_code": "value",
+      "kind": "project-data-quality",
+      "scope": "Final/amended/corrected Observation with LOINC 2339-0 and UCUM mg/dL, an exact finite numeric value and no comparator; value < 0.",
+      "lower_bound": "0 mg/dL inclusive",
+      "basis": "2339-0 is a blood glucose mass concentration. Nonnegative mass concentration is a physical semantic constraint inferred from that quantity, not a clinical cutoff quoted from a guideline.",
+      "limitations": "No upper cutoff or normal/reference-range inference. Positive extreme values, other LOINCs, mmol/L, comparator results, components, strings, booleans, nonfinite values and nonfinal results are outside this check. Not a general anomaly detector."
+    }
+  },
+  "sources": [
+    {
+      "title": "HL7 FHIR R4 Observation detailed descriptions",
+      "url": "https://hl7.org/fhir/R4/observation-definitions.html",
+      "supports": "Category separates general observation types. Observation.code terminology binding is Example. Subject, effective time, result and encounter/specimen provide measurement context; identifier distinguishes observations. Duplicate policy is a project heuristic, not a FHIR invariant."
+    },
+    {
+      "title": "Regenstrief LOINC 2339-0",
+      "url": "https://loinc.org/2339-0",
+      "supports": "Blood glucose mass concentration, quantitative point-in-time result; example UCUM unit mg/dL."
+    }
+  ]
+}

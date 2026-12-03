@@ -1,0 +1,502 @@
+{
+  "dataset_split": "development only",
+  "experiment_1": {
+    "archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+    "patient_split_verified": {
+      "development": 20,
+      "test": 80,
+      "reserve": 12
+    },
+    "development_source_bundles_verified_by_hash": 20
+  },
+  "experiment_2": {
+    "on_disk_bundles_verified": 20,
+    "paired_original_bundles": 5,
+    "single_error_variants": 15,
+    "variants_per_category": 5,
+    "independent_unit_check": {
+      "library": "org.fhir.ucum.UcumEssenceService bundled in HL7 Validator 7.0.8",
+      "loinc": "2339-0",
+      "status": "both codes valid; quantities incompatible",
+      "original": "mg/dL",
+      "original_canonical_unit": "g.m-3",
+      "injected": "cm",
+      "injected_canonical_unit": "m",
+      "comparable": false,
+      "compatible_control_unit": "g/L",
+      "compatible_control_comparable": true
+    }
+  },
+  "validator_options": [
+    "-version",
+    "4.0.1",
+    "-tx",
+    "n/a"
+  ],
+  "validator_jar_sha256": "c7c901a978bf9edc8511ffc957cdfa64bda72c500c6461cfe97a254d97759407",
+  "reference_scoring_note": "The independent validator can use different issue codes and severities than the proposed auditor. A case match requires the target resource, issue class, and path. Repeated messages for the same defect count once.",
+  "unit_scoring_note": "Terminology-service unavailable messages are not dimensional-incompatibility detections. The independent UCUM library check confirms dimensional incompatibility separately.",
+  "experiment_3": {
+    "status": "awaiting project auditor executable or predictions",
+    "metrics": null
+  },
+  "full_bundle_validator_run_status": "No complete OperationOutcome set was produced by the full-Bundle attempt. Targeted two-entry Bundle results are recorded.",
+  "validator_runs": {
+    "targeted": {
+      "input_scope": "Paired two-entry transaction Bundles with the corresponding Patient and target Observation copied from each original or variant. Reduced input can produce background warnings for other references.",
+      "validator_version": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (4 days old)",
+      "raw_outcomes_sha256": "4614e3a1781f902417f07759b230767fc574fc085606660ba305241bef71076b",
+      "bundle_count": 20,
+      "validator_resolved_packages_from_log": [
+        "hl7.fhir.r4.core#4.0.1",
+        "hl7.fhir.xver-extensions#0.1.0",
+        "hl7.terminology.r4#6.2.0",
+        "hl7.fhir.uv.extensions.r4#5.2.0",
+        "hl7.terminology#7.5.0",
+        "hl7.terminology.r5#7.5.0",
+        "hl7.fhir.uv.extensions#5.4.1"
+      ],
+      "target_matches": {
+        "status": {
+          "cases": 5,
+          "with_targeted_validator_detection": 5,
+          "controls_with_same_target_message": 0
+        },
+        "reference": {
+          "cases": 5,
+          "with_targeted_validator_detection": 5,
+          "controls_with_same_target_message": 0
+        },
+        "unit": {
+          "cases": 5,
+          "with_targeted_validator_detection": 0,
+          "controls_with_same_target_message": 0
+        }
+      },
+      "original_bundle_issue_counts": {
+        "development-01-original.json": {
+          "information": 10,
+          "error": 3,
+          "warning": 9
+        },
+        "development-02-original.json": {
+          "information": 10,
+          "error": 3,
+          "warning": 9
+        },
+        "development-03-original.json": {
+          "information": 10,
+          "error": 3,
+          "warning": 9
+        },
+        "development-04-original.json": {
+          "information": 10,
+          "error": 3,
+          "warning": 9
+        },
+        "development-05-original.json": {
+          "information": 10,
+          "error": 3,
+          "warning": 9
+        }
+      },
+      "case_results": [
+        {
+          "case_id": "development-01-status",
+          "original_bundle": "development-01/original.json",
+          "variant_bundle": "development-01/invalid-status.json",
+          "target_observation_full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+          "expected_project_issue": {
+            "category": "invalid_observation_status",
+            "primary_json_pointer": "/entry/351/resource/status",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "error",
+              "code": "not-found",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/2a34b2b5-0c16-a155-c70e-c43a38ee2123*/.status"
+              ],
+              "text": "The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'"
+            },
+            {
+              "severity": "error",
+              "code": "code-invalid",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/2a34b2b5-0c16-a155-c70e-c43a38ee2123*/.status"
+              ],
+              "text": "The value provided ('completed') was not found in the value set 'ObservationStatus' (http://hl7.org/fhir/ValueSet/observation-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'; The provided code '#completed' was not found in the value set 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1')"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-01-reference",
+          "original_bundle": "development-01/original.json",
+          "variant_bundle": "development-01/broken-patient-reference.json",
+          "target_observation_full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+          "expected_project_issue": {
+            "category": "broken_patient_reference",
+            "primary_json_pointer": "/entry/351/resource/subject/reference",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "warning",
+              "code": "required",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/2a34b2b5-0c16-a155-c70e-c43a38ee2123*/.subject"
+              ],
+              "text": "URN reference is not locally contained within the bundle urn:uuid:c817f66c-71a9-51aa-8372-357819a24d41"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-01-unit",
+          "original_bundle": "development-01/original.json",
+          "variant_bundle": "development-01/incompatible-unit.json",
+          "target_observation_full_url": "urn:uuid:2a34b2b5-0c16-a155-c70e-c43a38ee2123",
+          "expected_project_issue": {
+            "category": "incompatible_observation_unit",
+            "primary_json_pointer": "/entry/351/resource/valueQuantity/code",
+            "related_json_pointers": [
+              "/entry/351/resource/valueQuantity/unit"
+            ],
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality"
+          },
+          "validator_target_messages": [],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": false
+        },
+        {
+          "case_id": "development-02-status",
+          "original_bundle": "development-02/original.json",
+          "variant_bundle": "development-02/invalid-status.json",
+          "target_observation_full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+          "expected_project_issue": {
+            "category": "invalid_observation_status",
+            "primary_json_pointer": "/entry/218/resource/status",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "error",
+              "code": "not-found",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/c0e3a655-c836-082c-2458-86e2d27f9287*/.status"
+              ],
+              "text": "The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'"
+            },
+            {
+              "severity": "error",
+              "code": "code-invalid",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/c0e3a655-c836-082c-2458-86e2d27f9287*/.status"
+              ],
+              "text": "The value provided ('completed') was not found in the value set 'ObservationStatus' (http://hl7.org/fhir/ValueSet/observation-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'; The provided code '#completed' was not found in the value set 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1')"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-02-reference",
+          "original_bundle": "development-02/original.json",
+          "variant_bundle": "development-02/broken-patient-reference.json",
+          "target_observation_full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+          "expected_project_issue": {
+            "category": "broken_patient_reference",
+            "primary_json_pointer": "/entry/218/resource/subject/reference",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "warning",
+              "code": "required",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/c0e3a655-c836-082c-2458-86e2d27f9287*/.subject"
+              ],
+              "text": "URN reference is not locally contained within the bundle urn:uuid:ea0ddac5-46b3-547b-89ca-bc53ddf2ced0"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-02-unit",
+          "original_bundle": "development-02/original.json",
+          "variant_bundle": "development-02/incompatible-unit.json",
+          "target_observation_full_url": "urn:uuid:c0e3a655-c836-082c-2458-86e2d27f9287",
+          "expected_project_issue": {
+            "category": "incompatible_observation_unit",
+            "primary_json_pointer": "/entry/218/resource/valueQuantity/code",
+            "related_json_pointers": [
+              "/entry/218/resource/valueQuantity/unit"
+            ],
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality"
+          },
+          "validator_target_messages": [],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": false
+        },
+        {
+          "case_id": "development-03-status",
+          "original_bundle": "development-03/original.json",
+          "variant_bundle": "development-03/invalid-status.json",
+          "target_observation_full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+          "expected_project_issue": {
+            "category": "invalid_observation_status",
+            "primary_json_pointer": "/entry/468/resource/status",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "error",
+              "code": "not-found",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/bbd222f5-64c8-c53d-39f9-96e81dc22a6e*/.status"
+              ],
+              "text": "The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'"
+            },
+            {
+              "severity": "error",
+              "code": "code-invalid",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/bbd222f5-64c8-c53d-39f9-96e81dc22a6e*/.status"
+              ],
+              "text": "The value provided ('completed') was not found in the value set 'ObservationStatus' (http://hl7.org/fhir/ValueSet/observation-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'; The provided code '#completed' was not found in the value set 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1')"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-03-reference",
+          "original_bundle": "development-03/original.json",
+          "variant_bundle": "development-03/broken-patient-reference.json",
+          "target_observation_full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+          "expected_project_issue": {
+            "category": "broken_patient_reference",
+            "primary_json_pointer": "/entry/468/resource/subject/reference",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "warning",
+              "code": "required",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/bbd222f5-64c8-c53d-39f9-96e81dc22a6e*/.subject"
+              ],
+              "text": "URN reference is not locally contained within the bundle urn:uuid:87e10c02-3df6-5e09-b604-52f4f2712db8"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-03-unit",
+          "original_bundle": "development-03/original.json",
+          "variant_bundle": "development-03/incompatible-unit.json",
+          "target_observation_full_url": "urn:uuid:bbd222f5-64c8-c53d-39f9-96e81dc22a6e",
+          "expected_project_issue": {
+            "category": "incompatible_observation_unit",
+            "primary_json_pointer": "/entry/468/resource/valueQuantity/code",
+            "related_json_pointers": [
+              "/entry/468/resource/valueQuantity/unit"
+            ],
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality"
+          },
+          "validator_target_messages": [],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": false
+        },
+        {
+          "case_id": "development-04-status",
+          "original_bundle": "development-04/original.json",
+          "variant_bundle": "development-04/invalid-status.json",
+          "target_observation_full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+          "expected_project_issue": {
+            "category": "invalid_observation_status",
+            "primary_json_pointer": "/entry/211/resource/status",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "error",
+              "code": "not-found",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/d3af5aa4-993f-0889-231b-6f13495d5230*/.status"
+              ],
+              "text": "The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'"
+            },
+            {
+              "severity": "error",
+              "code": "code-invalid",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/d3af5aa4-993f-0889-231b-6f13495d5230*/.status"
+              ],
+              "text": "The value provided ('completed') was not found in the value set 'ObservationStatus' (http://hl7.org/fhir/ValueSet/observation-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'; The provided code '#completed' was not found in the value set 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1')"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-04-reference",
+          "original_bundle": "development-04/original.json",
+          "variant_bundle": "development-04/broken-patient-reference.json",
+          "target_observation_full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+          "expected_project_issue": {
+            "category": "broken_patient_reference",
+            "primary_json_pointer": "/entry/211/resource/subject/reference",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "warning",
+              "code": "required",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/d3af5aa4-993f-0889-231b-6f13495d5230*/.subject"
+              ],
+              "text": "URN reference is not locally contained within the bundle urn:uuid:80560270-d1bb-5fe3-9ebb-7518bfc711ad"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-04-unit",
+          "original_bundle": "development-04/original.json",
+          "variant_bundle": "development-04/incompatible-unit.json",
+          "target_observation_full_url": "urn:uuid:d3af5aa4-993f-0889-231b-6f13495d5230",
+          "expected_project_issue": {
+            "category": "incompatible_observation_unit",
+            "primary_json_pointer": "/entry/211/resource/valueQuantity/code",
+            "related_json_pointers": [
+              "/entry/211/resource/valueQuantity/unit"
+            ],
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality"
+          },
+          "validator_target_messages": [],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": false
+        },
+        {
+          "case_id": "development-05-status",
+          "original_bundle": "development-05/original.json",
+          "variant_bundle": "development-05/invalid-status.json",
+          "target_observation_full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+          "expected_project_issue": {
+            "category": "invalid_observation_status",
+            "primary_json_pointer": "/entry/607/resource/status",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "code-invalid",
+            "kind": "fhir-r4-conformance"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "error",
+              "code": "not-found",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/50de77f4-9851-2a48-8a0a-ba5a1cc5249c*/.status"
+              ],
+              "text": "The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'"
+            },
+            {
+              "severity": "error",
+              "code": "code-invalid",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/50de77f4-9851-2a48-8a0a-ba5a1cc5249c*/.status"
+              ],
+              "text": "The value provided ('completed') was not found in the value set 'ObservationStatus' (http://hl7.org/fhir/ValueSet/observation-status|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'completed' in the ValueSet 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1'; The provided code '#completed' was not found in the value set 'http://hl7.org/fhir/ValueSet/observation-status|4.0.1')"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-05-reference",
+          "original_bundle": "development-05/original.json",
+          "variant_bundle": "development-05/broken-patient-reference.json",
+          "target_observation_full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+          "expected_project_issue": {
+            "category": "broken_patient_reference",
+            "primary_json_pointer": "/entry/607/resource/subject/reference",
+            "related_json_pointers": [],
+            "severity": "error",
+            "issue_code": "not-found",
+            "kind": "bundle-reference-integrity"
+          },
+          "validator_target_messages": [
+            {
+              "severity": "warning",
+              "code": "required",
+              "expression": [
+                "Bundle.entry[1].resource/*Observation/50de77f4-9851-2a48-8a0a-ba5a1cc5249c*/.subject"
+              ],
+              "text": "URN reference is not locally contained within the bundle urn:uuid:29012ab5-f7fd-5017-8abb-67f54c01ad95"
+            }
+          ],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": true
+        },
+        {
+          "case_id": "development-05-unit",
+          "original_bundle": "development-05/original.json",
+          "variant_bundle": "development-05/incompatible-unit.json",
+          "target_observation_full_url": "urn:uuid:50de77f4-9851-2a48-8a0a-ba5a1cc5249c",
+          "expected_project_issue": {
+            "category": "incompatible_observation_unit",
+            "primary_json_pointer": "/entry/607/resource/valueQuantity/code",
+            "related_json_pointers": [
+              "/entry/607/resource/valueQuantity/unit"
+            ],
+            "severity": "warning",
+            "issue_code": "value",
+            "kind": "project-data-quality"
+          },
+          "validator_target_messages": [],
+          "validator_same_target_messages_in_control": [],
+          "targeted_detection_by_validator": false
+        }
+      ]
+    }
+  }
+}

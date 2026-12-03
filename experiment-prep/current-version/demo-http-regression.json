@@ -1,0 +1,294 @@
+{
+  "scope": "Actual loopback AuditHandler HTTP uploads for all 13 frozen development demo variants plus original. No browser or app launches.",
+  "created_utc": "2026-12-02T15:25:23.119265+00:00",
+  "source_hashes": {
+    "auditor/web_app.py": "a98f4bec69d5052ef8ad803fd2f657d158d76c62c1bc50c61979aa52158f3fa3",
+    "auditor/fhir_auditor.py": "794822f954f403e6c1fe75e21b6a7261ad3675155faa6154dbb433a6744df85e",
+    "auditor/fhir_json.py": "2d9b7b1fe5f91d2a0ddce98e83f8bab0d966100c08881b9c0e09658de413bb70",
+    "auditor/observation_rules.py": "0c739739067811d01178a641b0866d7940a00ba4b638ab8a57dfe36d3a2f141f",
+    "auditor/data/observation-rule-policy.json": "81d19e4fad30a70ed1db2fc3e6b2bd1e1f5d974473bf3f4298290593fc5a7072",
+    "auditor/data/rxnorm-rxcuis.txt.gz": "898cdf9fb44299d598e8e6bf164ae52eb88af059a4800cc3b71920a2c59be3fc",
+    "auditor/data/rxnorm-source.json": "e2236f0de980d789e8d44dacf058d4ae5e20b74c426e2859780c8473cd6cb2d4",
+    "auditor/web/app.js": "4242efc1b50e29755e460f0bd27b7d6128f3618fda223a739ecae04a8f2e7504",
+    "auditor/web/index.html": "e123e66b18b1a7397380d15e51536fa6c48ab315e023e17fbf0ff341f0a303f1",
+    "auditor/web/styles.css": "4d2991cd21cc53901d385e017d05cf480b8389cb159dd47111dd4aeb4be560ad"
+  },
+  "manifest_sha256": "8c53d7e9f370244ed0ce1c94ed51c6fbbdd4a9a67a7a20c322ab57829a7d39f5",
+  "analysis_script_sha256": "1da6a9070decccb49d817d5d10851042a155b75713b37a4b2a5926f8f2846d6b",
+  "cases": [
+    {
+      "file": "original.json",
+      "case_id": null,
+      "category": null,
+      "input_bytes": 848370,
+      "input_sha256": "9f3d29b6c100bf4b35d5d79481358db09eed6aad0e1924a61918398624e1e66e",
+      "saved_operation_outcome_sha256": null,
+      "http_status": 200,
+      "resource_count": 317,
+      "observation_count": 148,
+      "finding_count": 0,
+      "finding_categories": [],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": null,
+      "response_sha256": "2d7b0f3478c1c3649a2d07300b8dd5caba9be984fc27e3811ef6e5651e572589"
+    },
+    {
+      "file": "broken_medication_reference.json",
+      "case_id": "development-broken_medication_reference-04",
+      "category": "broken_medication_reference",
+      "input_bytes": 1111762,
+      "input_sha256": "ad4797792545774870446545349b6e8f5d97e2e51f198d62123fb07e2f04cbc3",
+      "saved_operation_outcome_sha256": "caafce62fd9d7dc57c361022d72c28f372653387f879ef9ddd2086249e2bd230",
+      "http_status": 200,
+      "resource_count": 388,
+      "observation_count": 58,
+      "finding_count": 1,
+      "finding_categories": [
+        "broken_medication_reference"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "3c7b4f4b6d6edb139430c8ee3a20082bd8e998e4dd30be77c216201dd5ec7dfe"
+    },
+    {
+      "file": "broken_patient_reference.json",
+      "case_id": "development-01-reference",
+      "category": "broken_patient_reference",
+      "input_bytes": 1111762,
+      "input_sha256": "b9996fb0d255c9c76189d0cbdcdea4766860a6cbf8183fb6eee1e9d10b580c95",
+      "saved_operation_outcome_sha256": "f8d0ea5e82850f1aa0bcbf0c02b945713f6eb2199d25852208d075ec2ef701f8",
+      "http_status": 200,
+      "resource_count": 388,
+      "observation_count": 58,
+      "finding_count": 1,
+      "finding_categories": [
+        "broken_patient_reference"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "3cc2c8bbdc66030c10591668c35d3f2629b33a7126fefe219a50792d51eca961"
+    },
+    {
+      "file": "duplicate_observation.json",
+      "case_id": "development-current-duplicate_observation-03",
+      "category": "duplicate_observation",
+      "input_bytes": 839432,
+      "input_sha256": "88458dbb41a414112585e01388b19dc4b9c884acddbeab4de961dcb20d588e29",
+      "saved_operation_outcome_sha256": "008d6494e93e0fe41bac4f4585c94f0c82c3927777d90bcd646efe9747cb6c9b",
+      "http_status": 200,
+      "resource_count": 372,
+      "observation_count": 133,
+      "finding_count": 1,
+      "finding_categories": [
+        "duplicate_observation"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "33ca615922adb72902ae14c9d3f18b50791e9861c0f43e92de3a0029a4b42d87"
+    },
+    {
+      "file": "implausible_observation_value.json",
+      "case_id": "development-current-implausible_observation_value-05",
+      "category": "implausible_observation_value",
+      "input_bytes": 2600661,
+      "input_sha256": "d32ed1ea11c32d43e0d7b0d7a6cae2e33f7dd281d452e5a6296d6a64906bce89",
+      "saved_operation_outcome_sha256": "775768dfcec8afa74494cb90697e007891ef627e0ab59d494b4c6ac9da5686c0",
+      "http_status": 200,
+      "resource_count": 1151,
+      "observation_count": 488,
+      "finding_count": 1,
+      "finding_categories": [
+        "implausible_observation_value"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "0d047a5eb1627c5d838b3617ac0af7c92880eb6d7f571706cc6d2fcc95826732"
+    },
+    {
+      "file": "incompatible_observation_unit.json",
+      "case_id": "development-01-unit",
+      "category": "incompatible_observation_unit",
+      "input_bytes": 1111756,
+      "input_sha256": "e7db996edd8ce09a1f12eb90d5896e53671b6a0bb0bc47a8ad2e532e2bc4d910",
+      "saved_operation_outcome_sha256": "56c0622a7e7b03ec7b0011cbff63d8f1dbe6fc6581941e7c55c2761db3d4b0a0",
+      "http_status": 200,
+      "resource_count": 388,
+      "observation_count": 58,
+      "finding_count": 1,
+      "finding_categories": [
+        "incompatible_observation_unit"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "087aed0a8b79da0b8a4aed93e3d7cdb4293469c9217b40ea3c3bb3f11b22228f"
+    },
+    {
+      "file": "invalid_observation_status.json",
+      "case_id": "development-01-status",
+      "category": "invalid_observation_status",
+      "input_bytes": 1111766,
+      "input_sha256": "ea5ffbb49c954675c5a6c5ef4f2018fc3ba86b829870323215f2c310804d5364",
+      "saved_operation_outcome_sha256": "fd020c65ff0b2364f04156921cc48cdf2873b377ca271bba49e23550be4b131a",
+      "http_status": 200,
+      "resource_count": 388,
+      "observation_count": 58,
+      "finding_count": 1,
+      "finding_categories": [
+        "invalid_observation_status"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "6436405ca687ea9a567ba30050a5108ad536fbb58d51c023675db276f9946ca2"
+    },
+    {
+      "file": "missing_encounter_class.json",
+      "case_id": "development-missing_encounter_class-04",
+      "category": "missing_encounter_class",
+      "input_bytes": 838449,
+      "input_sha256": "6d0dad22f9497d92364043f72a7cd871eb20ffaf2748e200c4062061d9579e63",
+      "saved_operation_outcome_sha256": "d08c766beadebced5a28792f29c9e4a8dd64b07d8d80e25c3f7d963004b57eb3",
+      "http_status": 200,
+      "resource_count": 371,
+      "observation_count": 132,
+      "finding_count": 1,
+      "finding_categories": [
+        "missing_encounter_class"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "c9263de51e04105e3c7e1567ac3b6ca8874786fae9ba5392406cdcfefa56d7a8"
+    },
+    {
+      "file": "missing_encounter_status.json",
+      "case_id": "development-missing_encounter_status-02",
+      "category": "missing_encounter_status",
+      "input_bytes": 1070006,
+      "input_sha256": "bfaa9c6cb035cd95ed110e11ed9ff2a8bba27d80f838d5069451775b0b0ca541",
+      "saved_operation_outcome_sha256": "6d0f33ff7cda5b4947feedc0f2dfe504bf85b883904cc0b609b6ea7eed622bf9",
+      "http_status": 200,
+      "resource_count": 520,
+      "observation_count": 207,
+      "finding_count": 1,
+      "finding_categories": [
+        "missing_encounter_status"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "2998ca26dfe1d65919b6a3aa30538cf8013428cb5f1c59e36504395f590b2ef3"
+    },
+    {
+      "file": "missing_medication_rxnorm.json",
+      "case_id": "development-missing_medication_rxnorm-04",
+      "category": "missing_medication_rxnorm",
+      "input_bytes": 1377747,
+      "input_sha256": "eea3282e2fb8f2fae520f721e81c88475bf464a66baf061c2e321e595b7f5f7a",
+      "saved_operation_outcome_sha256": "dbaff5fd87b1345c888942b86c602c2e8f4e7a4570f862716048d4d834976413",
+      "http_status": 200,
+      "resource_count": 511,
+      "observation_count": 124,
+      "finding_count": 1,
+      "finding_categories": [
+        "missing_medication_rxnorm"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "c3e1334aca9675c0c9870816fa40043f610704b5c0681f34e56eed71d41b3390"
+    },
+    {
+      "file": "missing_observation_loinc.json",
+      "case_id": "development-current-missing_observation_loinc-01",
+      "category": "missing_observation_loinc",
+      "input_bytes": 592227,
+      "input_sha256": "78d25c8985d4317078afc3d2fe3fa992e275835a6d05293a857367367a01ce55",
+      "saved_operation_outcome_sha256": "bb5be2400493b7c6971db52d44c12d534580aa399b8f7bcde28b1e2180c21504",
+      "http_status": 200,
+      "resource_count": 317,
+      "observation_count": 148,
+      "finding_count": 1,
+      "finding_categories": [
+        "missing_observation_loinc"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "00f6b18cff1c054853d4f5b4e66af21b13b3648596630aee280a04eb081f26a8"
+    },
+    {
+      "file": "reversed_encounter_period.json",
+      "case_id": "development-reversed_encounter_period-03",
+      "category": "reversed_encounter_period",
+      "input_bytes": 1070026,
+      "input_sha256": "499bafb91df87416143fd57fd52186d713142487bed111fadb5555129e1a36f9",
+      "saved_operation_outcome_sha256": "d5c5bacf05cfe00855deb17e19f7c5549d2785a8c8e685195377a65bf628e064",
+      "http_status": 200,
+      "resource_count": 520,
+      "observation_count": 207,
+      "finding_count": 1,
+      "finding_categories": [
+        "reversed_encounter_period"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "b4c0321ab6ca1966bea28216de25109b0a25fab62f0f7d730dea552f92fb846e"
+    },
+    {
+      "file": "unknown_medication_rxcui.json",
+      "case_id": "development-unknown_medication_rxcui-05",
+      "category": "unknown_medication_rxcui",
+      "input_bytes": 838535,
+      "input_sha256": "e09f6be7099f32c0cdd63a51cf9d4494c8c9c2c533478656dbebb9b1688a6bbe",
+      "saved_operation_outcome_sha256": "99bffb329e08d253450339740e3950bc61921525a1cc3a0cf040af699605e333",
+      "http_status": 200,
+      "resource_count": 371,
+      "observation_count": 132,
+      "finding_count": 1,
+      "finding_categories": [
+        "unknown_medication_rxcui"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "0c51aae1100790034900cf76aed0cdca237faf0cae408d96911171ebf970f302"
+    },
+    {
+      "file": "wrong_medication_reference_target.json",
+      "case_id": "development-wrong_medication_reference_target-05",
+      "category": "wrong_medication_reference_target",
+      "input_bytes": 838532,
+      "input_sha256": "9cdec1310780312ab079734438678c26fefb7305d7a5ed9b767b506888379683",
+      "saved_operation_outcome_sha256": "7ab7a2988aa4b4896bf8fa070f22521fefff0844d183ef46e5d552e2d6ca6a6c",
+      "http_status": 200,
+      "resource_count": 371,
+      "observation_count": 132,
+      "finding_count": 1,
+      "finding_categories": [
+        "wrong_medication_reference_target"
+      ],
+      "findings_match_manifest_and_direct_auditor": true,
+      "operation_outcome_matches_direct_auditor": true,
+      "operation_outcome_matches_saved_export": true,
+      "response_sha256": "6670964e24a4a22076926a83582953d158b67927cc09dfbf9b1bc259ffd55dd8"
+    }
+  ],
+  "success": true,
+  "case_count": 14,
+  "archived_reproduction_script": {
+    "path": "auditor/reproduction/check_demo_http.py",
+    "sha256": "b7e51adf7c48d69cfa0fefbb55ca375d2f708a73ec17fa0514a4de958ad0c860",
+    "original_run_script_sha256": "1da6a9070decccb49d817d5d10851042a155b75713b37a4b2a5926f8f2846d6b",
+    "portability_note": "Portable project root plus --demo-dir/--report options; original actual HTTP parity algorithm preserved.",
+    "verification": "Archived script --help checked. No analysis or HTTP rerun performed after archival; original run evidence and timestamp retained.",
+    "metadata_added_utc": "2026-12-02T15:32:49.485094+00:00"
+  }
+}

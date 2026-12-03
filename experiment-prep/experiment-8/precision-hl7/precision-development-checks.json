@@ -1,0 +1,590 @@
+{
+  "split": "development",
+  "source_hashes": {
+    "evaluate.py": "310e38cb0552b3ea28c9fb8895125e250a7287b62b573aa7d738bbb53fb315d7",
+    "evaluate_development.py": "c71cffefaff7bbe6f4edb1e6ed0b33933160620749a43177aa6c489a78c2fe96",
+    "evaluate_experiment_7.py": "b3e4c77736b78aace356448754286baab8b3e06ccc8597a2f8ac95fc3d1514a1",
+    "evaluate_experiment_8.py": "a2ebee1d84f8aa6d6215e23689a506a2c3986ef3c7ac0a095524ceb1460e6460",
+    "fhir_auditor.py": "c89c8fb5ee88e90cb4dc191a472aead8eb034273e9cc8f7f092f154be39c06e3",
+    "fhir_json.py": "dfbed3798f6a29e818486381699a42c70ade2ed085492c6bca3d946bff43d987",
+    "fhir_repair.py": "48f5ff865abb58d0861fc3be761b26246beca84dbecf1cb9bb3d18305208d141",
+    "revalidate_experiment_8_hl7.py": "212ece3f1908dd11c73c2d07b373a91d9bc1a4e1db830763ef0d5e0ed57fd556",
+    "test_evaluate.py": "eba4fe6072fdb3163f14538190f671e1c6bdc8db455df416b663d01b0c829f58",
+    "test_fhir_repair.py": "dd8928b4d4defd0156b88a15aeacaf957b3f1fec8e3bb792f4b04b52dce23b79",
+    "test_medication_encounter.py": "3df8896d5ad48ccb79c498214a9ff1509f316a2fb65e7d9845d3fa7f9779106c",
+    "web_app.py": "8e7d8340bc85105929f940a4e681816eb1ec39daa919e61abda9093525dd9a86",
+    "disability-adjusted-life-years.json": "9d1bc2906388cc9371199ac2a3d1ff74ab4c694596f393f4265309cfcbc60117",
+    "iso4217-r4-offline.json": "62bdcc28006e2dd76f3c42f931ac7638dc221dd108014c7f9c3641ef8baf174a",
+    "quality-adjusted-life-years.json": "94aa7984e00e0d33c6884751d721a6869b800ea94380b7c5a4c07050c86a6d55",
+    "rerun_precision_hl7.py": "f3bf74b4f691d0ef5dd501c0959d272df07ee2fd4e4d1af2b2186f665f631abf"
+  },
+  "variants": 50,
+  "all_field_and_decimal_precision_checks_passed": true,
+  "cases": [
+    {
+      "case_id": "development-01-status",
+      "category": "invalid_observation_status",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/351/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-01-reference",
+      "category": "broken_patient_reference",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/351/resource/subject/reference"
+      ],
+      "repaired_paths": [
+        "/entry/351/resource/subject/reference"
+      ],
+      "exact": true,
+      "validator": {}
+    },
+    {
+      "case_id": "development-01-unit",
+      "category": "incompatible_observation_unit",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/351/resource/valueQuantity/code",
+        "/entry/351/resource/valueQuantity/unit"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-02-status",
+      "category": "invalid_observation_status",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "injected_paths": [
+        "/entry/218/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-02-reference",
+      "category": "broken_patient_reference",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "injected_paths": [
+        "/entry/218/resource/subject/reference"
+      ],
+      "repaired_paths": [
+        "/entry/218/resource/subject/reference"
+      ],
+      "exact": true,
+      "validator": {}
+    },
+    {
+      "case_id": "development-02-unit",
+      "category": "incompatible_observation_unit",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "injected_paths": [
+        "/entry/218/resource/valueQuantity/code",
+        "/entry/218/resource/valueQuantity/unit"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-03-status",
+      "category": "invalid_observation_status",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "injected_paths": [
+        "/entry/468/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-03-reference",
+      "category": "broken_patient_reference",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "injected_paths": [
+        "/entry/468/resource/subject/reference"
+      ],
+      "repaired_paths": [
+        "/entry/468/resource/subject/reference"
+      ],
+      "exact": true,
+      "validator": {}
+    },
+    {
+      "case_id": "development-03-unit",
+      "category": "incompatible_observation_unit",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "injected_paths": [
+        "/entry/468/resource/valueQuantity/code",
+        "/entry/468/resource/valueQuantity/unit"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-04-status",
+      "category": "invalid_observation_status",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "injected_paths": [
+        "/entry/211/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-04-reference",
+      "category": "broken_patient_reference",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "injected_paths": [
+        "/entry/211/resource/subject/reference"
+      ],
+      "repaired_paths": [
+        "/entry/211/resource/subject/reference"
+      ],
+      "exact": true,
+      "validator": {}
+    },
+    {
+      "case_id": "development-04-unit",
+      "category": "incompatible_observation_unit",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "injected_paths": [
+        "/entry/211/resource/valueQuantity/code",
+        "/entry/211/resource/valueQuantity/unit"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-05-status",
+      "category": "invalid_observation_status",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "injected_paths": [
+        "/entry/607/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-05-reference",
+      "category": "broken_patient_reference",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "injected_paths": [
+        "/entry/607/resource/subject/reference"
+      ],
+      "repaired_paths": [
+        "/entry/607/resource/subject/reference"
+      ],
+      "exact": true,
+      "validator": {}
+    },
+    {
+      "case_id": "development-05-unit",
+      "category": "incompatible_observation_unit",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "injected_paths": [
+        "/entry/607/resource/valueQuantity/code",
+        "/entry/607/resource/valueQuantity/unit"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-01",
+      "category": "missing_medication_rxnorm",
+      "patient_id": "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "injected_paths": [
+        "/entry/799/resource/code/coding/0/system"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-02",
+      "category": "missing_medication_rxnorm",
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "injected_paths": [
+        "/entry/3011/resource/code/coding/0/system"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-03",
+      "category": "missing_medication_rxnorm",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "injected_paths": [
+        "/entry/272/resource/medicationCodeableConcept/coding/0/system"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-04",
+      "category": "missing_medication_rxnorm",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "injected_paths": [
+        "/entry/129/resource/medicationCodeableConcept/coding/0/system"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_medication_rxnorm-05",
+      "category": "missing_medication_rxnorm",
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "injected_paths": [
+        "/entry/944/resource/medicationCodeableConcept/coding/0/system"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-01",
+      "category": "unknown_medication_rxcui",
+      "patient_id": "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "injected_paths": [
+        "/entry/437/resource/code/coding/0/code"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-02",
+      "category": "unknown_medication_rxcui",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "injected_paths": [
+        "/entry/590/resource/code/coding/0/code"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-03",
+      "category": "unknown_medication_rxcui",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "injected_paths": [
+        "/entry/468/resource/medicationCodeableConcept/coding/0/code"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-04",
+      "category": "unknown_medication_rxcui",
+      "patient_id": "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "injected_paths": [
+        "/entry/160/resource/medicationCodeableConcept/coding/0/code"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-unknown_medication_rxcui-05",
+      "category": "unknown_medication_rxcui",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "injected_paths": [
+        "/entry/25/resource/medicationCodeableConcept/coding/0/code"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-broken_medication_reference-01",
+      "category": "broken_medication_reference",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "injected_paths": [
+        "/entry/1540/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-broken_medication_reference-02",
+      "category": "broken_medication_reference",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "injected_paths": [
+        "/entry/204/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-broken_medication_reference-03",
+      "category": "broken_medication_reference",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "injected_paths": [
+        "/entry/423/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-broken_medication_reference-04",
+      "category": "broken_medication_reference",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/39/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-broken_medication_reference-05",
+      "category": "broken_medication_reference",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "injected_paths": [
+        "/entry/35/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-01",
+      "category": "wrong_medication_reference_target",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/39/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-02",
+      "category": "wrong_medication_reference_target",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "injected_paths": [
+        "/entry/688/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-03",
+      "category": "wrong_medication_reference_target",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "injected_paths": [
+        "/entry/423/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-04",
+      "category": "wrong_medication_reference_target",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "injected_paths": [
+        "/entry/130/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-wrong_medication_reference_target-05",
+      "category": "wrong_medication_reference_target",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "injected_paths": [
+        "/entry/205/resource/medicationReference/reference"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_status-01",
+      "category": "missing_encounter_status",
+      "patient_id": "a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "injected_paths": [
+        "/entry/379/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_status-02",
+      "category": "missing_encounter_status",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "injected_paths": [
+        "/entry/211/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_status-03",
+      "category": "missing_encounter_status",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "injected_paths": [
+        "/entry/625/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_status-04",
+      "category": "missing_encounter_status",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "injected_paths": [
+        "/entry/367/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_status-05",
+      "category": "missing_encounter_status",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "injected_paths": [
+        "/entry/528/resource/status"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_class-01",
+      "category": "missing_encounter_class",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "injected_paths": [
+        "/entry/1601/resource/class"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_class-02",
+      "category": "missing_encounter_class",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "injected_paths": [
+        "/entry/607/resource/class"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_class-03",
+      "category": "missing_encounter_class",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "injected_paths": [
+        "/entry/292/resource/class"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_class-04",
+      "category": "missing_encounter_class",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "injected_paths": [
+        "/entry/20/resource/class"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-missing_encounter_class-05",
+      "category": "missing_encounter_class",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "injected_paths": [
+        "/entry/700/resource/class"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-reversed_encounter_period-01",
+      "category": "reversed_encounter_period",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "injected_paths": [
+        "/entry/181/resource/period/end"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-reversed_encounter_period-02",
+      "category": "reversed_encounter_period",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "injected_paths": [
+        "/entry/69/resource/period/end"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-reversed_encounter_period-03",
+      "category": "reversed_encounter_period",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "injected_paths": [
+        "/entry/89/resource/period/end"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-reversed_encounter_period-04",
+      "category": "reversed_encounter_period",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "injected_paths": [
+        "/entry/484/resource/period/end"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    },
+    {
+      "case_id": "development-reversed_encounter_period-05",
+      "category": "reversed_encounter_period",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "injected_paths": [
+        "/entry/646/resource/period/end"
+      ],
+      "repaired_paths": [],
+      "exact": false,
+      "validator": {}
+    }
+  ]
+}

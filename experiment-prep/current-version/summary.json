@@ -1,0 +1,173 @@
+{
+  "version": "2026-12-02-current-observation-v1",
+  "assembled_utc": "2026-12-02T15:57:04.829701+00:00",
+  "rule_categories": 13,
+  "dataset": "Frozen Synthea FHIR R4",
+  "test_access": "Previously used test patients; controlled-injection and version-regression evidence, not untouched clinical external validation.",
+  "splits": {
+    "development": {
+      "detection": {
+        "tp": 65,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cases": 65,
+      "background": {
+        "original_bundle_count": 20,
+        "resource_count": 22103,
+        "observation_count": 7399,
+        "laboratory_observation_count": 4210,
+        "duplicate_eligible_observation_count": 6710,
+        "finding_count": 7,
+        "bundles_with_findings": 1,
+        "findings_per_100_resources": 0.031669909062118265,
+        "by_category": {
+          "duplicate_observation": 7
+        },
+        "interpretation": "All alerts on unmodified synthetic controls are background alerts. Their correctness has not been established by these counts."
+      },
+      "repair": {
+        "variant_count": 65,
+        "attempted_cases": 5,
+        "applied_cases": 5,
+        "failed_cases": 0,
+        "manual_review_cases": 60,
+        "coverage": 0.07692307692307693,
+        "exact_original_restored": 5,
+        "exact_repair_rate": 1.0,
+        "applied_without_exact_restoration": 0
+      },
+      "original_controls_unchanged": true
+    },
+    "test": {
+      "detection": {
+        "tp": 325,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cases": 325,
+      "background": {
+        "original_bundle_count": 80,
+        "resource_count": 112858,
+        "observation_count": 42977,
+        "laboratory_observation_count": 28208,
+        "duplicate_eligible_observation_count": 41108,
+        "finding_count": 21,
+        "bundles_with_findings": 3,
+        "findings_per_100_resources": 0.018607453614276348,
+        "by_category": {
+          "duplicate_observation": 21
+        },
+        "interpretation": "All alerts on unmodified synthetic controls are background alerts. Their correctness has not been established by these counts."
+      },
+      "repair": {
+        "variant_count": 325,
+        "attempted_cases": 25,
+        "applied_cases": 25,
+        "failed_cases": 0,
+        "manual_review_cases": 300,
+        "coverage": 0.07692307692307693,
+        "exact_original_restored": 25,
+        "exact_repair_rate": 1.0,
+        "applied_without_exact_restoration": 0
+      },
+      "original_controls_unchanged": true
+    }
+  },
+  "benchmark": {
+    "report": "benchmark/summary.json",
+    "hardware": {
+      "python": "3.8.10 (v3.8.10:3d8993a744, May  3 2021, 09:09:08) \n[Clang 12.0.5 (clang-1205.0.22.9)]",
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "machine": "arm64",
+      "processor": "arm",
+      "hw.model": "Mac14,15",
+      "hw.memsize": "17179869184",
+      "hw.ncpu": "8",
+      "machdep.cpu.brand_string": "Apple M2"
+    },
+    "bins": {
+      "small": {
+        "timing_count": 50,
+        "mean_ms": 8.5022351,
+        "p95_ms": 26.209960300000002
+      },
+      "medium": {
+        "timing_count": 50,
+        "mean_ms": 21.32309506,
+        "p95_ms": 37.120425000000004
+      },
+      "large": {
+        "timing_count": 50,
+        "mean_ms": 419.98652088,
+        "p95_ms": 587.6065793500001
+      }
+    },
+    "execution_context": "Other project workers finished or suspended during timing; unrelated OS/application load uncontrolled."
+  },
+  "verification": {
+    "unit_and_precision_tests_passed": 57,
+    "http_regression_tests_passed": 9,
+    "full_demo_http_uploads_passed": 14,
+    "portable_reproduction_records_match": true,
+    "frontend_syntax_check": "node --check auditor/web/app.js passed",
+    "browser": "User selected local code and HTTP only for final validation.",
+    "new_independent_hl7_run": true
+  },
+  "official_hl7": {
+    "report": "hl7/summary.json",
+    "case_results": "hl7/test-results.json",
+    "completed_utc": "2026-12-02T19:33:06.651546+00:00",
+    "split": "test",
+    "validator_version": "7.0.8",
+    "distinct_inputs": 350,
+    "pass_definition": "No error or fatal diagnostic from the official complete-Bundle validation.",
+    "pass": {
+      "before": {"passed": 200, "total": 325},
+      "after": {"passed": 200, "total": 325}
+    },
+    "repaired_pass": {
+      "before": {"passed": 25, "total": 25},
+      "after": {"passed": 25, "total": 25}
+    }
+  },
+  "background_review": {
+    "source_evidence_reviews": 28,
+    "scope": "Codex/LLM-assisted source review, not clinical adjudication. Shared results in overlapping metabolic panels; clinical intent unresolved. No confirmed error/FP rate assigned."
+  },
+  "remaining_deliverables": [
+    "Two-page course report",
+    "10-minute presentation",
+    "Member-confirmed contribution statement",
+    "Code packaging for course submission"
+  ],
+  "evidence_sha256": {
+    "background-review.json": "f4c67a6fee6949a2d0318994477a68f9405f4af9140faee5a55d87a245b17bbf",
+    "benchmark/execution-context.json": "7609a0e1291c8efcd8ba2de3310fdf28e6372998f9e8d4b02ae44e6a661ec82e",
+    "benchmark/timings.jsonl": "6da9d46b5ec58573ce8c7473a5eb89f8a7b7738d4571bbd31ad8f0977e4cfc8e",
+    "demo-http-regression.json": "b9627e86e9cf89adf7e5666baf0cbe6343ea0ec79e2bb70c736dd4bc8c443337",
+    "development-cases.jsonl": "f35def92e79ccce6e8c489f79c475c088e387ddedc3b674d70738261e3a50ede",
+    "development-repair-results.json": "aacedea272b4afeeae038f076371aba70bbb870206d714a0dfe79692ee57a2a7",
+    "development-results.json": "3c858e9057ed3d900a65c2048ad806c0827b2696895633dbaf6a74dfb97571ab",
+    "development-timings.jsonl": "a0fde2ea906bfbd8475834f726ff7b94a991e416aa1e378f90fcc9e7c4569a1f",
+    "legacy-development-results.json": "2c4407be5c57dcdabc4d5b1816b6ee48efcd2ba151b02d6df64d264847783053",
+    "reproduction-verification.json": "5ccd9ccb4cf1bfa2ee107fd7f5395d190cf361e77fec09e371017ea897e5e4aa",
+    "test-cases.jsonl": "21b445e23d3295b984e39d6ea0c5f1a16f33295f460407f495584455b20459cc",
+    "test-repair-results.json": "c2bfd027b6f294371f21b822b512a050901ecb0d197af36a57547351dda68b19",
+    "test-results.json": "2d6c773f79a6dd62024998e594188ac1f4b0af1231eb75c04ab5b8bb1ff643e7",
+    "test-timings.jsonl": "275e7abffb532765756eb1b772226f68bd12fe06a033a87a5ba006e3d8a7de27",
+    "verification.json": "d279b357a6ab494948d15fa255465a1a6a67697fa28f2edf86145fe0ac5b262d",
+    "web-regression.json": "794be34192af679c0b88428c9170e20872f1a6593882f0d695b69705c22fde36",
+    "benchmark/summary.json": "5133e113b3c65ac30a5f26bbb07f4de804ea9c3f62a56ce1e94dc67274a986ac",
+    "hl7/summary.json": "c3946ed3840b42fa6f4ed2d59af7357bcc4e85b6f265ebe14a2aafdd2f0dd778",
+    "hl7/test-results.json": "8d30e685f8c054944a3fd97dc4820954c392eeab3195a75c90d8cc589df37419",
+    "hl7/compact-diagnostics.txt.gz": "620b74ac3853bbc9136adbf230206b501c95f8e9f2fa22f2434e6a9e3d0a7666",
+    "hl7/validator-logs.txt.gz": "a5122a85586b5b0d96185525ab475ffa2a9bc0e76c369f7907a0b4d84152d771"
+  }
+}

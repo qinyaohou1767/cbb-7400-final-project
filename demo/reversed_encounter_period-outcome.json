@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"invariant","details":{"text":"Encounter period ends at '2017-07-29T17:06:41+00:00', before it starts at '2017-07-29T18:06:41+00:00'."},"diagnostics":"Check both timestamps and their time zones in the source record.","expression":["Bundle.entry[89].resource.period.end"]}]}

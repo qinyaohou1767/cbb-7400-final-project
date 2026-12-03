@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FHIR Bundle 审计</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="wordmark"><span class="mark" aria-hidden="true">F</span> FHIR Bundle 审计</div>
+      <span class="local-status"><span aria-hidden="true"></span>本地运行</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">FHIR 数据质量检查</h1>
+      <p>上传一份 FHIR R4 Bundle，定位告警并下载可共享的审计结果。</p>
+    </section>
+
+    <div class="workspace">
+      <section class="card upload-card" aria-labelledby="upload-title">
+        <h2 id="upload-title">上传 Bundle</h2>
+        <div id="drop-zone" class="drop-zone">
+          <div>
+            <p id="file-name" class="file-name">选择或拖入 Bundle JSON</p>
+            <p id="file-meta" class="file-meta">文件在这台 Mac 上处理</p>
+          </div>
+          <button id="choose-file" class="button secondary" type="button">选择文件</button>
+          <input id="bundle-file" type="file" accept=".json,application/json,application/fhir+json" aria-label="FHIR Bundle JSON" hidden>
+        </div>
+        <div class="upload-actions">
+          <button id="run-audit" class="button primary" type="button" disabled>运行审计</button>
+          <span id="run-status" role="status" aria-live="polite"></span>
+        </div>
+        <p id="upload-error" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <aside class="card scope-card" aria-labelledby="scope-title">
+        <h2 id="scope-title">检查范围</h2>
+        <ul class="scope-list">
+          <li><strong>Observation 状态</strong><span>FHIR R4 允许的状态值</span></li>
+          <li><strong>患者引用</strong><span>事务 Bundle 内的 UUID 引用</span></li>
+          <li><strong>血糖单位</strong><span>LOINC 2339-0 与常见长度单位</span></li>
+          <li><strong>用药请求</strong><span>RxNorm 编码与 Medication 引用</span></li>
+          <li><strong>就诊记录</strong><span>必填字段与起止时间</span></li>
+          <li><strong>实验室编码</strong><span>laboratory 类别结果的 LOINC 编码</span></li>
+          <li><strong>疑似重复</strong><span>同一测量证据的重复 Observation</span></li>
+          <li><strong>血糖负值</strong><span>LOINC 2339-0、UCUM mg/dL 的精确负浓度</span></li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="results" aria-labelledby="results-title" aria-busy="false">
+      <div class="results-heading">
+        <h2 id="results-title">审计结果</h2>
+        <a id="download-outcome" class="button secondary" hidden>下载 OperationOutcome</a>
+      </div>
+      <p id="results-placeholder" class="placeholder">上传文件并运行审计后，告警会显示在这里。</p>
+      <div id="result-data" hidden>
+        <dl class="metrics">
+          <div><dt>资源总数</dt><dd id="resource-count"></dd></div>
+          <div><dt>Observation</dt><dd id="observation-count"></dd></div>
+          <div><dt>告警</dt><dd id="finding-count"></dd></div>
+        </dl>
+        <p id="no-findings" class="empty-result" hidden>此次检查没有发现告警。</p>
+        <div id="findings" class="findings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell source-note" lang="en">Uses publicly available data from the U.S. National Library of Medicine, NIH, HHS. NLM assumes no responsibility for this product and does not endorse it.</footer>
+</body>
+</html>

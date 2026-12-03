@@ -1,0 +1,1184 @@
+{
+  "experiment": 4,
+  "split": "test",
+  "input": "all unmodified original patient Bundles in the frozen test split",
+  "source_archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+  "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19",
+  "auditor_source_sha256": "bfe81a4c9d4d57f77f200d27cafd753c60bbae91b74e88119d60e3127e7dd44b",
+  "bundle_count": 80,
+  "resource_count_all_types": 112858,
+  "audited_observation_count": 42977,
+  "alert_count": 0,
+  "affected_observation_count": 0,
+  "bundles_with_alerts": 0,
+  "alerts_per_100_audited_resources": 0.0,
+  "rule_counts": {
+    "invalid_observation_status": {
+      "input_count": 42977,
+      "alert_count": 0,
+      "alerts_per_100_rule_inputs": 0.0
+    },
+    "broken_patient_reference": {
+      "input_count": 42977,
+      "alert_count": 0,
+      "alerts_per_100_rule_inputs": 0.0
+    },
+    "incompatible_observation_unit": {
+      "input_count": 786,
+      "alert_count": 0,
+      "alerts_per_100_rule_inputs": 0.0
+    }
+  },
+  "denominator_notes": {
+    "overall": "All Observation resources scanned by the auditor. Other resource types are excluded.",
+    "invalid_observation_status": "Observations with status present.",
+    "broken_patient_reference": "Observations with an in-scope literal UUID subject reference in a transaction Bundle.",
+    "incompatible_observation_unit": "Observations coded LOINC 2339-0 with a string UCUM code in valueQuantity. The rule flags its explicitly supported length-unit codes."
+  },
+  "blood_glucose_ucum_code_counts": {
+    "mg/dL": 786
+  },
+  "bundles": [
+    {
+      "patient_id": "52a05b4d-4bc0-f5af-1425-754b8916a9d0",
+      "source_bundle": "Efren426_Botsford977_52a05b4d-4bc0-f5af-1425-754b8916a9d0.json",
+      "source_bundle_sha256": "80b6fc9345a764580b57e674e99d8af1941c5912b87fa27055735da31c4b47d0",
+      "bundle_entries": 1852,
+      "resource_count": 1852,
+      "audited_observation_count": 955,
+      "rule_input_counts": {
+        "invalid_observation_status": 955,
+        "broken_patient_reference": 955,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "c2e59c64-2e77-a738-7945-351e0c199f47",
+      "source_bundle": "Lannie207_Will178_c2e59c64-2e77-a738-7945-351e0c199f47.json",
+      "source_bundle_sha256": "7baedbdb1463962c0858be115d501a72c47b836eef47be73bac5a8ef198c607f",
+      "bundle_entries": 439,
+      "resource_count": 439,
+      "audited_observation_count": 167,
+      "rule_input_counts": {
+        "invalid_observation_status": 167,
+        "broken_patient_reference": 167,
+        "incompatible_observation_unit": 6
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "b6fd2527-228d-3c82-96ea-158bbb8186c7",
+      "source_bundle": "Edwardo860_Ruecker817_b6fd2527-228d-3c82-96ea-158bbb8186c7.json",
+      "source_bundle_sha256": "e540db6a6a94c6b81e0a7937df0d026771e4fafd0b5b6a2b15916ee7c8d7815d",
+      "bundle_entries": 629,
+      "resource_count": 629,
+      "audited_observation_count": 157,
+      "rule_input_counts": {
+        "invalid_observation_status": 157,
+        "broken_patient_reference": 157,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "127a360b-fa39-339a-c308-ddf7028b2ab1",
+      "source_bundle": "Gena729_Shirly501_Skiles927_127a360b-fa39-339a-c308-ddf7028b2ab1.json",
+      "source_bundle_sha256": "d76d0aa834c2c1f4a951f1748b89e473f1492c45d7a91d6e6b6cc05a06a7fa8c",
+      "bundle_entries": 824,
+      "resource_count": 824,
+      "audited_observation_count": 99,
+      "rule_input_counts": {
+        "invalid_observation_status": 99,
+        "broken_patient_reference": 99,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "source_bundle": "Raúl937_Tórrez28_757f26bc-508d-2a54-a5db-b7568fd06501.json",
+      "source_bundle_sha256": "bb067290ebe53c93d6aa6ec93ab6826d05c71dfca90cd82cdbee9d17de9bbd1a",
+      "bundle_entries": 924,
+      "resource_count": 924,
+      "audited_observation_count": 429,
+      "rule_input_counts": {
+        "invalid_observation_status": 429,
+        "broken_patient_reference": 429,
+        "incompatible_observation_unit": 8
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "source_bundle": "Eduardo902_Senger904_2163d940-1786-5e9d-0b7b-7ceaa8dec213.json",
+      "source_bundle_sha256": "2c9b883b353cd197c65f9c122851605879497f7fcbea068d5e199b5cba4be759",
+      "bundle_entries": 9155,
+      "resource_count": 9155,
+      "audited_observation_count": 3999,
+      "rule_input_counts": {
+        "invalid_observation_status": 3999,
+        "broken_patient_reference": 3999,
+        "incompatible_observation_unit": 88
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "383d3d0a-ae73-0904-9305-7faed49d61fc",
+      "source_bundle": "Gabriel934_Corwin846_383d3d0a-ae73-0904-9305-7faed49d61fc.json",
+      "source_bundle_sha256": "2ee0596de141017fdcbdbfd056fa4f1b6ae65e32ad8983f8ca19ccd08fbbd6de",
+      "bundle_entries": 1539,
+      "resource_count": 1539,
+      "audited_observation_count": 570,
+      "rule_input_counts": {
+        "invalid_observation_status": 570,
+        "broken_patient_reference": 570,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf",
+      "source_bundle": "Lekisha909_Danyelle408_Borer986_42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf.json",
+      "source_bundle_sha256": "c13e86cb9b83ff674e93386cd969ab623c3ca3a6abaff6b30f51a50a841c7510",
+      "bundle_entries": 700,
+      "resource_count": 700,
+      "audited_observation_count": 155,
+      "rule_input_counts": {
+        "invalid_observation_status": 155,
+        "broken_patient_reference": 155,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "43dbb5e5-26a4-168d-69b3-b0775bc0048e",
+      "source_bundle": "Rodney21_Hessel84_43dbb5e5-26a4-168d-69b3-b0775bc0048e.json",
+      "source_bundle_sha256": "ed871844d669909bf9acfdd2e59987a94ea91d592421fc9eccf2af1329df5403",
+      "bundle_entries": 4711,
+      "resource_count": 4711,
+      "audited_observation_count": 2590,
+      "rule_input_counts": {
+        "invalid_observation_status": 2590,
+        "broken_patient_reference": 2590,
+        "incompatible_observation_unit": 51
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "cb805b6f-208c-3b0d-46d7-b3545f165b4b",
+      "source_bundle": "Brad867_Will178_cb805b6f-208c-3b0d-46d7-b3545f165b4b.json",
+      "source_bundle_sha256": "8886b5173bc8ac71d7e2f08cdd34ea062f3e89b351565cb9f4757830e868581b",
+      "bundle_entries": 573,
+      "resource_count": 573,
+      "audited_observation_count": 248,
+      "rule_input_counts": {
+        "invalid_observation_status": 248,
+        "broken_patient_reference": 248,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "11e421b0-fe76-004a-62b3-d36985f78310",
+      "source_bundle": "Arturo47_Tamayo777_11e421b0-fe76-004a-62b3-d36985f78310.json",
+      "source_bundle_sha256": "95b864d871c41cc332e1f69aca7b911c210660ac6469655786c9252ff33c2507",
+      "bundle_entries": 770,
+      "resource_count": 770,
+      "audited_observation_count": 243,
+      "rule_input_counts": {
+        "invalid_observation_status": 243,
+        "broken_patient_reference": 243,
+        "incompatible_observation_unit": 5
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "339a269d-63cf-8324-1d23-6d81491a9fec",
+      "source_bundle": "Anjanette878_Konopelski743_339a269d-63cf-8324-1d23-6d81491a9fec.json",
+      "source_bundle_sha256": "155844914807c70f22af5f0b9d05c28a78661b128d4c2574fa93d79cf32b40fc",
+      "bundle_entries": 1063,
+      "resource_count": 1063,
+      "audited_observation_count": 180,
+      "rule_input_counts": {
+        "invalid_observation_status": 180,
+        "broken_patient_reference": 180,
+        "incompatible_observation_unit": 2
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ff512c84-447f-bfee-8529-6a4209da1579",
+      "source_bundle": "Clint766_Wolf938_ff512c84-447f-bfee-8529-6a4209da1579.json",
+      "source_bundle_sha256": "d58d79d41dffcb3ac700f2f667952dd375d939acabc9013560ff908e674e4be5",
+      "bundle_entries": 2135,
+      "resource_count": 2135,
+      "audited_observation_count": 1126,
+      "rule_input_counts": {
+        "invalid_observation_status": 1126,
+        "broken_patient_reference": 1126,
+        "incompatible_observation_unit": 6
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "source_bundle": "Alan320_Steuber698_468b138f-2c3e-9f27-b3b3-f1d2c35dbee8.json",
+      "source_bundle_sha256": "504b149ed687f695f176cdb32ebe9ae5cb2774569426145ef43017d5872a92e5",
+      "bundle_entries": 1279,
+      "resource_count": 1279,
+      "audited_observation_count": 480,
+      "rule_input_counts": {
+        "invalid_observation_status": 480,
+        "broken_patient_reference": 480,
+        "incompatible_observation_unit": 21
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "bf2c43ff-b241-aea2-8c28-ce929304577d",
+      "source_bundle": "Andrea7_Fritsch593_bf2c43ff-b241-aea2-8c28-ce929304577d.json",
+      "source_bundle_sha256": "4a8319cb145ffe837bfce91154facaf70c17e4e60b584841d169e419fa188c2f",
+      "bundle_entries": 507,
+      "resource_count": 507,
+      "audited_observation_count": 142,
+      "rule_input_counts": {
+        "invalid_observation_status": 142,
+        "broken_patient_reference": 142,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "d3405b72-bdce-8692-1f81-e6a88e56720e",
+      "source_bundle": "Carey440_Romaine793_McGlynn426_d3405b72-bdce-8692-1f81-e6a88e56720e.json",
+      "source_bundle_sha256": "b011b0a142a670b52da9cd2ce2b65abd6ecfb57c64cc02254e119f9230122745",
+      "bundle_entries": 1328,
+      "resource_count": 1328,
+      "audited_observation_count": 441,
+      "rule_input_counts": {
+        "invalid_observation_status": 441,
+        "broken_patient_reference": 441,
+        "incompatible_observation_unit": 20
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "7905b453-b4ab-08c1-48f7-410cc8762933",
+      "source_bundle": "Mathew182_Cremin516_7905b453-b4ab-08c1-48f7-410cc8762933.json",
+      "source_bundle_sha256": "d56c9aba578475181969133be91b8aa740d18a51cb98b3d1f777cf2132e62dd4",
+      "bundle_entries": 418,
+      "resource_count": 418,
+      "audited_observation_count": 127,
+      "rule_input_counts": {
+        "invalid_observation_status": 127,
+        "broken_patient_reference": 127,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "85a09be1-8cdb-22ec-2239-a729b51bca70",
+      "source_bundle": "Cecilia788_Zamudio115_85a09be1-8cdb-22ec-2239-a729b51bca70.json",
+      "source_bundle_sha256": "1d8a33d25b4d4d765a181de84a2e1be5b1ae8cd6eb11ae67a8bba123c0fdb47e",
+      "bundle_entries": 795,
+      "resource_count": 795,
+      "audited_observation_count": 175,
+      "rule_input_counts": {
+        "invalid_observation_status": 175,
+        "broken_patient_reference": 175,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "source_bundle": "Gordon377_Lemke654_762bfd88-3c87-6bbb-7e5e-fe2b07e51a86.json",
+      "source_bundle_sha256": "7ea0951fc0479a7c8a2c68db002129cd4d629df24ae97facd130e71a2abb83fb",
+      "bundle_entries": 1070,
+      "resource_count": 1070,
+      "audited_observation_count": 478,
+      "rule_input_counts": {
+        "invalid_observation_status": 478,
+        "broken_patient_reference": 478,
+        "incompatible_observation_unit": 22
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "80ce0a43-72b5-c03c-0698-6365ae9d0fcc",
+      "source_bundle": "Albert312_O'Connell601_80ce0a43-72b5-c03c-0698-6365ae9d0fcc.json",
+      "source_bundle_sha256": "ef681b09fbee06f79c9a10ebfac79cf3ee45ef0fdc90f39f69be529b881ba4b3",
+      "bundle_entries": 677,
+      "resource_count": 677,
+      "audited_observation_count": 105,
+      "rule_input_counts": {
+        "invalid_observation_status": 105,
+        "broken_patient_reference": 105,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "251d2e2e-19bd-7e2f-85e4-dc3bea82baa6",
+      "source_bundle": "Dawn804_Violeta106_Towne435_251d2e2e-19bd-7e2f-85e4-dc3bea82baa6.json",
+      "source_bundle_sha256": "ad0afcd137c2eb286963246f1b16db46b9866734680f9c3a0c90932b6fa80dae",
+      "bundle_entries": 514,
+      "resource_count": 514,
+      "audited_observation_count": 111,
+      "rule_input_counts": {
+        "invalid_observation_status": 111,
+        "broken_patient_reference": 111,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "source_bundle": "Aleta47_Spencer878_9ab952b0-16a8-2973-2753-3b8c5cf6a5e6.json",
+      "source_bundle_sha256": "e2da39d5f31755d8d5c3f885c979baa39230a837d6b59624b041b2f95bb6c1cf",
+      "bundle_entries": 5924,
+      "resource_count": 5924,
+      "audited_observation_count": 2133,
+      "rule_input_counts": {
+        "invalid_observation_status": 2133,
+        "broken_patient_reference": 2133,
+        "incompatible_observation_unit": 52
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "723fc86c-78db-4cda-e3c6-a7ff781ef547",
+      "source_bundle": "Richard937_Torp761_723fc86c-78db-4cda-e3c6-a7ff781ef547.json",
+      "source_bundle_sha256": "5b055a2bc3cec7d1630918fa6e13a939d2757e1a57620e16abec74c90931d2cd",
+      "bundle_entries": 487,
+      "resource_count": 487,
+      "audited_observation_count": 193,
+      "rule_input_counts": {
+        "invalid_observation_status": 193,
+        "broken_patient_reference": 193,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "bee78750-70e4-61ba-af57-9a5f0f3586eb",
+      "source_bundle": "Lauretta754_Grant908_bee78750-70e4-61ba-af57-9a5f0f3586eb.json",
+      "source_bundle_sha256": "13de427252171c606c42e85be4776d7ed908135394770945d6350074a2c74f59",
+      "bundle_entries": 338,
+      "resource_count": 338,
+      "audited_observation_count": 164,
+      "rule_input_counts": {
+        "invalid_observation_status": 164,
+        "broken_patient_reference": 164,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "96a6c164-3fa2-a111-6b48-345973ee0713",
+      "source_bundle": "Ezra452_Hermiston71_96a6c164-3fa2-a111-6b48-345973ee0713.json",
+      "source_bundle_sha256": "6ac6548c4ef07db797a1acb6ef61d7465860c62b2510af31245eb49910cb6c24",
+      "bundle_entries": 364,
+      "resource_count": 364,
+      "audited_observation_count": 83,
+      "rule_input_counts": {
+        "invalid_observation_status": 83,
+        "broken_patient_reference": 83,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "source_bundle": "Saundra460_Lowe577_a2b61c0a-6085-ca0f-dacd-7aa144f79583.json",
+      "source_bundle_sha256": "3b6eff0bb1b2cdcf56371c7cc67a8c3c5f9f099dac5e16e6018a829440c7d0dd",
+      "bundle_entries": 563,
+      "resource_count": 563,
+      "audited_observation_count": 82,
+      "rule_input_counts": {
+        "invalid_observation_status": 82,
+        "broken_patient_reference": 82,
+        "incompatible_observation_unit": 1
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "40d21d8c-1b90-731e-ff08-b28e2da96950",
+      "source_bundle": "Sharyl439_Nell215_Williamson769_40d21d8c-1b90-731e-ff08-b28e2da96950.json",
+      "source_bundle_sha256": "3bc9e8aaafc039f1baa7b23e4efb4d63ccd119abfa4a5d17a673ce973b82290e",
+      "bundle_entries": 462,
+      "resource_count": 462,
+      "audited_observation_count": 81,
+      "rule_input_counts": {
+        "invalid_observation_status": 81,
+        "broken_patient_reference": 81,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "99b963b2-4497-97fb-d183-5798c1ba109d",
+      "source_bundle": "Benjamin360_Nikolaus26_99b963b2-4497-97fb-d183-5798c1ba109d.json",
+      "source_bundle_sha256": "778397e420b4cb590906ce6bdb3d4d4dc71d2cdf2796945f5752b4da981a9cdc",
+      "bundle_entries": 474,
+      "resource_count": 474,
+      "audited_observation_count": 128,
+      "rule_input_counts": {
+        "invalid_observation_status": 128,
+        "broken_patient_reference": 128,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "source_bundle": "Michale231_O'Connell601_5ba486ef-8165-126d-a3bb-6077d8d9498a.json",
+      "source_bundle_sha256": "76acd7f2c0c11728a232cfbd06471251faf516c378fab1f6b12ce8da33a5da38",
+      "bundle_entries": 720,
+      "resource_count": 720,
+      "audited_observation_count": 294,
+      "rule_input_counts": {
+        "invalid_observation_status": 294,
+        "broken_patient_reference": 294,
+        "incompatible_observation_unit": 12
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "d4176827-ad55-7702-dec3-38d3207a8ed9",
+      "source_bundle": "Yuette836_Prosacco716_d4176827-ad55-7702-dec3-38d3207a8ed9.json",
+      "source_bundle_sha256": "1589334e3f56cc792262a1ff7121ba0b84949771721c2f1a5042a039ef8532c5",
+      "bundle_entries": 709,
+      "resource_count": 709,
+      "audited_observation_count": 89,
+      "rule_input_counts": {
+        "invalid_observation_status": 89,
+        "broken_patient_reference": 89,
+        "incompatible_observation_unit": 3
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ea724e3b-d4d0-cba3-4813-5469a5b779ae",
+      "source_bundle": "Georgia502_Leffler128_ea724e3b-d4d0-cba3-4813-5469a5b779ae.json",
+      "source_bundle_sha256": "4e2d4f0e30ee22a5767620be90648aa52647c75eeda5c4a42929fcc80e37baf3",
+      "bundle_entries": 856,
+      "resource_count": 856,
+      "audited_observation_count": 129,
+      "rule_input_counts": {
+        "invalid_observation_status": 129,
+        "broken_patient_reference": 129,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "source_bundle": "Louetta798_Opal236_Roberts511_ad9e91e7-2bdc-eeae-7052-65d3aeb811da.json",
+      "source_bundle_sha256": "359f62a03a84e6777ece713d744af9d1ef32f2295c825facca189e510c2f9085",
+      "bundle_entries": 9263,
+      "resource_count": 9263,
+      "audited_observation_count": 3866,
+      "rule_input_counts": {
+        "invalid_observation_status": 3866,
+        "broken_patient_reference": 3866,
+        "incompatible_observation_unit": 70
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ca24c746-ea13-3012-04b2-d2123f0340ea",
+      "source_bundle": "Colby655_Conroy74_ca24c746-ea13-3012-04b2-d2123f0340ea.json",
+      "source_bundle_sha256": "595f341d043720a37788b5e1aab256bcba10ca9e62197e490f4bf173682d99ac",
+      "bundle_entries": 485,
+      "resource_count": 485,
+      "audited_observation_count": 145,
+      "rule_input_counts": {
+        "invalid_observation_status": 145,
+        "broken_patient_reference": 145,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "808eba10-ea91-2718-a034-e56bfba4acbb",
+      "source_bundle": "Guadalupe206_Torp761_808eba10-ea91-2718-a034-e56bfba4acbb.json",
+      "source_bundle_sha256": "fe7dee6f43a4d6a8bf0c11170142f6bd757cbc53acb0ac1000b15c2d8f3fa68d",
+      "bundle_entries": 824,
+      "resource_count": 824,
+      "audited_observation_count": 279,
+      "rule_input_counts": {
+        "invalid_observation_status": 279,
+        "broken_patient_reference": 279,
+        "incompatible_observation_unit": 11
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "316b4ce5-cc5f-71da-4eed-de734de2418f",
+      "source_bundle": "An125_Zulauf375_316b4ce5-cc5f-71da-4eed-de734de2418f.json",
+      "source_bundle_sha256": "d818d9cfc5608b317394342c79b24d0567c4f2c04d6ec451025e3f78ef72ff70",
+      "bundle_entries": 409,
+      "resource_count": 409,
+      "audited_observation_count": 178,
+      "rule_input_counts": {
+        "invalid_observation_status": 178,
+        "broken_patient_reference": 178,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ba5bdf61-b6eb-de01-cce7-b69b6f4948bc",
+      "source_bundle": "Raeann749_Tillman293_ba5bdf61-b6eb-de01-cce7-b69b6f4948bc.json",
+      "source_bundle_sha256": "06e2c077bc40c0eb0fe3feef1a1791499767128085b60b024f9317fbaa72d3e1",
+      "bundle_entries": 473,
+      "resource_count": 473,
+      "audited_observation_count": 107,
+      "rule_input_counts": {
+        "invalid_observation_status": 107,
+        "broken_patient_reference": 107,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "1635615a-f032-2ba6-dc76-8eff0691f625",
+      "source_bundle": "Alfredia958_Rau926_1635615a-f032-2ba6-dc76-8eff0691f625.json",
+      "source_bundle_sha256": "c6b57aa9d482ea40003659027b8a0b1379b928cc6c45b5b790d063c4ad56eeb7",
+      "bundle_entries": 720,
+      "resource_count": 720,
+      "audited_observation_count": 77,
+      "rule_input_counts": {
+        "invalid_observation_status": 77,
+        "broken_patient_reference": 77,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "613d7185-fc67-ac6d-e1d7-f86cc90f82ab",
+      "source_bundle": "Cindie288_Auer97_613d7185-fc67-ac6d-e1d7-f86cc90f82ab.json",
+      "source_bundle_sha256": "ffe1d5464f23774cb4c957625fbff67b26edcb7f4787f0f3103824da3196324a",
+      "bundle_entries": 595,
+      "resource_count": 595,
+      "audited_observation_count": 123,
+      "rule_input_counts": {
+        "invalid_observation_status": 123,
+        "broken_patient_reference": 123,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "063744d1-b047-2d66-a098-0fef33172025",
+      "source_bundle": "Joesph309_Frami345_063744d1-b047-2d66-a098-0fef33172025.json",
+      "source_bundle_sha256": "5864639a6dbe45d64ce5651c3e37f2838a6d5b3c639cd2778e86148163c312f8",
+      "bundle_entries": 454,
+      "resource_count": 454,
+      "audited_observation_count": 200,
+      "rule_input_counts": {
+        "invalid_observation_status": 200,
+        "broken_patient_reference": 200,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "06d8ef72-3b40-91cf-8f05-662cc5fc3c89",
+      "source_bundle": "Luke971_Ratke343_06d8ef72-3b40-91cf-8f05-662cc5fc3c89.json",
+      "source_bundle_sha256": "a6dd6a1895e3a39a3f314c99e521c75e9fc02d4c0c3396ca72d8b40b0e76ddf9",
+      "bundle_entries": 660,
+      "resource_count": 660,
+      "audited_observation_count": 155,
+      "rule_input_counts": {
+        "invalid_observation_status": 155,
+        "broken_patient_reference": 155,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "4444ba29-2c37-094c-228a-f9a42a443f7e",
+      "source_bundle": "Abby752_Muller251_4444ba29-2c37-094c-228a-f9a42a443f7e.json",
+      "source_bundle_sha256": "39328d49c00e20314ccb89c9a9c305874cc64d755940862e28d78fc3c016a611",
+      "bundle_entries": 356,
+      "resource_count": 356,
+      "audited_observation_count": 76,
+      "rule_input_counts": {
+        "invalid_observation_status": 76,
+        "broken_patient_reference": 76,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "source_bundle": "Adolfo777_Skiles927_a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654.json",
+      "source_bundle_sha256": "e4a9d674ef6960733cee80b28b0666d2afe5988a8b18f9e6fc268269c3404dc5",
+      "bundle_entries": 943,
+      "resource_count": 943,
+      "audited_observation_count": 284,
+      "rule_input_counts": {
+        "invalid_observation_status": 284,
+        "broken_patient_reference": 284,
+        "incompatible_observation_unit": 13
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "b0458bbc-1aba-98fb-10c7-01622ae8e61a",
+      "source_bundle": "Thu65_Detra426_Ondricka197_b0458bbc-1aba-98fb-10c7-01622ae8e61a.json",
+      "source_bundle_sha256": "319c43e9da12958213be932e95db4a1f45599cbf2d66c9a51b047198a6dde429",
+      "bundle_entries": 838,
+      "resource_count": 838,
+      "audited_observation_count": 261,
+      "rule_input_counts": {
+        "invalid_observation_status": 261,
+        "broken_patient_reference": 261,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "e277ddc2-0d44-ce6c-fd70-9270332ca5cb",
+      "source_bundle": "Odis959_Heidenreich818_e277ddc2-0d44-ce6c-fd70-9270332ca5cb.json",
+      "source_bundle_sha256": "84967dca50abded2d0e2570266c7f2a27d095f4e47d5c6ad51f1e633420cc372",
+      "bundle_entries": 394,
+      "resource_count": 394,
+      "audited_observation_count": 179,
+      "rule_input_counts": {
+        "invalid_observation_status": 179,
+        "broken_patient_reference": 179,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "ecd728f6-4572-0271-118a-5d41239972c3",
+      "source_bundle": "Denyse846_Homenick806_ecd728f6-4572-0271-118a-5d41239972c3.json",
+      "source_bundle_sha256": "e1f1448a8c767ae6c40455d489c60b18aeeb233fa8b23c246678bca7205d963c",
+      "bundle_entries": 389,
+      "resource_count": 389,
+      "audited_observation_count": 188,
+      "rule_input_counts": {
+        "invalid_observation_status": 188,
+        "broken_patient_reference": 188,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "2f41e489-8f66-3628-d4b9-f9b670e495c4",
+      "source_bundle": "Brain142_Smith67_2f41e489-8f66-3628-d4b9-f9b670e495c4.json",
+      "source_bundle_sha256": "7e6a8f2fd272e8c62269efde4feae9e3742a6b2dca227bd03738f94a43ed6907",
+      "bundle_entries": 196,
+      "resource_count": 196,
+      "audited_observation_count": 102,
+      "rule_input_counts": {
+        "invalid_observation_status": 102,
+        "broken_patient_reference": 102,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "777845b9-bf5c-76cb-ac22-55c196a9a685",
+      "source_bundle": "Hugo693_Rogahn59_777845b9-bf5c-76cb-ac22-55c196a9a685.json",
+      "source_bundle_sha256": "4dc1472236818405f304f11149044f928235edb89c588d4ef216e620d824a022",
+      "bundle_entries": 849,
+      "resource_count": 849,
+      "audited_observation_count": 185,
+      "rule_input_counts": {
+        "invalid_observation_status": 185,
+        "broken_patient_reference": 185,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "a2634da0-e594-9179-3046-226ad2583911",
+      "source_bundle": "Despina962_Ami949_Maggio310_a2634da0-e594-9179-3046-226ad2583911.json",
+      "source_bundle_sha256": "2f7b4f513e81c806aa6bacd47e7ac5350ef00faa499f3db8babbd4ceb9dd8fea",
+      "bundle_entries": 2111,
+      "resource_count": 2111,
+      "audited_observation_count": 651,
+      "rule_input_counts": {
+        "invalid_observation_status": 651,
+        "broken_patient_reference": 651,
+        "incompatible_observation_unit": 13
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "source_bundle": "Devon268_Beier427_c36239fd-0c49-93a6-f486-55e4f94077ab.json",
+      "source_bundle_sha256": "a918b12d80a8a23bd942d7498a25ebfa096cd2a36b0baaf22ece10cb5cced26a",
+      "bundle_entries": 934,
+      "resource_count": 934,
+      "audited_observation_count": 372,
+      "rule_input_counts": {
+        "invalid_observation_status": 372,
+        "broken_patient_reference": 372,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "2be9a987-ffc2-7252-5614-0659f1aff208",
+      "source_bundle": "Shyla233_Risa429_Gleason633_2be9a987-ffc2-7252-5614-0659f1aff208.json",
+      "source_bundle_sha256": "84e81daefb89dee20e888d56cbea2b7627e3fcd83ef2469211d7f2904123ba99",
+      "bundle_entries": 957,
+      "resource_count": 957,
+      "audited_observation_count": 138,
+      "rule_input_counts": {
+        "invalid_observation_status": 138,
+        "broken_patient_reference": 138,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "5be8161e-cfc3-295b-adf7-ece4d0a5d035",
+      "source_bundle": "Vanesa40_Willms744_5be8161e-cfc3-295b-adf7-ece4d0a5d035.json",
+      "source_bundle_sha256": "1ba8d51995ef4dbe0cd6f7eb1f9254ae3ded258d7f8bc69b35e287dbb9e86d2d",
+      "bundle_entries": 399,
+      "resource_count": 399,
+      "audited_observation_count": 123,
+      "rule_input_counts": {
+        "invalid_observation_status": 123,
+        "broken_patient_reference": 123,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "157a7ab0-f465-4d45-8e83-4bc923faba0d",
+      "source_bundle": "Arron144_Spinka232_157a7ab0-f465-4d45-8e83-4bc923faba0d.json",
+      "source_bundle_sha256": "d64dd89c162eeb6766533e03a9c89e09981bdcd8a590943007e2a038eae853df",
+      "bundle_entries": 705,
+      "resource_count": 705,
+      "audited_observation_count": 298,
+      "rule_input_counts": {
+        "invalid_observation_status": 298,
+        "broken_patient_reference": 298,
+        "incompatible_observation_unit": 8
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4",
+      "source_bundle": "Blaine377_Stoltenberg489_4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4.json",
+      "source_bundle_sha256": "f5439007d07155546f7dda3cc8601e5867b3fb1613ab7b4d5169fa963010031d",
+      "bundle_entries": 298,
+      "resource_count": 298,
+      "audited_observation_count": 91,
+      "rule_input_counts": {
+        "invalid_observation_status": 91,
+        "broken_patient_reference": 91,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "dbc21b51-df90-6c9a-dd09-294eb04171aa",
+      "source_bundle": "Marcos263_Gaona896_dbc21b51-df90-6c9a-dd09-294eb04171aa.json",
+      "source_bundle_sha256": "efc4aed4c81ce44bd834ea52d944b84559542ec91c542a0ed3c7dc60bc75de0b",
+      "bundle_entries": 686,
+      "resource_count": 686,
+      "audited_observation_count": 156,
+      "rule_input_counts": {
+        "invalid_observation_status": 156,
+        "broken_patient_reference": 156,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "48752431-2be8-4af8-964b-0b1220989498",
+      "source_bundle": "Yanira774_Nienow652_48752431-2be8-4af8-964b-0b1220989498.json",
+      "source_bundle_sha256": "71edba8c1e18ae9d54f31a2c5bc2beebe6c185dda28021a00ecacee8cd44eb3f",
+      "bundle_entries": 496,
+      "resource_count": 496,
+      "audited_observation_count": 150,
+      "rule_input_counts": {
+        "invalid_observation_status": 150,
+        "broken_patient_reference": 150,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "4d8be57f-fedc-0cd1-7f2c-75dd1ff3eb18",
+      "source_bundle": "Willard975_Vandervort697_4d8be57f-fedc-0cd1-7f2c-75dd1ff3eb18.json",
+      "source_bundle_sha256": "8849bfc196f7b512123bb0888a07e9a0382e6b233a934472acabba829813a97a",
+      "bundle_entries": 610,
+      "resource_count": 610,
+      "audited_observation_count": 221,
+      "rule_input_counts": {
+        "invalid_observation_status": 221,
+        "broken_patient_reference": 221,
+        "incompatible_observation_unit": 9
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "source_bundle": "Rhett759_DuBuque211_57e3b14d-44d4-abad-3fb4-77c5ef55cfd5.json",
+      "source_bundle_sha256": "3004e94865073e147c9a0e12ff67e7d67b4c38b4809bda4d0693f2f50e6eb8a6",
+      "bundle_entries": 777,
+      "resource_count": 777,
+      "audited_observation_count": 236,
+      "rule_input_counts": {
+        "invalid_observation_status": 236,
+        "broken_patient_reference": 236,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "490a1eec-55b2-2b28-f610-fac68d703ce8",
+      "source_bundle": "Landon622_Labadie908_490a1eec-55b2-2b28-f610-fac68d703ce8.json",
+      "source_bundle_sha256": "2fe9ee6be440d8a4cdda0934e9bf4bf3cc0d8ac132b3bf0dcba1d6b2166ccabb",
+      "bundle_entries": 300,
+      "resource_count": 300,
+      "audited_observation_count": 91,
+      "rule_input_counts": {
+        "invalid_observation_status": 91,
+        "broken_patient_reference": 91,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "source_bundle": "Kerry175_Schulist381_a9c3221c-0bbf-4761-7c81-ace59deb2c5e.json",
+      "source_bundle_sha256": "0a3d1dd14b7468c533adaefb8d8409701c9f8b9c6a166a5493c08f5e780ee89a",
+      "bundle_entries": 437,
+      "resource_count": 437,
+      "audited_observation_count": 162,
+      "rule_input_counts": {
+        "invalid_observation_status": 162,
+        "broken_patient_reference": 162,
+        "incompatible_observation_unit": 6
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "327dfed3-d93c-97c9-b79a-0eec148520fd",
+      "source_bundle": "Cristobal567_Koepp521_327dfed3-d93c-97c9-b79a-0eec148520fd.json",
+      "source_bundle_sha256": "ee9340d7e69497fa28d0469979af283ff52e805bccc55b18f99ce43c34588a77",
+      "bundle_entries": 353,
+      "resource_count": 353,
+      "audited_observation_count": 84,
+      "rule_input_counts": {
+        "invalid_observation_status": 84,
+        "broken_patient_reference": 84,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "d7505dab-cdcb-921e-2531-ecc435dfe435",
+      "source_bundle": "Xavier983_Effertz744_d7505dab-cdcb-921e-2531-ecc435dfe435.json",
+      "source_bundle_sha256": "1ddf41c0d98f41f0c935443f54423eab36bf64f0d932d919726f827c050f23a1",
+      "bundle_entries": 864,
+      "resource_count": 864,
+      "audited_observation_count": 196,
+      "rule_input_counts": {
+        "invalid_observation_status": 196,
+        "broken_patient_reference": 196,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "source_bundle": "Ashton21_Crist667_a46f1644-55f9-9e9e-440d-9246e698386c.json",
+      "source_bundle_sha256": "a7016d8e3c992cf9ab5f37f118465e64320e61a4f434db647f8573e0774aa12d",
+      "bundle_entries": 919,
+      "resource_count": 919,
+      "audited_observation_count": 338,
+      "rule_input_counts": {
+        "invalid_observation_status": 338,
+        "broken_patient_reference": 338,
+        "incompatible_observation_unit": 11
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+      "source_bundle": "Vallie201_Kling921_4f85a662-02cf-46e4-7f84-3c6838f2b51b.json",
+      "source_bundle_sha256": "ff86d6f94f0a08d1fd80e634ae00c79d466ea89182e3e21b17232684764faf8f",
+      "bundle_entries": 852,
+      "resource_count": 852,
+      "audited_observation_count": 244,
+      "rule_input_counts": {
+        "invalid_observation_status": 244,
+        "broken_patient_reference": 244,
+        "incompatible_observation_unit": 11
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "source_bundle": "Mei233_Dyan186_Hodkiewicz467_d219a50e-31ae-7837-d092-933a508cc9fc.json",
+      "source_bundle_sha256": "70d510a9488f5355a7e52d34ebaa9b81ce0ff939d2fd9d64d53b108b5cbb0ac8",
+      "bundle_entries": 711,
+      "resource_count": 711,
+      "audited_observation_count": 247,
+      "rule_input_counts": {
+        "invalid_observation_status": 247,
+        "broken_patient_reference": 247,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "9bcae05d-d7d3-9414-01d5-2f83c6d45e82",
+      "source_bundle": "Eloise59_Yvonne357_Heller342_9bcae05d-d7d3-9414-01d5-2f83c6d45e82.json",
+      "source_bundle_sha256": "db237cd5729ce8cdcb18cfc311c362be6177613b7c48d375ef644568ee79e0f0",
+      "bundle_entries": 10714,
+      "resource_count": 10714,
+      "audited_observation_count": 3925,
+      "rule_input_counts": {
+        "invalid_observation_status": 3925,
+        "broken_patient_reference": 3925,
+        "incompatible_observation_unit": 58
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "007c369c-6a06-3bb9-d952-0adf0050e573",
+      "source_bundle": "Jonas187_Gibson10_007c369c-6a06-3bb9-d952-0adf0050e573.json",
+      "source_bundle_sha256": "a2b5875ea48fed9034353b3ef632ce9733f10db3550444e14311c2c97e8f006e",
+      "bundle_entries": 734,
+      "resource_count": 734,
+      "audited_observation_count": 282,
+      "rule_input_counts": {
+        "invalid_observation_status": 282,
+        "broken_patient_reference": 282,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "e15bd908-5fb0-812e-a906-ada654219f21",
+      "source_bundle": "Andrew29_Walsh511_e15bd908-5fb0-812e-a906-ada654219f21.json",
+      "source_bundle_sha256": "6e35407a253e58e6f5fa719a09f21ce483986a5847da08313f4c5574cab1ea02",
+      "bundle_entries": 462,
+      "resource_count": 462,
+      "audited_observation_count": 135,
+      "rule_input_counts": {
+        "invalid_observation_status": 135,
+        "broken_patient_reference": 135,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "03aa8b43-e563-2b30-550b-1a5f43b30b9c",
+      "source_bundle": "Pauline896_Macejkovic424_03aa8b43-e563-2b30-550b-1a5f43b30b9c.json",
+      "source_bundle_sha256": "47526646689e19f2686f751412c265be44a547922f9952249d0e4163d86d1d49",
+      "bundle_entries": 431,
+      "resource_count": 431,
+      "audited_observation_count": 118,
+      "rule_input_counts": {
+        "invalid_observation_status": 118,
+        "broken_patient_reference": 118,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "source_bundle": "Kelvin159_McKenzie376_06be1445-70a6-5c40-ffb9-ab17944c2f4d.json",
+      "source_bundle_sha256": "ed98b57682a2d380abe90837b1c7b2852bcdb86dc69d4c593e419cf95246e182",
+      "bundle_entries": 430,
+      "resource_count": 430,
+      "audited_observation_count": 124,
+      "rule_input_counts": {
+        "invalid_observation_status": 124,
+        "broken_patient_reference": 124,
+        "incompatible_observation_unit": 2
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "21d38ce9-19dc-4cc9-b9c3-fdf567e268b8",
+      "source_bundle": "Neil122_Keeling57_21d38ce9-19dc-4cc9-b9c3-fdf567e268b8.json",
+      "source_bundle_sha256": "3df77f64db6bd4da6be1cac45e49c9e71423548fc377cc7a8d5d581c819716c2",
+      "bundle_entries": 2606,
+      "resource_count": 2606,
+      "audited_observation_count": 1519,
+      "rule_input_counts": {
+        "invalid_observation_status": 1519,
+        "broken_patient_reference": 1519,
+        "incompatible_observation_unit": 26
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "93389bb2-7868-761f-51cd-169e6e52a78f",
+      "source_bundle": "Milan77_Batz141_93389bb2-7868-761f-51cd-169e6e52a78f.json",
+      "source_bundle_sha256": "fb25326128dcb3c12257b2dd230202402b27733919d871798f3303f2b0c2f8f0",
+      "bundle_entries": 1541,
+      "resource_count": 1541,
+      "audited_observation_count": 651,
+      "rule_input_counts": {
+        "invalid_observation_status": 651,
+        "broken_patient_reference": 651,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "source_bundle": "Treva754_Schmidt332_97983629-5546-c21b-9e5a-3b72e7ea4ce3.json",
+      "source_bundle_sha256": "322c2c98d337f9de6343098a6c436fcbb37e92b266ef80824920826031e9e8f4",
+      "bundle_entries": 11472,
+      "resource_count": 11472,
+      "audited_observation_count": 4459,
+      "rule_input_counts": {
+        "invalid_observation_status": 4459,
+        "broken_patient_reference": 4459,
+        "incompatible_observation_unit": 93
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "source_bundle": "Noe500_Murazik203_dc3a65be-7f97-0bc5-05c9-75a86a66e073.json",
+      "source_bundle_sha256": "2e0d2053585e82156544339187d8e84d627f19a57e42701f919051941ca878fa",
+      "bundle_entries": 1312,
+      "resource_count": 1312,
+      "audited_observation_count": 424,
+      "rule_input_counts": {
+        "invalid_observation_status": 424,
+        "broken_patient_reference": 424,
+        "incompatible_observation_unit": 12
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "5c97f756-0303-f835-5110-6e0f40c1308f",
+      "source_bundle": "Megan108_Becker968_5c97f756-0303-f835-5110-6e0f40c1308f.json",
+      "source_bundle_sha256": "ae0ee1a0a2112d15b28b43a7b3735f0f9c489f56f3080b78afab5d8bf99543a4",
+      "bundle_entries": 486,
+      "resource_count": 486,
+      "audited_observation_count": 138,
+      "rule_input_counts": {
+        "invalid_observation_status": 138,
+        "broken_patient_reference": 138,
+        "incompatible_observation_unit": 1
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "8cc9a0a4-2cfe-6168-4e83-d81dee208e3a",
+      "source_bundle": "Emile522_Boyle917_8cc9a0a4-2cfe-6168-4e83-d81dee208e3a.json",
+      "source_bundle_sha256": "52df4397109f00b1a3de5b795d744170b08b7f3d4b55bb1c344da22da1985109",
+      "bundle_entries": 799,
+      "resource_count": 799,
+      "audited_observation_count": 242,
+      "rule_input_counts": {
+        "invalid_observation_status": 242,
+        "broken_patient_reference": 242,
+        "incompatible_observation_unit": 10
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "source_bundle": "Milford485_Stracke611_867dd685-52f3-ac4b-990d-e3feb97c506e.json",
+      "source_bundle_sha256": "949890ecd96a8d326776cbd667089c115866ec07669b7da084f479e5c586654c",
+      "bundle_entries": 3258,
+      "resource_count": 3258,
+      "audited_observation_count": 1869,
+      "rule_input_counts": {
+        "invalid_observation_status": 1869,
+        "broken_patient_reference": 1869,
+        "incompatible_observation_unit": 37
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "843db947-4ffd-6f60-2ed0-8c1bbb286070",
+      "source_bundle": "Wilbur107_Goldner995_843db947-4ffd-6f60-2ed0-8c1bbb286070.json",
+      "source_bundle_sha256": "abaee6b17198e227f72495e99e69e1400c6b6434b325d2daedd501c8e05f0545",
+      "bundle_entries": 4107,
+      "resource_count": 4107,
+      "audited_observation_count": 2194,
+      "rule_input_counts": {
+        "invalid_observation_status": 2194,
+        "broken_patient_reference": 2194,
+        "incompatible_observation_unit": 38
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "45737bd5-f05a-0e87-e56d-1e01b12b3b53",
+      "source_bundle": "Chas63_Dibbert990_45737bd5-f05a-0e87-e56d-1e01b12b3b53.json",
+      "source_bundle_sha256": "f999b6fbb424329a3ae473ce25e5b5750ea2e989e746cdec26bd5e05816922e0",
+      "bundle_entries": 237,
+      "resource_count": 237,
+      "audited_observation_count": 114,
+      "rule_input_counts": {
+        "invalid_observation_status": 114,
+        "broken_patient_reference": 114,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "9f5499d0-6787-12e4-4bed-06647ef73433",
+      "source_bundle": "Malcom15_Kilback373_9f5499d0-6787-12e4-4bed-06647ef73433.json",
+      "source_bundle_sha256": "489b8f7fe1f67912b6e9b8f67adafc86dd74ccf20e8a80179f7df281bdddcec7",
+      "bundle_entries": 844,
+      "resource_count": 844,
+      "audited_observation_count": 160,
+      "rule_input_counts": {
+        "invalid_observation_status": 160,
+        "broken_patient_reference": 160,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    },
+    {
+      "patient_id": "bc28ad42-d284-4cc5-e079-e86fbc180953",
+      "source_bundle": "Krystyna791_Jean712_Senger904_bc28ad42-d284-4cc5-e079-e86fbc180953.json",
+      "source_bundle_sha256": "60e082ff3b076a8682214dccac6e866047d333a598a8e6e595118d5b4ed0c6a4",
+      "bundle_entries": 369,
+      "resource_count": 369,
+      "audited_observation_count": 67,
+      "rule_input_counts": {
+        "invalid_observation_status": 67,
+        "broken_patient_reference": 67,
+        "incompatible_observation_unit": 0
+      },
+      "alert_count": 0
+    }
+  ],
+  "alerts": [],
+  "alert_review": {
+    "alerts_to_review": 0,
+    "alerts_reviewed": 0,
+    "classification_counts": {
+      "actual_data_problem": 0,
+      "false_positive": 0,
+      "insufficient_evidence": 0
+    },
+    "reviewed_cases": [],
+    "note": "The auditor emitted no alerts, so individual adjudication was not applicable."
+  },
+  "independent_source_cross_check": {
+    "observation_status_counts": {
+      "final": 42977
+    },
+    "observation_patient_references_resolved_within_own_bundle": 42977,
+    "loinc_2339_0_ucum_code_counts": {
+      "mg/dL": 786
+    }
+  }
+}

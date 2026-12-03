@@ -1,0 +1,65 @@
+{
+  "comparison_case": "dev-04",
+  "original_bundle_checksum": "bd6c00f5fc1a59141d16c545f1e11c036c0fba8f7719f09be99c43b4027e3855",
+  "validator": "HL7 FHIR Validator CLI 7.0.8",
+  "source_definitions": {
+    "synthea_exporter": "https://github.com/synthetichealth/synthea/blob/0857400/src/main/java/org/mitre/synthea/export/FhirR4.java#L779-L791",
+    "currency_expansion": "https://hl7.org/fhir/R4/valueset-currencies.html"
+  },
+  "full_validator_runs": {
+    "method": "Identical unmodified development Bundle and validator flags. Only local definitions loaded change.",
+    "results": {
+      "previous": {
+        "hard_issues": 3276,
+        "message_ids": {
+          "Extension_EXT_Unknown_NotHere": 2,
+          "Reference_REF_CantMatchChoice": 402,
+          "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": 1436,
+          "Terminology_TX_NoValid_16": 1436
+        }
+      },
+      "extensions_only": {
+        "hard_issues": 2872,
+        "message_ids": {
+          "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": 1436,
+          "Terminology_TX_NoValid_16": 1436
+        }
+      },
+      "currency_only": {
+        "hard_issues": 404,
+        "message_ids": {
+          "Extension_EXT_Unknown_NotHere": 2,
+          "Reference_REF_CantMatchChoice": 402
+        }
+      },
+      "both": {
+        "hard_issues": 0,
+        "message_ids": {}
+      }
+    }
+  },
+  "code_checks": {
+    "auditor_unit_test_count": 18,
+    "originals_with_repairs": 0,
+    "originals_checked_for_repair_activity": 20,
+    "development_variants_checked": 50,
+    "exact_repaired_variants": 5,
+    "kept_as_is_variants": 45,
+    "legacy_float_roundtrip_check": {
+      "original_development_bundles_with_decimal_scale_changes": 20,
+      "decimal_representations_changed": 16148,
+      "monetary_value_representation_changes_by_resource": {
+        "Claim": 4160,
+        "ExplanationOfBenefit": 11988
+      },
+      "decimal_numeric_values_changed": 0,
+      "example": {
+        "case_id": "dev-01",
+        "json_pointer": "/entry/5/resource/item/0/net/value",
+        "original": "136.80",
+        "roundtripped": "136.8"
+      },
+      "baseline_entry_point": "The validation baseline sends archive member bytes directly without round-tripping JSON."
+    }
+  }
+}

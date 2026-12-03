@@ -1,0 +1,1384 @@
+{
+  "manifest_version": 1,
+  "dataset": {
+    "name": "Official Synthea FHIR R4 sample",
+    "source_page": "https://synthetichealth.github.io/downloads.html",
+    "source_url": "https://synthetichealth.github.io/synthea-sample-data/downloads/latest/synthea_sample_data_fhir_latest.zip",
+    "local_snapshot": "synthea-r4.zip",
+    "retrieved_on": "2026-12-01",
+    "sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+    "zip_bytes": 39299320,
+    "fhir_version": "4.0.1",
+    "patient_bundle_count": 112,
+    "patient_bundle_type": "transaction",
+    "supplementary_bundles": [
+      {
+        "archive_member": "hospitalInformation1795617000174.json",
+        "sha256": "ea1a15c209c3edd4468b80f5ada7496f0df41dbf295e49379ca022e533436b09",
+        "bundle_type": "batch",
+        "entry_count": 561,
+        "reason": "No Patient resource"
+      },
+      {
+        "archive_member": "practitionerInformation1795617000174.json",
+        "sha256": "e49c037847ae79772f04fb2fd41694cc8ad08ec0ba272b1a6fe659cd77319dfb",
+        "bundle_type": "batch",
+        "entry_count": 560,
+        "reason": "No Patient resource"
+      }
+    ]
+  },
+  "split": {
+    "seed": 7400,
+    "unit": "FHIR Patient.id",
+    "ranking": "Sort ascending by SHA-256 of UTF-8 cbb7400|7400|patient-split|<Patient.id>, then by Patient.id.",
+    "rank_ranges_one_based_inclusive": {
+      "development": [
+        1,
+        20
+      ],
+      "test": [
+        21,
+        100
+      ],
+      "reserve": [
+        101,
+        112
+      ]
+    },
+    "counts": {
+      "development": 20,
+      "test": 80,
+      "reserve": 12
+    },
+    "eligible_patient_counts": {
+      "development": 11,
+      "test": 38,
+      "reserve": 7
+    },
+    "rule": "Original Bundles and all derivative cases inherit the frozen assignment of their Patient.id."
+  },
+  "case_selection": {
+    "eligibility": [
+      "Final laboratory Observation, with unique own fullUrl matching urn:uuid:<Observation.id>.",
+      "Literal subject.reference matching the unique Patient fullUrl in the same transaction Bundle.",
+      "Coding system http://loinc.org and code 2339-0, with effectiveDateTime.",
+      "Finite nonnegative valueQuantity with UCUM system and both code and unit mg/dL, without comparator or dataAbsentReason."
+    ],
+    "patient_ranking": "Rank eligible patients per split by SHA-256 of UTF-8 cbb7400|7400|<split>-case-patient|<Patient.id>, then Patient.id.",
+    "observation_ranking": "Use the smallest SHA-256 of UTF-8 cbb7400|7400|observation|<Observation.id>, then Observation.id.",
+    "patients_per_split": {
+      "development": 5,
+      "test": 25,
+      "reserve": 0
+    },
+    "case_files": {
+      "development": {
+        "file": "development_cases.jsonl",
+        "sha256": "95fcef369f02abf3ad6c7f9d5e823740e78cb22a2c26fa7ad91c3acf83ab6b07",
+        "case_count": 15,
+        "cases_per_category": 5,
+        "paired_control_count": 5
+      },
+      "test": {
+        "file": "test_cases.jsonl",
+        "sha256": "9a61a3ad7a953b0161d1688c9422ecba6d159cd8941e02f315e57876589d1867",
+        "case_count": 75,
+        "cases_per_category": 25,
+        "paired_control_count": 25
+      }
+    },
+    "paired_design": "One unchanged source Observation per selected patient supplies a negative control and three independent one-category variants. Begin each case from the original Bundle.",
+    "patch_contract": "Each changes item specifies replace, a zero-based JSON Pointer, the expected original value in before, and the replacement in value. Check before as a precondition.",
+    "matching_fields": [
+      "case_id",
+      "observation.full_url",
+      "expected_issue.category",
+      "expected_issue.primary_json_pointer"
+    ],
+    "negative_control_scope": "Expected zero is specific to this category at this location. Other resources or audit rules may have findings.",
+    "unit_case_scoring": "The two unit fields change jointly and count as one compatibility finding at valueQuantity.code. The value, system and LOINC code remain the same.",
+    "evaluation_separation": "Use development cases during rule implementation. Restrict test labels to the evaluator until rules and scoring are frozen.",
+    "scope_limit": "These case sets cover three specific corruptions of LOINC 2339-0 in the Synthea transaction export. Use the full original test split for measuring background alert rates."
+  },
+  "rule_catalog": {
+    "invalid_observation_status": {
+      "case_suffix": "status",
+      "severity": "error",
+      "issue_code": "code-invalid",
+      "kind": "fhir-r4-conformance",
+      "explanation": "Observation.status is outside the required FHIR R4 ObservationStatus value set.",
+      "review_action": "Confirm the correct status in the source before assigning an allowed value.",
+      "basis": [
+        "https://hl7.org/fhir/R4/valueset-observation-status.html"
+      ],
+      "valid_status_codes": [
+        "registered",
+        "preliminary",
+        "final",
+        "amended",
+        "corrected",
+        "cancelled",
+        "entered-in-error",
+        "unknown"
+      ]
+    },
+    "broken_patient_reference": {
+      "case_suffix": "reference",
+      "severity": "error",
+      "issue_code": "not-found",
+      "kind": "bundle-reference-integrity",
+      "explanation": "Observation.subject.reference is a UUID URN with no matching entry.fullUrl in the transaction Bundle.",
+      "review_action": "Verify the correct patient reference or supply the missing Patient entry.",
+      "basis": [
+        "https://hl7.org/fhir/R4/bundle.html#references"
+      ]
+    },
+    "incompatible_observation_unit": {
+      "case_suffix": "unit",
+      "severity": "warning",
+      "issue_code": "value",
+      "kind": "project-data-quality",
+      "explanation": "LOINC 2339-0 describes a mass concentration. UCUM cm is a length unit.",
+      "review_action": "Check the original laboratory result and unit before correcting the coding or value.",
+      "basis": [
+        "https://loinc.org/2339-0",
+        "https://ucum.org/ucum"
+      ]
+    }
+  },
+  "patients": [
+    {
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "patient_full_url": "urn:uuid:023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "archive_member": "Gabriel934_Turner526_023d1fdc-faa0-dd49-bb75-95de866a3c67.json",
+      "bundle_id": null,
+      "bundle_sha256": "13664fcf2601e15952dfbd3a7dddcaceb7b46074b4b1ba39af2b8474a6d60681",
+      "bundle_entry_count": 1151,
+      "bundle_bytes": 3740566,
+      "eligible_glucose_observation_count": 20,
+      "split": "development"
+    },
+    {
+      "patient_id": "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "patient_full_url": "urn:uuid:1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "archive_member": "Numbers230_Kuhic920_1de1434f-b0c9-eb34-66a1-b68a35cf1d4a.json",
+      "bundle_id": null,
+      "bundle_sha256": "3871ed9a1d80d5be7231414420b180768e1e1d65d04a13cd6de2259e9946ea06",
+      "bundle_entry_count": 643,
+      "bundle_bytes": 1952750,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "patient_full_url": "urn:uuid:bdadb212-4430-51dc-60af-74867a7a6a19",
+      "archive_member": "Javier97_Quintanilla544_bdadb212-4430-51dc-60af-74867a7a6a19.json",
+      "bundle_id": null,
+      "bundle_sha256": "86a3026d8facdda949e619753791d7055c7f911d710ae61ff26f8574cc259fbb",
+      "bundle_entry_count": 2657,
+      "bundle_bytes": 7983059,
+      "eligible_glucose_observation_count": 18,
+      "split": "development"
+    },
+    {
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "patient_full_url": "urn:uuid:2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "archive_member": "Julio255_Lucio648_2a34b2b5-0c16-a155-42db-ed61788719e7.json",
+      "bundle_id": null,
+      "bundle_sha256": "bd6c00f5fc1a59141d16c545f1e11c036c0fba8f7719f09be99c43b4027e3855",
+      "bundle_entry_count": 388,
+      "bundle_bytes": 1622573,
+      "eligible_glucose_observation_count": 1,
+      "split": "development"
+    },
+    {
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "patient_full_url": "urn:uuid:bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "archive_member": "Johnie961_Durgan499_bbd222f5-64c8-c53d-4a2d-e7c11081c0fe.json",
+      "bundle_id": null,
+      "bundle_sha256": "d8a73c9371a660b7cea1888968059289a3cfc1e0bfc5b43353b6c00e52790069",
+      "bundle_entry_count": 981,
+      "bundle_bytes": 3332879,
+      "eligible_glucose_observation_count": 17,
+      "split": "development"
+    },
+    {
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "patient_full_url": "urn:uuid:7da13671-470c-f0ce-c59d-58036273abd3",
+      "archive_member": "Cody889_Lockman863_7da13671-470c-f0ce-c59d-58036273abd3.json",
+      "bundle_id": null,
+      "bundle_sha256": "884b183364923c5fa749a3289d524fa858c4d3cbd6af40763cbd3924a27d91d2",
+      "bundle_entry_count": 511,
+      "bundle_bytes": 1974222,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "patient_full_url": "urn:uuid:50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "archive_member": "Elaina826_Gertie348_Kassulke119_50de77f4-9851-2a48-b150-fb72d5310a2c.json",
+      "bundle_id": null,
+      "bundle_sha256": "d50c7859357de02a344785ab5ff230ee519390bfb4aee4e2d811a89abfc581fe",
+      "bundle_entry_count": 991,
+      "bundle_bytes": 3990919,
+      "eligible_glucose_observation_count": 4,
+      "split": "development"
+    },
+    {
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "patient_full_url": "urn:uuid:e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "archive_member": "Loretta235_Konopelski743_e3dc59f3-8137-f8fe-63ab-81011e0cc3d3.json",
+      "bundle_id": null,
+      "bundle_sha256": "756c9c593b30f3618a9903202d2d28050528f214e43d30cc2a56c9a5e024c37a",
+      "bundle_entry_count": 606,
+      "bundle_bytes": 2275057,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "aa4ee7cf-590e-beb7-adfe-56826cc69416",
+      "patient_full_url": "urn:uuid:aa4ee7cf-590e-beb7-adfe-56826cc69416",
+      "archive_member": "Joya53_Lasonya941_Haley279_aa4ee7cf-590e-beb7-adfe-56826cc69416.json",
+      "bundle_id": null,
+      "bundle_sha256": "aabe4768d42d60d05c60fbdc06086862d53cdf91f15a369bad5f4949456976d6",
+      "bundle_entry_count": 603,
+      "bundle_bytes": 2302991,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "patient_full_url": "urn:uuid:56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "archive_member": "Raymon366_Goodwin327_56c72bfc-f95b-a94f-a144-1a7303e5d3b4.json",
+      "bundle_id": null,
+      "bundle_sha256": "20e049fa8ab85eae88bb4bbc84760a57a80d19a3332470d85b9fd3fa17fed003",
+      "bundle_entry_count": 737,
+      "bundle_bytes": 2541011,
+      "eligible_glucose_observation_count": 10,
+      "split": "development"
+    },
+    {
+      "patient_id": "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "patient_full_url": "urn:uuid:2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "archive_member": "Lani848_Schaefer657_2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a.json",
+      "bundle_id": null,
+      "bundle_sha256": "06db7dbfe42218baad31b65216c411a3209a2372819df1c73d0074b8aecb117d",
+      "bundle_entry_count": 1688,
+      "bundle_bytes": 5751126,
+      "eligible_glucose_observation_count": 12,
+      "split": "development"
+    },
+    {
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "patient_full_url": "urn:uuid:50f91ad9-069e-341f-a692-61c63f913bc9",
+      "archive_member": "Russ979_Harris789_50f91ad9-069e-341f-a692-61c63f913bc9.json",
+      "bundle_id": null,
+      "bundle_sha256": "6987d493b80cb2289d726aef592aca38c18aa884267d0da219a2854a57fcc2ae",
+      "bundle_entry_count": 520,
+      "bundle_bytes": 1536315,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "patient_full_url": "urn:uuid:e27945b6-1301-8368-791e-af7e499e077f",
+      "archive_member": "Reginia455_Dicki44_e27945b6-1301-8368-791e-af7e499e077f.json",
+      "bundle_id": null,
+      "bundle_sha256": "6d51f6a5932288e6f284812c70c562570041bb5a799487a621943c3b7c746590",
+      "bundle_entry_count": 371,
+      "bundle_bytes": 1210155,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "patient_full_url": "urn:uuid:32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "archive_member": "Ruthe70_Tess185_Walsh511_32bd03b9-e977-8b9e-cb93-8e3f5e25ad20.json",
+      "bundle_id": null,
+      "bundle_sha256": "cdb6cd164add064bc6b598da30bee095141f4911804a5356c5f6179d09514c95",
+      "bundle_entry_count": 1301,
+      "bundle_bytes": 4667133,
+      "eligible_glucose_observation_count": 12,
+      "split": "development"
+    },
+    {
+      "patient_id": "185bac72-df51-5270-a4b9-82150092bfe1",
+      "patient_full_url": "urn:uuid:185bac72-df51-5270-a4b9-82150092bfe1",
+      "archive_member": "Glayds212_Hammes673_185bac72-df51-5270-a4b9-82150092bfe1.json",
+      "bundle_id": null,
+      "bundle_sha256": "9f3d29b6c100bf4b35d5d79481358db09eed6aad0e1924a61918398624e1e66e",
+      "bundle_entry_count": 317,
+      "bundle_bytes": 848370,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "patient_full_url": "urn:uuid:2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "archive_member": "Rene434_Greenholt190_2561f862-3e2e-bbce-98ea-ec0f70a39ed3.json",
+      "bundle_id": null,
+      "bundle_sha256": "db4f0768d917a3da8db82ad560727e633de5b6e225ec649300da900356165816",
+      "bundle_entry_count": 4495,
+      "bundle_bytes": 14179420,
+      "eligible_glucose_observation_count": 19,
+      "split": "development"
+    },
+    {
+      "patient_id": "a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "patient_full_url": "urn:uuid:a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "archive_member": "Chet188_Olson653_a5ddf80d-3a05-2ff6-437a-2ce7bd335058.json",
+      "bundle_id": null,
+      "bundle_sha256": "fdbc50e818054fcde3a6732ac2178d2196587ab9592144452951ee307ddbe482",
+      "bundle_entry_count": 1057,
+      "bundle_bytes": 4109967,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "4046cb40-9571-7234-a8aa-7ff924aaf70c",
+      "patient_full_url": "urn:uuid:4046cb40-9571-7234-a8aa-7ff924aaf70c",
+      "archive_member": "Diedra595_Erdman779_4046cb40-9571-7234-a8aa-7ff924aaf70c.json",
+      "bundle_id": null,
+      "bundle_sha256": "4a4b2cbbedc4ef8dfb51dace0409570a6d3b220cd6eac5a0de174831e16d533f",
+      "bundle_entry_count": 498,
+      "bundle_bytes": 1575836,
+      "eligible_glucose_observation_count": 0,
+      "split": "development"
+    },
+    {
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "patient_full_url": "urn:uuid:c0e3a655-c836-082c-6b0a-65a129542197",
+      "archive_member": "Stephan15_Welch179_c0e3a655-c836-082c-6b0a-65a129542197.json",
+      "bundle_id": null,
+      "bundle_sha256": "6c3cd518fc4e2b1a32309830512a18b1280357c98a616884220813106762ba5d",
+      "bundle_entry_count": 766,
+      "bundle_bytes": 2665294,
+      "eligible_glucose_observation_count": 11,
+      "split": "development"
+    },
+    {
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "patient_full_url": "urn:uuid:d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "archive_member": "Daren950_Reichel38_d3af5aa4-993f-0889-491f-c8f421989d6c.json",
+      "bundle_id": null,
+      "bundle_sha256": "6ec5c40e8f88e10bbeaa1de48b003e60ec04f788d2e85984c5e2fa1f7228622b",
+      "bundle_entry_count": 1822,
+      "bundle_bytes": 5647938,
+      "eligible_glucose_observation_count": 21,
+      "split": "development"
+    },
+    {
+      "patient_id": "52a05b4d-4bc0-f5af-1425-754b8916a9d0",
+      "patient_full_url": "urn:uuid:52a05b4d-4bc0-f5af-1425-754b8916a9d0",
+      "archive_member": "Efren426_Botsford977_52a05b4d-4bc0-f5af-1425-754b8916a9d0.json",
+      "bundle_id": null,
+      "bundle_sha256": "80b6fc9345a764580b57e674e99d8af1941c5912b87fa27055735da31c4b47d0",
+      "bundle_entry_count": 1852,
+      "bundle_bytes": 5448242,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "c2e59c64-2e77-a738-7945-351e0c199f47",
+      "patient_full_url": "urn:uuid:c2e59c64-2e77-a738-7945-351e0c199f47",
+      "archive_member": "Lannie207_Will178_c2e59c64-2e77-a738-7945-351e0c199f47.json",
+      "bundle_id": null,
+      "bundle_sha256": "7baedbdb1463962c0858be115d501a72c47b836eef47be73bac5a8ef198c607f",
+      "bundle_entry_count": 439,
+      "bundle_bytes": 1535365,
+      "eligible_glucose_observation_count": 6,
+      "split": "test"
+    },
+    {
+      "patient_id": "b6fd2527-228d-3c82-96ea-158bbb8186c7",
+      "patient_full_url": "urn:uuid:b6fd2527-228d-3c82-96ea-158bbb8186c7",
+      "archive_member": "Edwardo860_Ruecker817_b6fd2527-228d-3c82-96ea-158bbb8186c7.json",
+      "bundle_id": null,
+      "bundle_sha256": "e540db6a6a94c6b81e0a7937df0d026771e4fafd0b5b6a2b15916ee7c8d7815d",
+      "bundle_entry_count": 629,
+      "bundle_bytes": 2384879,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "127a360b-fa39-339a-c308-ddf7028b2ab1",
+      "patient_full_url": "urn:uuid:127a360b-fa39-339a-c308-ddf7028b2ab1",
+      "archive_member": "Gena729_Shirly501_Skiles927_127a360b-fa39-339a-c308-ddf7028b2ab1.json",
+      "bundle_id": null,
+      "bundle_sha256": "d76d0aa834c2c1f4a951f1748b89e473f1492c45d7a91d6e6b6cc05a06a7fa8c",
+      "bundle_entry_count": 824,
+      "bundle_bytes": 3458755,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "patient_full_url": "urn:uuid:757f26bc-508d-2a54-a5db-b7568fd06501",
+      "archive_member": "Raúl937_Tórrez28_757f26bc-508d-2a54-a5db-b7568fd06501.json",
+      "bundle_id": null,
+      "bundle_sha256": "bb067290ebe53c93d6aa6ec93ab6826d05c71dfca90cd82cdbee9d17de9bbd1a",
+      "bundle_entry_count": 924,
+      "bundle_bytes": 2882657,
+      "eligible_glucose_observation_count": 8,
+      "split": "test"
+    },
+    {
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "patient_full_url": "urn:uuid:2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "archive_member": "Eduardo902_Senger904_2163d940-1786-5e9d-0b7b-7ceaa8dec213.json",
+      "bundle_id": null,
+      "bundle_sha256": "2c9b883b353cd197c65f9c122851605879497f7fcbea068d5e199b5cba4be759",
+      "bundle_entry_count": 9155,
+      "bundle_bytes": 26587718,
+      "eligible_glucose_observation_count": 88,
+      "split": "test"
+    },
+    {
+      "patient_id": "383d3d0a-ae73-0904-9305-7faed49d61fc",
+      "patient_full_url": "urn:uuid:383d3d0a-ae73-0904-9305-7faed49d61fc",
+      "archive_member": "Gabriel934_Corwin846_383d3d0a-ae73-0904-9305-7faed49d61fc.json",
+      "bundle_id": null,
+      "bundle_sha256": "2ee0596de141017fdcbdbfd056fa4f1b6ae65e32ad8983f8ca19ccd08fbbd6de",
+      "bundle_entry_count": 1539,
+      "bundle_bytes": 5143066,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf",
+      "patient_full_url": "urn:uuid:42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf",
+      "archive_member": "Lekisha909_Danyelle408_Borer986_42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf.json",
+      "bundle_id": null,
+      "bundle_sha256": "c13e86cb9b83ff674e93386cd969ab623c3ca3a6abaff6b30f51a50a841c7510",
+      "bundle_entry_count": 700,
+      "bundle_bytes": 2686975,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "43dbb5e5-26a4-168d-69b3-b0775bc0048e",
+      "patient_full_url": "urn:uuid:43dbb5e5-26a4-168d-69b3-b0775bc0048e",
+      "archive_member": "Rodney21_Hessel84_43dbb5e5-26a4-168d-69b3-b0775bc0048e.json",
+      "bundle_id": null,
+      "bundle_sha256": "ed871844d669909bf9acfdd2e59987a94ea91d592421fc9eccf2af1329df5403",
+      "bundle_entry_count": 4711,
+      "bundle_bytes": 13797675,
+      "eligible_glucose_observation_count": 51,
+      "split": "test"
+    },
+    {
+      "patient_id": "cb805b6f-208c-3b0d-46d7-b3545f165b4b",
+      "patient_full_url": "urn:uuid:cb805b6f-208c-3b0d-46d7-b3545f165b4b",
+      "archive_member": "Brad867_Will178_cb805b6f-208c-3b0d-46d7-b3545f165b4b.json",
+      "bundle_id": null,
+      "bundle_sha256": "8886b5173bc8ac71d7e2f08cdd34ea062f3e89b351565cb9f4757830e868581b",
+      "bundle_entry_count": 573,
+      "bundle_bytes": 1661611,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "11e421b0-fe76-004a-62b3-d36985f78310",
+      "patient_full_url": "urn:uuid:11e421b0-fe76-004a-62b3-d36985f78310",
+      "archive_member": "Arturo47_Tamayo777_11e421b0-fe76-004a-62b3-d36985f78310.json",
+      "bundle_id": null,
+      "bundle_sha256": "95b864d871c41cc332e1f69aca7b911c210660ac6469655786c9252ff33c2507",
+      "bundle_entry_count": 770,
+      "bundle_bytes": 2600520,
+      "eligible_glucose_observation_count": 5,
+      "split": "test"
+    },
+    {
+      "patient_id": "339a269d-63cf-8324-1d23-6d81491a9fec",
+      "patient_full_url": "urn:uuid:339a269d-63cf-8324-1d23-6d81491a9fec",
+      "archive_member": "Anjanette878_Konopelski743_339a269d-63cf-8324-1d23-6d81491a9fec.json",
+      "bundle_id": null,
+      "bundle_sha256": "155844914807c70f22af5f0b9d05c28a78661b128d4c2574fa93d79cf32b40fc",
+      "bundle_entry_count": 1063,
+      "bundle_bytes": 3945305,
+      "eligible_glucose_observation_count": 2,
+      "split": "test"
+    },
+    {
+      "patient_id": "ff512c84-447f-bfee-8529-6a4209da1579",
+      "patient_full_url": "urn:uuid:ff512c84-447f-bfee-8529-6a4209da1579",
+      "archive_member": "Clint766_Wolf938_ff512c84-447f-bfee-8529-6a4209da1579.json",
+      "bundle_id": null,
+      "bundle_sha256": "d58d79d41dffcb3ac700f2f667952dd375d939acabc9013560ff908e674e4be5",
+      "bundle_entry_count": 2135,
+      "bundle_bytes": 5933069,
+      "eligible_glucose_observation_count": 6,
+      "split": "test"
+    },
+    {
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "patient_full_url": "urn:uuid:468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "archive_member": "Alan320_Steuber698_468b138f-2c3e-9f27-b3b3-f1d2c35dbee8.json",
+      "bundle_id": null,
+      "bundle_sha256": "504b149ed687f695f176cdb32ebe9ae5cb2774569426145ef43017d5872a92e5",
+      "bundle_entry_count": 1279,
+      "bundle_bytes": 4217417,
+      "eligible_glucose_observation_count": 21,
+      "split": "test"
+    },
+    {
+      "patient_id": "bf2c43ff-b241-aea2-8c28-ce929304577d",
+      "patient_full_url": "urn:uuid:bf2c43ff-b241-aea2-8c28-ce929304577d",
+      "archive_member": "Andrea7_Fritsch593_bf2c43ff-b241-aea2-8c28-ce929304577d.json",
+      "bundle_id": null,
+      "bundle_sha256": "4a8319cb145ffe837bfce91154facaf70c17e4e60b584841d169e419fa188c2f",
+      "bundle_entry_count": 507,
+      "bundle_bytes": 1838000,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "d3405b72-bdce-8692-1f81-e6a88e56720e",
+      "patient_full_url": "urn:uuid:d3405b72-bdce-8692-1f81-e6a88e56720e",
+      "archive_member": "Carey440_Romaine793_McGlynn426_d3405b72-bdce-8692-1f81-e6a88e56720e.json",
+      "bundle_id": null,
+      "bundle_sha256": "b011b0a142a670b52da9cd2ce2b65abd6ecfb57c64cc02254e119f9230122745",
+      "bundle_entry_count": 1328,
+      "bundle_bytes": 4484653,
+      "eligible_glucose_observation_count": 20,
+      "split": "test"
+    },
+    {
+      "patient_id": "7905b453-b4ab-08c1-48f7-410cc8762933",
+      "patient_full_url": "urn:uuid:7905b453-b4ab-08c1-48f7-410cc8762933",
+      "archive_member": "Mathew182_Cremin516_7905b453-b4ab-08c1-48f7-410cc8762933.json",
+      "bundle_id": null,
+      "bundle_sha256": "d56c9aba578475181969133be91b8aa740d18a51cb98b3d1f777cf2132e62dd4",
+      "bundle_entry_count": 418,
+      "bundle_bytes": 1537262,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "85a09be1-8cdb-22ec-2239-a729b51bca70",
+      "patient_full_url": "urn:uuid:85a09be1-8cdb-22ec-2239-a729b51bca70",
+      "archive_member": "Cecilia788_Zamudio115_85a09be1-8cdb-22ec-2239-a729b51bca70.json",
+      "bundle_id": null,
+      "bundle_sha256": "1d8a33d25b4d4d765a181de84a2e1be5b1ae8cd6eb11ae67a8bba123c0fdb47e",
+      "bundle_entry_count": 795,
+      "bundle_bytes": 2809177,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "patient_full_url": "urn:uuid:762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "archive_member": "Gordon377_Lemke654_762bfd88-3c87-6bbb-7e5e-fe2b07e51a86.json",
+      "bundle_id": null,
+      "bundle_sha256": "7ea0951fc0479a7c8a2c68db002129cd4d629df24ae97facd130e71a2abb83fb",
+      "bundle_entry_count": 1070,
+      "bundle_bytes": 3453721,
+      "eligible_glucose_observation_count": 22,
+      "split": "test"
+    },
+    {
+      "patient_id": "80ce0a43-72b5-c03c-0698-6365ae9d0fcc",
+      "patient_full_url": "urn:uuid:80ce0a43-72b5-c03c-0698-6365ae9d0fcc",
+      "archive_member": "Albert312_O'Connell601_80ce0a43-72b5-c03c-0698-6365ae9d0fcc.json",
+      "bundle_id": null,
+      "bundle_sha256": "ef681b09fbee06f79c9a10ebfac79cf3ee45ef0fdc90f39f69be529b881ba4b3",
+      "bundle_entry_count": 677,
+      "bundle_bytes": 2435257,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "251d2e2e-19bd-7e2f-85e4-dc3bea82baa6",
+      "patient_full_url": "urn:uuid:251d2e2e-19bd-7e2f-85e4-dc3bea82baa6",
+      "archive_member": "Dawn804_Violeta106_Towne435_251d2e2e-19bd-7e2f-85e4-dc3bea82baa6.json",
+      "bundle_id": null,
+      "bundle_sha256": "ad0afcd137c2eb286963246f1b16db46b9866734680f9c3a0c90932b6fa80dae",
+      "bundle_entry_count": 514,
+      "bundle_bytes": 1873921,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "patient_full_url": "urn:uuid:9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "archive_member": "Aleta47_Spencer878_9ab952b0-16a8-2973-2753-3b8c5cf6a5e6.json",
+      "bundle_id": null,
+      "bundle_sha256": "e2da39d5f31755d8d5c3f885c979baa39230a837d6b59624b041b2f95bb6c1cf",
+      "bundle_entry_count": 5924,
+      "bundle_bytes": 16840530,
+      "eligible_glucose_observation_count": 52,
+      "split": "test"
+    },
+    {
+      "patient_id": "723fc86c-78db-4cda-e3c6-a7ff781ef547",
+      "patient_full_url": "urn:uuid:723fc86c-78db-4cda-e3c6-a7ff781ef547",
+      "archive_member": "Richard937_Torp761_723fc86c-78db-4cda-e3c6-a7ff781ef547.json",
+      "bundle_id": null,
+      "bundle_sha256": "5b055a2bc3cec7d1630918fa6e13a939d2757e1a57620e16abec74c90931d2cd",
+      "bundle_entry_count": 487,
+      "bundle_bytes": 1432479,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "bee78750-70e4-61ba-af57-9a5f0f3586eb",
+      "patient_full_url": "urn:uuid:bee78750-70e4-61ba-af57-9a5f0f3586eb",
+      "archive_member": "Lauretta754_Grant908_bee78750-70e4-61ba-af57-9a5f0f3586eb.json",
+      "bundle_id": null,
+      "bundle_sha256": "13de427252171c606c42e85be4776d7ed908135394770945d6350074a2c74f59",
+      "bundle_entry_count": 338,
+      "bundle_bytes": 884693,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "96a6c164-3fa2-a111-6b48-345973ee0713",
+      "patient_full_url": "urn:uuid:96a6c164-3fa2-a111-6b48-345973ee0713",
+      "archive_member": "Ezra452_Hermiston71_96a6c164-3fa2-a111-6b48-345973ee0713.json",
+      "bundle_id": null,
+      "bundle_sha256": "6ac6548c4ef07db797a1acb6ef61d7465860c62b2510af31245eb49910cb6c24",
+      "bundle_entry_count": 364,
+      "bundle_bytes": 1419514,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "patient_full_url": "urn:uuid:a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "archive_member": "Saundra460_Lowe577_a2b61c0a-6085-ca0f-dacd-7aa144f79583.json",
+      "bundle_id": null,
+      "bundle_sha256": "3b6eff0bb1b2cdcf56371c7cc67a8c3c5f9f099dac5e16e6018a829440c7d0dd",
+      "bundle_entry_count": 563,
+      "bundle_bytes": 2256427,
+      "eligible_glucose_observation_count": 1,
+      "split": "test"
+    },
+    {
+      "patient_id": "40d21d8c-1b90-731e-ff08-b28e2da96950",
+      "patient_full_url": "urn:uuid:40d21d8c-1b90-731e-ff08-b28e2da96950",
+      "archive_member": "Sharyl439_Nell215_Williamson769_40d21d8c-1b90-731e-ff08-b28e2da96950.json",
+      "bundle_id": null,
+      "bundle_sha256": "3bc9e8aaafc039f1baa7b23e4efb4d63ccd119abfa4a5d17a673ce973b82290e",
+      "bundle_entry_count": 462,
+      "bundle_bytes": 1812534,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "99b963b2-4497-97fb-d183-5798c1ba109d",
+      "patient_full_url": "urn:uuid:99b963b2-4497-97fb-d183-5798c1ba109d",
+      "archive_member": "Benjamin360_Nikolaus26_99b963b2-4497-97fb-d183-5798c1ba109d.json",
+      "bundle_id": null,
+      "bundle_sha256": "778397e420b4cb590906ce6bdb3d4d4dc71d2cdf2796945f5752b4da981a9cdc",
+      "bundle_entry_count": 474,
+      "bundle_bytes": 1668305,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "patient_full_url": "urn:uuid:5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "archive_member": "Michale231_O'Connell601_5ba486ef-8165-126d-a3bb-6077d8d9498a.json",
+      "bundle_id": null,
+      "bundle_sha256": "76acd7f2c0c11728a232cfbd06471251faf516c378fab1f6b12ce8da33a5da38",
+      "bundle_entry_count": 720,
+      "bundle_bytes": 2393821,
+      "eligible_glucose_observation_count": 12,
+      "split": "test"
+    },
+    {
+      "patient_id": "d4176827-ad55-7702-dec3-38d3207a8ed9",
+      "patient_full_url": "urn:uuid:d4176827-ad55-7702-dec3-38d3207a8ed9",
+      "archive_member": "Yuette836_Prosacco716_d4176827-ad55-7702-dec3-38d3207a8ed9.json",
+      "bundle_id": null,
+      "bundle_sha256": "1589334e3f56cc792262a1ff7121ba0b84949771721c2f1a5042a039ef8532c5",
+      "bundle_entry_count": 709,
+      "bundle_bytes": 2838834,
+      "eligible_glucose_observation_count": 3,
+      "split": "test"
+    },
+    {
+      "patient_id": "ea724e3b-d4d0-cba3-4813-5469a5b779ae",
+      "patient_full_url": "urn:uuid:ea724e3b-d4d0-cba3-4813-5469a5b779ae",
+      "archive_member": "Georgia502_Leffler128_ea724e3b-d4d0-cba3-4813-5469a5b779ae.json",
+      "bundle_id": null,
+      "bundle_sha256": "4e2d4f0e30ee22a5767620be90648aa52647c75eeda5c4a42929fcc80e37baf3",
+      "bundle_entry_count": 856,
+      "bundle_bytes": 3214961,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "patient_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "archive_member": "Louetta798_Opal236_Roberts511_ad9e91e7-2bdc-eeae-7052-65d3aeb811da.json",
+      "bundle_id": null,
+      "bundle_sha256": "359f62a03a84e6777ece713d744af9d1ef32f2295c825facca189e510c2f9085",
+      "bundle_entry_count": 9263,
+      "bundle_bytes": 25936780,
+      "eligible_glucose_observation_count": 70,
+      "split": "test"
+    },
+    {
+      "patient_id": "ca24c746-ea13-3012-04b2-d2123f0340ea",
+      "patient_full_url": "urn:uuid:ca24c746-ea13-3012-04b2-d2123f0340ea",
+      "archive_member": "Colby655_Conroy74_ca24c746-ea13-3012-04b2-d2123f0340ea.json",
+      "bundle_id": null,
+      "bundle_sha256": "595f341d043720a37788b5e1aab256bcba10ca9e62197e490f4bf173682d99ac",
+      "bundle_entry_count": 485,
+      "bundle_bytes": 1788368,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "808eba10-ea91-2718-a034-e56bfba4acbb",
+      "patient_full_url": "urn:uuid:808eba10-ea91-2718-a034-e56bfba4acbb",
+      "archive_member": "Guadalupe206_Torp761_808eba10-ea91-2718-a034-e56bfba4acbb.json",
+      "bundle_id": null,
+      "bundle_sha256": "fe7dee6f43a4d6a8bf0c11170142f6bd757cbc53acb0ac1000b15c2d8f3fa68d",
+      "bundle_entry_count": 824,
+      "bundle_bytes": 2808170,
+      "eligible_glucose_observation_count": 11,
+      "split": "test"
+    },
+    {
+      "patient_id": "316b4ce5-cc5f-71da-4eed-de734de2418f",
+      "patient_full_url": "urn:uuid:316b4ce5-cc5f-71da-4eed-de734de2418f",
+      "archive_member": "An125_Zulauf375_316b4ce5-cc5f-71da-4eed-de734de2418f.json",
+      "bundle_id": null,
+      "bundle_sha256": "d818d9cfc5608b317394342c79b24d0567c4f2c04d6ec451025e3f78ef72ff70",
+      "bundle_entry_count": 409,
+      "bundle_bytes": 1199445,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "ba5bdf61-b6eb-de01-cce7-b69b6f4948bc",
+      "patient_full_url": "urn:uuid:ba5bdf61-b6eb-de01-cce7-b69b6f4948bc",
+      "archive_member": "Raeann749_Tillman293_ba5bdf61-b6eb-de01-cce7-b69b6f4948bc.json",
+      "bundle_id": null,
+      "bundle_sha256": "06e2c077bc40c0eb0fe3feef1a1791499767128085b60b024f9317fbaa72d3e1",
+      "bundle_entry_count": 473,
+      "bundle_bytes": 1838106,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "1635615a-f032-2ba6-dc76-8eff0691f625",
+      "patient_full_url": "urn:uuid:1635615a-f032-2ba6-dc76-8eff0691f625",
+      "archive_member": "Alfredia958_Rau926_1635615a-f032-2ba6-dc76-8eff0691f625.json",
+      "bundle_id": null,
+      "bundle_sha256": "c6b57aa9d482ea40003659027b8a0b1379b928cc6c45b5b790d063c4ad56eeb7",
+      "bundle_entry_count": 720,
+      "bundle_bytes": 2969380,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "613d7185-fc67-ac6d-e1d7-f86cc90f82ab",
+      "patient_full_url": "urn:uuid:613d7185-fc67-ac6d-e1d7-f86cc90f82ab",
+      "archive_member": "Cindie288_Auer97_613d7185-fc67-ac6d-e1d7-f86cc90f82ab.json",
+      "bundle_id": null,
+      "bundle_sha256": "ffe1d5464f23774cb4c957625fbff67b26edcb7f4787f0f3103824da3196324a",
+      "bundle_entry_count": 595,
+      "bundle_bytes": 2409332,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "063744d1-b047-2d66-a098-0fef33172025",
+      "patient_full_url": "urn:uuid:063744d1-b047-2d66-a098-0fef33172025",
+      "archive_member": "Joesph309_Frami345_063744d1-b047-2d66-a098-0fef33172025.json",
+      "bundle_id": null,
+      "bundle_sha256": "5864639a6dbe45d64ce5651c3e37f2838a6d5b3c639cd2778e86148163c312f8",
+      "bundle_entry_count": 454,
+      "bundle_bytes": 1319586,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "06d8ef72-3b40-91cf-8f05-662cc5fc3c89",
+      "patient_full_url": "urn:uuid:06d8ef72-3b40-91cf-8f05-662cc5fc3c89",
+      "archive_member": "Luke971_Ratke343_06d8ef72-3b40-91cf-8f05-662cc5fc3c89.json",
+      "bundle_id": null,
+      "bundle_sha256": "a6dd6a1895e3a39a3f314c99e521c75e9fc02d4c0c3396ca72d8b40b0e76ddf9",
+      "bundle_entry_count": 660,
+      "bundle_bytes": 2401857,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "4444ba29-2c37-094c-228a-f9a42a443f7e",
+      "patient_full_url": "urn:uuid:4444ba29-2c37-094c-228a-f9a42a443f7e",
+      "archive_member": "Abby752_Muller251_4444ba29-2c37-094c-228a-f9a42a443f7e.json",
+      "bundle_id": null,
+      "bundle_sha256": "39328d49c00e20314ccb89c9a9c305874cc64d755940862e28d78fc3c016a611",
+      "bundle_entry_count": 356,
+      "bundle_bytes": 1376086,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "patient_full_url": "urn:uuid:a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "archive_member": "Adolfo777_Skiles927_a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654.json",
+      "bundle_id": null,
+      "bundle_sha256": "e4a9d674ef6960733cee80b28b0666d2afe5988a8b18f9e6fc268269c3404dc5",
+      "bundle_entry_count": 943,
+      "bundle_bytes": 3272663,
+      "eligible_glucose_observation_count": 13,
+      "split": "test"
+    },
+    {
+      "patient_id": "b0458bbc-1aba-98fb-10c7-01622ae8e61a",
+      "patient_full_url": "urn:uuid:b0458bbc-1aba-98fb-10c7-01622ae8e61a",
+      "archive_member": "Thu65_Detra426_Ondricka197_b0458bbc-1aba-98fb-10c7-01622ae8e61a.json",
+      "bundle_id": null,
+      "bundle_sha256": "319c43e9da12958213be932e95db4a1f45599cbf2d66c9a51b047198a6dde429",
+      "bundle_entry_count": 838,
+      "bundle_bytes": 2987276,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "e277ddc2-0d44-ce6c-fd70-9270332ca5cb",
+      "patient_full_url": "urn:uuid:e277ddc2-0d44-ce6c-fd70-9270332ca5cb",
+      "archive_member": "Odis959_Heidenreich818_e277ddc2-0d44-ce6c-fd70-9270332ca5cb.json",
+      "bundle_id": null,
+      "bundle_sha256": "84967dca50abded2d0e2570266c7f2a27d095f4e47d5c6ad51f1e633420cc372",
+      "bundle_entry_count": 394,
+      "bundle_bytes": 1123575,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "ecd728f6-4572-0271-118a-5d41239972c3",
+      "patient_full_url": "urn:uuid:ecd728f6-4572-0271-118a-5d41239972c3",
+      "archive_member": "Denyse846_Homenick806_ecd728f6-4572-0271-118a-5d41239972c3.json",
+      "bundle_id": null,
+      "bundle_sha256": "e1f1448a8c767ae6c40455d489c60b18aeeb233fa8b23c246678bca7205d963c",
+      "bundle_entry_count": 389,
+      "bundle_bytes": 1058606,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "2f41e489-8f66-3628-d4b9-f9b670e495c4",
+      "patient_full_url": "urn:uuid:2f41e489-8f66-3628-d4b9-f9b670e495c4",
+      "archive_member": "Brain142_Smith67_2f41e489-8f66-3628-d4b9-f9b670e495c4.json",
+      "bundle_id": null,
+      "bundle_sha256": "7e6a8f2fd272e8c62269efde4feae9e3742a6b2dca227bd03738f94a43ed6907",
+      "bundle_entry_count": 196,
+      "bundle_bytes": 538828,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "777845b9-bf5c-76cb-ac22-55c196a9a685",
+      "patient_full_url": "urn:uuid:777845b9-bf5c-76cb-ac22-55c196a9a685",
+      "archive_member": "Hugo693_Rogahn59_777845b9-bf5c-76cb-ac22-55c196a9a685.json",
+      "bundle_id": null,
+      "bundle_sha256": "4dc1472236818405f304f11149044f928235edb89c588d4ef216e620d824a022",
+      "bundle_entry_count": 849,
+      "bundle_bytes": 3029634,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "a2634da0-e594-9179-3046-226ad2583911",
+      "patient_full_url": "urn:uuid:a2634da0-e594-9179-3046-226ad2583911",
+      "archive_member": "Despina962_Ami949_Maggio310_a2634da0-e594-9179-3046-226ad2583911.json",
+      "bundle_id": null,
+      "bundle_sha256": "2f7b4f513e81c806aa6bacd47e7ac5350ef00faa499f3db8babbd4ceb9dd8fea",
+      "bundle_entry_count": 2111,
+      "bundle_bytes": 7164278,
+      "eligible_glucose_observation_count": 13,
+      "split": "test"
+    },
+    {
+      "patient_id": "c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "patient_full_url": "urn:uuid:c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "archive_member": "Devon268_Beier427_c36239fd-0c49-93a6-f486-55e4f94077ab.json",
+      "bundle_id": null,
+      "bundle_sha256": "a918b12d80a8a23bd942d7498a25ebfa096cd2a36b0baaf22ece10cb5cced26a",
+      "bundle_entry_count": 934,
+      "bundle_bytes": 3093158,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "2be9a987-ffc2-7252-5614-0659f1aff208",
+      "patient_full_url": "urn:uuid:2be9a987-ffc2-7252-5614-0659f1aff208",
+      "archive_member": "Shyla233_Risa429_Gleason633_2be9a987-ffc2-7252-5614-0659f1aff208.json",
+      "bundle_id": null,
+      "bundle_sha256": "84e81daefb89dee20e888d56cbea2b7627e3fcd83ef2469211d7f2904123ba99",
+      "bundle_entry_count": 957,
+      "bundle_bytes": 3650321,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "5be8161e-cfc3-295b-adf7-ece4d0a5d035",
+      "patient_full_url": "urn:uuid:5be8161e-cfc3-295b-adf7-ece4d0a5d035",
+      "archive_member": "Vanesa40_Willms744_5be8161e-cfc3-295b-adf7-ece4d0a5d035.json",
+      "bundle_id": null,
+      "bundle_sha256": "1ba8d51995ef4dbe0cd6f7eb1f9254ae3ded258d7f8bc69b35e287dbb9e86d2d",
+      "bundle_entry_count": 399,
+      "bundle_bytes": 1424486,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "157a7ab0-f465-4d45-8e83-4bc923faba0d",
+      "patient_full_url": "urn:uuid:157a7ab0-f465-4d45-8e83-4bc923faba0d",
+      "archive_member": "Arron144_Spinka232_157a7ab0-f465-4d45-8e83-4bc923faba0d.json",
+      "bundle_id": null,
+      "bundle_sha256": "d64dd89c162eeb6766533e03a9c89e09981bdcd8a590943007e2a038eae853df",
+      "bundle_entry_count": 705,
+      "bundle_bytes": 2201114,
+      "eligible_glucose_observation_count": 8,
+      "split": "test"
+    },
+    {
+      "patient_id": "4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4",
+      "patient_full_url": "urn:uuid:4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4",
+      "archive_member": "Blaine377_Stoltenberg489_4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4.json",
+      "bundle_id": null,
+      "bundle_sha256": "f5439007d07155546f7dda3cc8601e5867b3fb1613ab7b4d5169fa963010031d",
+      "bundle_entry_count": 298,
+      "bundle_bytes": 1108173,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "dbc21b51-df90-6c9a-dd09-294eb04171aa",
+      "patient_full_url": "urn:uuid:dbc21b51-df90-6c9a-dd09-294eb04171aa",
+      "archive_member": "Marcos263_Gaona896_dbc21b51-df90-6c9a-dd09-294eb04171aa.json",
+      "bundle_id": null,
+      "bundle_sha256": "efc4aed4c81ce44bd834ea52d944b84559542ec91c542a0ed3c7dc60bc75de0b",
+      "bundle_entry_count": 686,
+      "bundle_bytes": 2546896,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "48752431-2be8-4af8-964b-0b1220989498",
+      "patient_full_url": "urn:uuid:48752431-2be8-4af8-964b-0b1220989498",
+      "archive_member": "Yanira774_Nienow652_48752431-2be8-4af8-964b-0b1220989498.json",
+      "bundle_id": null,
+      "bundle_sha256": "71edba8c1e18ae9d54f31a2c5bc2beebe6c185dda28021a00ecacee8cd44eb3f",
+      "bundle_entry_count": 496,
+      "bundle_bytes": 1771178,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "4d8be57f-fedc-0cd1-7f2c-75dd1ff3eb18",
+      "patient_full_url": "urn:uuid:4d8be57f-fedc-0cd1-7f2c-75dd1ff3eb18",
+      "archive_member": "Willard975_Vandervort697_4d8be57f-fedc-0cd1-7f2c-75dd1ff3eb18.json",
+      "bundle_id": null,
+      "bundle_sha256": "8849bfc196f7b512123bb0888a07e9a0382e6b233a934472acabba829813a97a",
+      "bundle_entry_count": 610,
+      "bundle_bytes": 2016998,
+      "eligible_glucose_observation_count": 9,
+      "split": "test"
+    },
+    {
+      "patient_id": "57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "patient_full_url": "urn:uuid:57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "archive_member": "Rhett759_DuBuque211_57e3b14d-44d4-abad-3fb4-77c5ef55cfd5.json",
+      "bundle_id": null,
+      "bundle_sha256": "3004e94865073e147c9a0e12ff67e7d67b4c38b4809bda4d0693f2f50e6eb8a6",
+      "bundle_entry_count": 777,
+      "bundle_bytes": 2877406,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "490a1eec-55b2-2b28-f610-fac68d703ce8",
+      "patient_full_url": "urn:uuid:490a1eec-55b2-2b28-f610-fac68d703ce8",
+      "archive_member": "Landon622_Labadie908_490a1eec-55b2-2b28-f610-fac68d703ce8.json",
+      "bundle_id": null,
+      "bundle_sha256": "2fe9ee6be440d8a4cdda0934e9bf4bf3cc0d8ac132b3bf0dcba1d6b2166ccabb",
+      "bundle_entry_count": 300,
+      "bundle_bytes": 1118008,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "patient_full_url": "urn:uuid:a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "archive_member": "Kerry175_Schulist381_a9c3221c-0bbf-4761-7c81-ace59deb2c5e.json",
+      "bundle_id": null,
+      "bundle_sha256": "0a3d1dd14b7468c533adaefb8d8409701c9f8b9c6a166a5493c08f5e780ee89a",
+      "bundle_entry_count": 437,
+      "bundle_bytes": 1549340,
+      "eligible_glucose_observation_count": 6,
+      "split": "test"
+    },
+    {
+      "patient_id": "327dfed3-d93c-97c9-b79a-0eec148520fd",
+      "patient_full_url": "urn:uuid:327dfed3-d93c-97c9-b79a-0eec148520fd",
+      "archive_member": "Cristobal567_Koepp521_327dfed3-d93c-97c9-b79a-0eec148520fd.json",
+      "bundle_id": null,
+      "bundle_sha256": "ee9340d7e69497fa28d0469979af283ff52e805bccc55b18f99ce43c34588a77",
+      "bundle_entry_count": 353,
+      "bundle_bytes": 1294520,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "d7505dab-cdcb-921e-2531-ecc435dfe435",
+      "patient_full_url": "urn:uuid:d7505dab-cdcb-921e-2531-ecc435dfe435",
+      "archive_member": "Xavier983_Effertz744_d7505dab-cdcb-921e-2531-ecc435dfe435.json",
+      "bundle_id": null,
+      "bundle_sha256": "1ddf41c0d98f41f0c935443f54423eab36bf64f0d932d919726f827c050f23a1",
+      "bundle_entry_count": 864,
+      "bundle_bytes": 3141843,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "patient_full_url": "urn:uuid:a46f1644-55f9-9e9e-440d-9246e698386c",
+      "archive_member": "Ashton21_Crist667_a46f1644-55f9-9e9e-440d-9246e698386c.json",
+      "bundle_id": null,
+      "bundle_sha256": "a7016d8e3c992cf9ab5f37f118465e64320e61a4f434db647f8573e0774aa12d",
+      "bundle_entry_count": 919,
+      "bundle_bytes": 3077833,
+      "eligible_glucose_observation_count": 11,
+      "split": "test"
+    },
+    {
+      "patient_id": "4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+      "patient_full_url": "urn:uuid:4f85a662-02cf-46e4-7f84-3c6838f2b51b",
+      "archive_member": "Vallie201_Kling921_4f85a662-02cf-46e4-7f84-3c6838f2b51b.json",
+      "bundle_id": null,
+      "bundle_sha256": "ff86d6f94f0a08d1fd80e634ae00c79d466ea89182e3e21b17232684764faf8f",
+      "bundle_entry_count": 852,
+      "bundle_bytes": 2994706,
+      "eligible_glucose_observation_count": 11,
+      "split": "test"
+    },
+    {
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "patient_full_url": "urn:uuid:d219a50e-31ae-7837-d092-933a508cc9fc",
+      "archive_member": "Mei233_Dyan186_Hodkiewicz467_d219a50e-31ae-7837-d092-933a508cc9fc.json",
+      "bundle_id": null,
+      "bundle_sha256": "70d510a9488f5355a7e52d34ebaa9b81ce0ff939d2fd9d64d53b108b5cbb0ac8",
+      "bundle_entry_count": 711,
+      "bundle_bytes": 2419485,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "9bcae05d-d7d3-9414-01d5-2f83c6d45e82",
+      "patient_full_url": "urn:uuid:9bcae05d-d7d3-9414-01d5-2f83c6d45e82",
+      "archive_member": "Eloise59_Yvonne357_Heller342_9bcae05d-d7d3-9414-01d5-2f83c6d45e82.json",
+      "bundle_id": null,
+      "bundle_sha256": "db237cd5729ce8cdcb18cfc311c362be6177613b7c48d375ef644568ee79e0f0",
+      "bundle_entry_count": 10714,
+      "bundle_bytes": 31203298,
+      "eligible_glucose_observation_count": 58,
+      "split": "test"
+    },
+    {
+      "patient_id": "007c369c-6a06-3bb9-d952-0adf0050e573",
+      "patient_full_url": "urn:uuid:007c369c-6a06-3bb9-d952-0adf0050e573",
+      "archive_member": "Jonas187_Gibson10_007c369c-6a06-3bb9-d952-0adf0050e573.json",
+      "bundle_id": null,
+      "bundle_sha256": "a2b5875ea48fed9034353b3ef632ce9733f10db3550444e14311c2c97e8f006e",
+      "bundle_entry_count": 734,
+      "bundle_bytes": 2514357,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "e15bd908-5fb0-812e-a906-ada654219f21",
+      "patient_full_url": "urn:uuid:e15bd908-5fb0-812e-a906-ada654219f21",
+      "archive_member": "Andrew29_Walsh511_e15bd908-5fb0-812e-a906-ada654219f21.json",
+      "bundle_id": null,
+      "bundle_sha256": "6e35407a253e58e6f5fa719a09f21ce483986a5847da08313f4c5574cab1ea02",
+      "bundle_entry_count": 462,
+      "bundle_bytes": 1628007,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "03aa8b43-e563-2b30-550b-1a5f43b30b9c",
+      "patient_full_url": "urn:uuid:03aa8b43-e563-2b30-550b-1a5f43b30b9c",
+      "archive_member": "Pauline896_Macejkovic424_03aa8b43-e563-2b30-550b-1a5f43b30b9c.json",
+      "bundle_id": null,
+      "bundle_sha256": "47526646689e19f2686f751412c265be44a547922f9952249d0e4163d86d1d49",
+      "bundle_entry_count": 431,
+      "bundle_bytes": 1555728,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "patient_full_url": "urn:uuid:06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "archive_member": "Kelvin159_McKenzie376_06be1445-70a6-5c40-ffb9-ab17944c2f4d.json",
+      "bundle_id": null,
+      "bundle_sha256": "ed98b57682a2d380abe90837b1c7b2852bcdb86dc69d4c593e419cf95246e182",
+      "bundle_entry_count": 430,
+      "bundle_bytes": 1578280,
+      "eligible_glucose_observation_count": 2,
+      "split": "test"
+    },
+    {
+      "patient_id": "21d38ce9-19dc-4cc9-b9c3-fdf567e268b8",
+      "patient_full_url": "urn:uuid:21d38ce9-19dc-4cc9-b9c3-fdf567e268b8",
+      "archive_member": "Neil122_Keeling57_21d38ce9-19dc-4cc9-b9c3-fdf567e268b8.json",
+      "bundle_id": null,
+      "bundle_sha256": "3df77f64db6bd4da6be1cac45e49c9e71423548fc377cc7a8d5d581c819716c2",
+      "bundle_entry_count": 2606,
+      "bundle_bytes": 7600921,
+      "eligible_glucose_observation_count": 26,
+      "split": "test"
+    },
+    {
+      "patient_id": "93389bb2-7868-761f-51cd-169e6e52a78f",
+      "patient_full_url": "urn:uuid:93389bb2-7868-761f-51cd-169e6e52a78f",
+      "archive_member": "Milan77_Batz141_93389bb2-7868-761f-51cd-169e6e52a78f.json",
+      "bundle_id": null,
+      "bundle_sha256": "fb25326128dcb3c12257b2dd230202402b27733919d871798f3303f2b0c2f8f0",
+      "bundle_entry_count": 1541,
+      "bundle_bytes": 4802086,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "patient_full_url": "urn:uuid:97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "archive_member": "Treva754_Schmidt332_97983629-5546-c21b-9e5a-3b72e7ea4ce3.json",
+      "bundle_id": null,
+      "bundle_sha256": "322c2c98d337f9de6343098a6c436fcbb37e92b266ef80824920826031e9e8f4",
+      "bundle_entry_count": 11472,
+      "bundle_bytes": 32225968,
+      "eligible_glucose_observation_count": 93,
+      "split": "test"
+    },
+    {
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "patient_full_url": "urn:uuid:dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "archive_member": "Noe500_Murazik203_dc3a65be-7f97-0bc5-05c9-75a86a66e073.json",
+      "bundle_id": null,
+      "bundle_sha256": "2e0d2053585e82156544339187d8e84d627f19a57e42701f919051941ca878fa",
+      "bundle_entry_count": 1312,
+      "bundle_bytes": 4410625,
+      "eligible_glucose_observation_count": 12,
+      "split": "test"
+    },
+    {
+      "patient_id": "5c97f756-0303-f835-5110-6e0f40c1308f",
+      "patient_full_url": "urn:uuid:5c97f756-0303-f835-5110-6e0f40c1308f",
+      "archive_member": "Megan108_Becker968_5c97f756-0303-f835-5110-6e0f40c1308f.json",
+      "bundle_id": null,
+      "bundle_sha256": "ae0ee1a0a2112d15b28b43a7b3735f0f9c489f56f3080b78afab5d8bf99543a4",
+      "bundle_entry_count": 486,
+      "bundle_bytes": 1772244,
+      "eligible_glucose_observation_count": 1,
+      "split": "test"
+    },
+    {
+      "patient_id": "8cc9a0a4-2cfe-6168-4e83-d81dee208e3a",
+      "patient_full_url": "urn:uuid:8cc9a0a4-2cfe-6168-4e83-d81dee208e3a",
+      "archive_member": "Emile522_Boyle917_8cc9a0a4-2cfe-6168-4e83-d81dee208e3a.json",
+      "bundle_id": null,
+      "bundle_sha256": "52df4397109f00b1a3de5b795d744170b08b7f3d4b55bb1c344da22da1985109",
+      "bundle_entry_count": 799,
+      "bundle_bytes": 2831094,
+      "eligible_glucose_observation_count": 10,
+      "split": "test"
+    },
+    {
+      "patient_id": "867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "patient_full_url": "urn:uuid:867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "archive_member": "Milford485_Stracke611_867dd685-52f3-ac4b-990d-e3feb97c506e.json",
+      "bundle_id": null,
+      "bundle_sha256": "949890ecd96a8d326776cbd667089c115866ec07669b7da084f479e5c586654c",
+      "bundle_entry_count": 3258,
+      "bundle_bytes": 9437951,
+      "eligible_glucose_observation_count": 37,
+      "split": "test"
+    },
+    {
+      "patient_id": "843db947-4ffd-6f60-2ed0-8c1bbb286070",
+      "patient_full_url": "urn:uuid:843db947-4ffd-6f60-2ed0-8c1bbb286070",
+      "archive_member": "Wilbur107_Goldner995_843db947-4ffd-6f60-2ed0-8c1bbb286070.json",
+      "bundle_id": null,
+      "bundle_sha256": "abaee6b17198e227f72495e99e69e1400c6b6434b325d2daedd501c8e05f0545",
+      "bundle_entry_count": 4107,
+      "bundle_bytes": 12059520,
+      "eligible_glucose_observation_count": 38,
+      "split": "test"
+    },
+    {
+      "patient_id": "45737bd5-f05a-0e87-e56d-1e01b12b3b53",
+      "patient_full_url": "urn:uuid:45737bd5-f05a-0e87-e56d-1e01b12b3b53",
+      "archive_member": "Chas63_Dibbert990_45737bd5-f05a-0e87-e56d-1e01b12b3b53.json",
+      "bundle_id": null,
+      "bundle_sha256": "f999b6fbb424329a3ae473ce25e5b5750ea2e989e746cdec26bd5e05816922e0",
+      "bundle_entry_count": 237,
+      "bundle_bytes": 660731,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "9f5499d0-6787-12e4-4bed-06647ef73433",
+      "patient_full_url": "urn:uuid:9f5499d0-6787-12e4-4bed-06647ef73433",
+      "archive_member": "Malcom15_Kilback373_9f5499d0-6787-12e4-4bed-06647ef73433.json",
+      "bundle_id": null,
+      "bundle_sha256": "489b8f7fe1f67912b6e9b8f67adafc86dd74ccf20e8a80179f7df281bdddcec7",
+      "bundle_entry_count": 844,
+      "bundle_bytes": 3052007,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "bc28ad42-d284-4cc5-e079-e86fbc180953",
+      "patient_full_url": "urn:uuid:bc28ad42-d284-4cc5-e079-e86fbc180953",
+      "archive_member": "Krystyna791_Jean712_Senger904_bc28ad42-d284-4cc5-e079-e86fbc180953.json",
+      "bundle_id": null,
+      "bundle_sha256": "60e082ff3b076a8682214dccac6e866047d333a598a8e6e595118d5b4ed0c6a4",
+      "bundle_entry_count": 369,
+      "bundle_bytes": 1466694,
+      "eligible_glucose_observation_count": 0,
+      "split": "test"
+    },
+    {
+      "patient_id": "9d95c7dc-4305-b139-5249-0d56e719d4e0",
+      "patient_full_url": "urn:uuid:9d95c7dc-4305-b139-5249-0d56e719d4e0",
+      "archive_member": "Jim478_Sporer811_9d95c7dc-4305-b139-5249-0d56e719d4e0.json",
+      "bundle_id": null,
+      "bundle_sha256": "8971a22d3619d392f0265833f7d3a2896ee6583afecda9d11cbd1f7443c2914a",
+      "bundle_entry_count": 2327,
+      "bundle_bytes": 6886063,
+      "eligible_glucose_observation_count": 10,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "0d32465b-60be-ea03-7f52-6cdd2d4769c0",
+      "patient_full_url": "urn:uuid:0d32465b-60be-ea03-7f52-6cdd2d4769c0",
+      "archive_member": "Wilhelmina724_Marita360_Halvorson124_0d32465b-60be-ea03-7f52-6cdd2d4769c0.json",
+      "bundle_id": null,
+      "bundle_sha256": "111252f00293ae3e7a205f84b04526864f4954af5ee937837623640a88bd0db0",
+      "bundle_entry_count": 288,
+      "bundle_bytes": 1096119,
+      "eligible_glucose_observation_count": 0,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "0d9e9fc8-2c6f-266e-c0cd-b85aebeca9c5",
+      "patient_full_url": "urn:uuid:0d9e9fc8-2c6f-266e-c0cd-b85aebeca9c5",
+      "archive_member": "Emilio417_Garay400_0d9e9fc8-2c6f-266e-c0cd-b85aebeca9c5.json",
+      "bundle_id": null,
+      "bundle_sha256": "33b94e04c1d889ee4209748768c2f4ae5b00239fe22e2913d1c2e08bc3b6b52d",
+      "bundle_entry_count": 3119,
+      "bundle_bytes": 10699500,
+      "eligible_glucose_observation_count": 19,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "dd1b90e8-cd5d-474e-d66a-e7b4f89f8977",
+      "patient_full_url": "urn:uuid:dd1b90e8-cd5d-474e-d66a-e7b4f89f8977",
+      "archive_member": "Jimmy858_Friesen796_dd1b90e8-cd5d-474e-d66a-e7b4f89f8977.json",
+      "bundle_id": null,
+      "bundle_sha256": "2339ad37b9f567b82f40a0a5a53105446d3a5a377507c6069f1802250ed18527",
+      "bundle_entry_count": 2054,
+      "bundle_bytes": 6188031,
+      "eligible_glucose_observation_count": 0,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "5023649c-df68-3e03-8b3a-a6836cc42c39",
+      "patient_full_url": "urn:uuid:5023649c-df68-3e03-8b3a-a6836cc42c39",
+      "archive_member": "José_Luis472_Barreto785_5023649c-df68-3e03-8b3a-a6836cc42c39.json",
+      "bundle_id": null,
+      "bundle_sha256": "263f2370f255b65f3d0788cfdb753cee611498b5d3228e9192776fff863f0c26",
+      "bundle_entry_count": 13583,
+      "bundle_bytes": 38128045,
+      "eligible_glucose_observation_count": 107,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "9e595b7f-07ad-3536-e45f-a7acc2eebf1e",
+      "patient_full_url": "urn:uuid:9e595b7f-07ad-3536-e45f-a7acc2eebf1e",
+      "archive_member": "Dan465_Hansen121_9e595b7f-07ad-3536-e45f-a7acc2eebf1e.json",
+      "bundle_id": null,
+      "bundle_sha256": "6b9db49c7ea0beadebdd18ef1ddc1754fe9a9b0659b1527125d43bc0a7fc7430",
+      "bundle_entry_count": 635,
+      "bundle_bytes": 2311092,
+      "eligible_glucose_observation_count": 0,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "d70cfe5a-c46c-f618-df95-d54a0e74db5d",
+      "patient_full_url": "urn:uuid:d70cfe5a-c46c-f618-df95-d54a0e74db5d",
+      "archive_member": "Granville802_Schumm995_d70cfe5a-c46c-f618-df95-d54a0e74db5d.json",
+      "bundle_id": null,
+      "bundle_sha256": "7725bc3b26703d7af92f416a06a1271f48094cc0dd92f5cc4a279d91962c56e0",
+      "bundle_entry_count": 710,
+      "bundle_bytes": 2223688,
+      "eligible_glucose_observation_count": 0,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "ccce1a98-6113-4e09-dab5-54f266b3b883",
+      "patient_full_url": "urn:uuid:ccce1a98-6113-4e09-dab5-54f266b3b883",
+      "archive_member": "Robbi844_Wolf938_ccce1a98-6113-4e09-dab5-54f266b3b883.json",
+      "bundle_id": null,
+      "bundle_sha256": "57e413a1066630f12d66bf5a7ccb3d6d0d5596d8c5da19472aa00ff5bdbbc89a",
+      "bundle_entry_count": 232,
+      "bundle_bytes": 785972,
+      "eligible_glucose_observation_count": 3,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "7299441f-7be7-4fc2-f434-45d5a9520144",
+      "patient_full_url": "urn:uuid:7299441f-7be7-4fc2-f434-45d5a9520144",
+      "archive_member": "Julio255_Simonis280_7299441f-7be7-4fc2-f434-45d5a9520144.json",
+      "bundle_id": null,
+      "bundle_sha256": "4c4d1988d73ccd551f176fd476b47aec1e7ba14c5030417860f320977914ec3b",
+      "bundle_entry_count": 722,
+      "bundle_bytes": 2533311,
+      "eligible_glucose_observation_count": 11,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "5c4355ae-01b8-6981-a473-88f5f9f519a2",
+      "patient_full_url": "urn:uuid:5c4355ae-01b8-6981-a473-88f5f9f519a2",
+      "archive_member": "Jerold208_Metz686_5c4355ae-01b8-6981-a473-88f5f9f519a2.json",
+      "bundle_id": null,
+      "bundle_sha256": "06406787b3e57ef1c7694bffec90a8bbfb6d612a6db37ef76459ae47b545296d",
+      "bundle_entry_count": 638,
+      "bundle_bytes": 2227490,
+      "eligible_glucose_observation_count": 9,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "19d9a767-2ed3-4a35-9043-e0a25b34355a",
+      "patient_full_url": "urn:uuid:19d9a767-2ed3-4a35-9043-e0a25b34355a",
+      "archive_member": "Donald774_Cummerata161_19d9a767-2ed3-4a35-9043-e0a25b34355a.json",
+      "bundle_id": null,
+      "bundle_sha256": "d6845a815d5f3bd33a7d074de867612ddb50c9cea4501a28e9ffd75ae36b7373",
+      "bundle_entry_count": 759,
+      "bundle_bytes": 2822463,
+      "eligible_glucose_observation_count": 1,
+      "split": "reserve"
+    },
+    {
+      "patient_id": "3b0a8273-a6e8-08a5-17bd-57046e308097",
+      "patient_full_url": "urn:uuid:3b0a8273-a6e8-08a5-17bd-57046e308097",
+      "archive_member": "Winston220_Sawayn19_3b0a8273-a6e8-08a5-17bd-57046e308097.json",
+      "bundle_id": null,
+      "bundle_sha256": "97af53e73032c5db1be3144c1f8c0d8a81ab0a246d280a3e79554e549c18b741",
+      "bundle_entry_count": 379,
+      "bundle_bytes": 1323905,
+      "eligible_glucose_observation_count": 0,
+      "split": "reserve"
+    }
+  ]
+}

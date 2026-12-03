@@ -1,0 +1,3153 @@
+{
+  "split": "test",
+  "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19",
+  "source_archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+  "label_sha256": "9a61a3ad7a953b0161d1688c9422ecba6d159cd8941e02f315e57876589d1867",
+  "auditor_source_sha256": "bfe81a4c9d4d57f77f200d27cafd753c60bbae91b74e88119d60e3127e7dd44b",
+  "evaluator_source_sha256": "ba3602b57c9190e12375cc190a33f9f54804e4938fb7ee0869fc92b840a507f4",
+  "original_bundle_count": 25,
+  "variant_bundle_count": 75,
+  "baseline_finding_counts": {
+    "test-01": 0,
+    "test-02": 0,
+    "test-03": 0,
+    "test-04": 0,
+    "test-05": 0,
+    "test-06": 0,
+    "test-07": 0,
+    "test-08": 0,
+    "test-09": 0,
+    "test-10": 0,
+    "test-11": 0,
+    "test-12": 0,
+    "test-13": 0,
+    "test-14": 0,
+    "test-15": 0,
+    "test-16": 0,
+    "test-17": 0,
+    "test-18": 0,
+    "test-19": 0,
+    "test-20": 0,
+    "test-21": 0,
+    "test-22": 0,
+    "test-23": 0,
+    "test-24": 0,
+    "test-25": 0
+  },
+  "baseline_findings": {
+    "test-01": [],
+    "test-02": [],
+    "test-03": [],
+    "test-04": [],
+    "test-05": [],
+    "test-06": [],
+    "test-07": [],
+    "test-08": [],
+    "test-09": [],
+    "test-10": [],
+    "test-11": [],
+    "test-12": [],
+    "test-13": [],
+    "test-14": [],
+    "test-15": [],
+    "test-16": [],
+    "test-17": [],
+    "test-18": [],
+    "test-19": [],
+    "test-20": [],
+    "test-21": [],
+    "test-22": [],
+    "test-23": [],
+    "test-24": [],
+    "test-25": []
+  },
+  "scoring": "Subtract paired-control findings. Match one new finding by category, target fullUrl and JSON Pointer within each case. Extra new findings count as false positives.",
+  "overall_micro": {
+    "tp": 75,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "per_category": {
+    "broken_patient_reference": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "incompatible_observation_unit": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "invalid_observation_status": {
+      "tp": 25,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "false_positives": [],
+  "false_negatives": [],
+  "case_results": [
+    {
+      "case_id": "test-01-status",
+      "control_id": "test-01-original",
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/7324/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/7324/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "json_pointer": "/entry/7324/resource/status",
+        "expression": "Bundle.entry[7324].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-01-reference",
+      "control_id": "test-01-original",
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/7324/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/7324/resource/subject/reference",
+          "before": "urn:uuid:2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+          "value": "urn:uuid:feef35dc-0ee2-5696-86e5-109a6da6f6ca"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "json_pointer": "/entry/7324/resource/subject/reference",
+        "expression": "Bundle.entry[7324].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:feef35dc-0ee2-5696-86e5-109a6da6f6ca' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-01-unit",
+      "control_id": "test-01-original",
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/7324/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/7324/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/7324/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/7324/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "resource_full_url": "urn:uuid:2163d940-1786-5e9d-a3b1-77c9d4b134e8",
+        "json_pointer": "/entry/7324/resource/valueQuantity/code",
+        "expression": "Bundle.entry[7324].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-02-status",
+      "control_id": "test-02-original",
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/81/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/81/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "json_pointer": "/entry/81/resource/status",
+        "expression": "Bundle.entry[81].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-02-reference",
+      "control_id": "test-02-original",
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/81/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/81/resource/subject/reference",
+          "before": "urn:uuid:757f26bc-508d-2a54-a5db-b7568fd06501",
+          "value": "urn:uuid:ce019cb7-8e35-561c-b70b-192d0645140e"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "json_pointer": "/entry/81/resource/subject/reference",
+        "expression": "Bundle.entry[81].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:ce019cb7-8e35-561c-b70b-192d0645140e' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-02-unit",
+      "control_id": "test-02-original",
+      "patient_id": "757f26bc-508d-2a54-a5db-b7568fd06501",
+      "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/81/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/81/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/81/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/81/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "resource_full_url": "urn:uuid:757f26bc-508d-2a54-2bcf-197e2e9595d5",
+        "json_pointer": "/entry/81/resource/valueQuantity/code",
+        "expression": "Bundle.entry[81].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-03-status",
+      "control_id": "test-03-original",
+      "patient_id": "a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/89/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "json_pointer": "/entry/89/resource/status",
+        "expression": "Bundle.entry[89].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-03-reference",
+      "control_id": "test-03-original",
+      "patient_id": "a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/89/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/subject/reference",
+          "before": "urn:uuid:a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+          "value": "urn:uuid:881974ed-eb61-50c4-835a-631d3f1fd7e1"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "json_pointer": "/entry/89/resource/subject/reference",
+        "expression": "Bundle.entry[89].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:881974ed-eb61-50c4-835a-631d3f1fd7e1' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-03-unit",
+      "control_id": "test-03-original",
+      "patient_id": "a9c3221c-0bbf-4761-7c81-ace59deb2c5e",
+      "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/89/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/89/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/89/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "resource_full_url": "urn:uuid:a9c3221c-0bbf-4761-83a1-8d593d699e0b",
+        "json_pointer": "/entry/89/resource/valueQuantity/code",
+        "expression": "Bundle.entry[89].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-04-status",
+      "control_id": "test-04-original",
+      "patient_id": "c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/546/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/546/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "json_pointer": "/entry/546/resource/status",
+        "expression": "Bundle.entry[546].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-04-reference",
+      "control_id": "test-04-original",
+      "patient_id": "c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/546/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/546/resource/subject/reference",
+          "before": "urn:uuid:c36239fd-0c49-93a6-f486-55e4f94077ab",
+          "value": "urn:uuid:dea988dd-4d6d-53a3-9309-34bb16d41e17"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "json_pointer": "/entry/546/resource/subject/reference",
+        "expression": "Bundle.entry[546].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:dea988dd-4d6d-53a3-9309-34bb16d41e17' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-04-unit",
+      "control_id": "test-04-original",
+      "patient_id": "c36239fd-0c49-93a6-f486-55e4f94077ab",
+      "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/546/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/546/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/546/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/546/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "resource_full_url": "urn:uuid:c36239fd-0c49-93a6-7fa8-65f0634616c2",
+        "json_pointer": "/entry/546/resource/valueQuantity/code",
+        "expression": "Bundle.entry[546].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-05-status",
+      "control_id": "test-05-original",
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/5543/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/5543/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "json_pointer": "/entry/5543/resource/status",
+        "expression": "Bundle.entry[5543].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-05-reference",
+      "control_id": "test-05-original",
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/5543/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/5543/resource/subject/reference",
+          "before": "urn:uuid:9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+          "value": "urn:uuid:affab4ae-cc61-5fa9-b4b5-41c81a2dfa17"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "json_pointer": "/entry/5543/resource/subject/reference",
+        "expression": "Bundle.entry[5543].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:affab4ae-cc61-5fa9-b4b5-41c81a2dfa17' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-05-unit",
+      "control_id": "test-05-original",
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/5543/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/5543/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/5543/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/5543/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "resource_full_url": "urn:uuid:9ab952b0-16a8-2973-9509-1d9571dca4e9",
+        "json_pointer": "/entry/5543/resource/valueQuantity/code",
+        "expression": "Bundle.entry[5543].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-06-status",
+      "control_id": "test-06-original",
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/467/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/467/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "json_pointer": "/entry/467/resource/status",
+        "expression": "Bundle.entry[467].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-06-reference",
+      "control_id": "test-06-original",
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/467/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/467/resource/subject/reference",
+          "before": "urn:uuid:dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+          "value": "urn:uuid:1544cabb-b6f0-5101-83f0-d1a3f29f3d6f"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "json_pointer": "/entry/467/resource/subject/reference",
+        "expression": "Bundle.entry[467].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:1544cabb-b6f0-5101-83f0-d1a3f29f3d6f' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-06-unit",
+      "control_id": "test-06-original",
+      "patient_id": "dc3a65be-7f97-0bc5-05c9-75a86a66e073",
+      "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/467/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/467/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/467/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/467/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "resource_full_url": "urn:uuid:dc3a65be-7f97-0bc5-6977-3bddc657ab3e",
+        "json_pointer": "/entry/467/resource/valueQuantity/code",
+        "expression": "Bundle.entry[467].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-07-status",
+      "control_id": "test-07-original",
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/76/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/76/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "json_pointer": "/entry/76/resource/status",
+        "expression": "Bundle.entry[76].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-07-reference",
+      "control_id": "test-07-original",
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/76/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/76/resource/subject/reference",
+          "before": "urn:uuid:a46f1644-55f9-9e9e-440d-9246e698386c",
+          "value": "urn:uuid:cae93c12-52f7-5714-b8aa-f3c1576a5b62"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "json_pointer": "/entry/76/resource/subject/reference",
+        "expression": "Bundle.entry[76].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:cae93c12-52f7-5714-b8aa-f3c1576a5b62' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-07-unit",
+      "control_id": "test-07-original",
+      "patient_id": "a46f1644-55f9-9e9e-440d-9246e698386c",
+      "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/76/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/76/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/76/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/76/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "resource_full_url": "urn:uuid:a46f1644-55f9-9e9e-d029-37d3e46f340e",
+        "json_pointer": "/entry/76/resource/valueQuantity/code",
+        "expression": "Bundle.entry[76].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-08-status",
+      "control_id": "test-08-original",
+      "patient_id": "93389bb2-7868-761f-51cd-169e6e52a78f",
+      "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/263/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/263/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "93389bb2-7868-761f-dd2b-880ceb066222",
+        "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+        "json_pointer": "/entry/263/resource/status",
+        "expression": "Bundle.entry[263].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-08-reference",
+      "control_id": "test-08-original",
+      "patient_id": "93389bb2-7868-761f-51cd-169e6e52a78f",
+      "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/263/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/263/resource/subject/reference",
+          "before": "urn:uuid:93389bb2-7868-761f-51cd-169e6e52a78f",
+          "value": "urn:uuid:88f4f88a-409e-58d3-9bd9-3cd64e8d720d"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "93389bb2-7868-761f-dd2b-880ceb066222",
+        "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+        "json_pointer": "/entry/263/resource/subject/reference",
+        "expression": "Bundle.entry[263].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:88f4f88a-409e-58d3-9bd9-3cd64e8d720d' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-08-unit",
+      "control_id": "test-08-original",
+      "patient_id": "93389bb2-7868-761f-51cd-169e6e52a78f",
+      "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/263/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/263/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/263/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/263/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "93389bb2-7868-761f-dd2b-880ceb066222",
+        "resource_full_url": "urn:uuid:93389bb2-7868-761f-dd2b-880ceb066222",
+        "json_pointer": "/entry/263/resource/valueQuantity/code",
+        "expression": "Bundle.entry[263].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-09-status",
+      "control_id": "test-09-original",
+      "patient_id": "339a269d-63cf-8324-1d23-6d81491a9fec",
+      "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/944/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "339a269d-63cf-8324-ebd0-683af1dad515",
+        "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+        "json_pointer": "/entry/944/resource/status",
+        "expression": "Bundle.entry[944].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-09-reference",
+      "control_id": "test-09-original",
+      "patient_id": "339a269d-63cf-8324-1d23-6d81491a9fec",
+      "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/944/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/subject/reference",
+          "before": "urn:uuid:339a269d-63cf-8324-1d23-6d81491a9fec",
+          "value": "urn:uuid:3c1d51ec-3d4c-56c3-85dd-cca8e1dd6026"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "339a269d-63cf-8324-ebd0-683af1dad515",
+        "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+        "json_pointer": "/entry/944/resource/subject/reference",
+        "expression": "Bundle.entry[944].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:3c1d51ec-3d4c-56c3-85dd-cca8e1dd6026' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-09-unit",
+      "control_id": "test-09-original",
+      "patient_id": "339a269d-63cf-8324-1d23-6d81491a9fec",
+      "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/944/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/944/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/944/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "339a269d-63cf-8324-ebd0-683af1dad515",
+        "resource_full_url": "urn:uuid:339a269d-63cf-8324-ebd0-683af1dad515",
+        "json_pointer": "/entry/944/resource/valueQuantity/code",
+        "expression": "Bundle.entry[944].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-10-status",
+      "control_id": "test-10-original",
+      "patient_id": "a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/395/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/395/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "json_pointer": "/entry/395/resource/status",
+        "expression": "Bundle.entry[395].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-10-reference",
+      "control_id": "test-10-original",
+      "patient_id": "a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/395/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/395/resource/subject/reference",
+          "before": "urn:uuid:a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+          "value": "urn:uuid:41f23014-a293-5866-b2fa-91a3cc975311"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "json_pointer": "/entry/395/resource/subject/reference",
+        "expression": "Bundle.entry[395].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:41f23014-a293-5866-b2fa-91a3cc975311' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-10-unit",
+      "control_id": "test-10-original",
+      "patient_id": "a8fd4e06-fefd-ba98-f7d0-8bb2afe4b654",
+      "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/395/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/395/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/395/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/395/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "resource_full_url": "urn:uuid:a8fd4e06-fefd-ba98-6ad2-61f397fff0f4",
+        "json_pointer": "/entry/395/resource/valueQuantity/code",
+        "expression": "Bundle.entry[395].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-11-status",
+      "control_id": "test-11-original",
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/345/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/345/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "json_pointer": "/entry/345/resource/status",
+        "expression": "Bundle.entry[345].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-11-reference",
+      "control_id": "test-11-original",
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/345/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/345/resource/subject/reference",
+          "before": "urn:uuid:5ba486ef-8165-126d-a3bb-6077d8d9498a",
+          "value": "urn:uuid:3036333a-dbdd-50a6-8986-a0b9443f87e4"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "json_pointer": "/entry/345/resource/subject/reference",
+        "expression": "Bundle.entry[345].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:3036333a-dbdd-50a6-8986-a0b9443f87e4' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-11-unit",
+      "control_id": "test-11-original",
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/345/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/345/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/345/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/345/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "resource_full_url": "urn:uuid:5ba486ef-8165-126d-e105-25ad3504ea2d",
+        "json_pointer": "/entry/345/resource/valueQuantity/code",
+        "expression": "Bundle.entry[345].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-12-status",
+      "control_id": "test-12-original",
+      "patient_id": "762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/618/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/618/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "json_pointer": "/entry/618/resource/status",
+        "expression": "Bundle.entry[618].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-12-reference",
+      "control_id": "test-12-original",
+      "patient_id": "762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/618/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/618/resource/subject/reference",
+          "before": "urn:uuid:762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+          "value": "urn:uuid:8722cc60-7c4a-5cc5-b3d1-5923fade9b93"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "json_pointer": "/entry/618/resource/subject/reference",
+        "expression": "Bundle.entry[618].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:8722cc60-7c4a-5cc5-b3d1-5923fade9b93' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-12-unit",
+      "control_id": "test-12-original",
+      "patient_id": "762bfd88-3c87-6bbb-7e5e-fe2b07e51a86",
+      "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/618/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/618/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/618/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/618/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "resource_full_url": "urn:uuid:762bfd88-3c87-6bbb-cb85-424a43d3a2e2",
+        "json_pointer": "/entry/618/resource/valueQuantity/code",
+        "expression": "Bundle.entry[618].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-13-status",
+      "control_id": "test-13-original",
+      "patient_id": "007c369c-6a06-3bb9-d952-0adf0050e573",
+      "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/223/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/223/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "json_pointer": "/entry/223/resource/status",
+        "expression": "Bundle.entry[223].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-13-reference",
+      "control_id": "test-13-original",
+      "patient_id": "007c369c-6a06-3bb9-d952-0adf0050e573",
+      "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/223/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/223/resource/subject/reference",
+          "before": "urn:uuid:007c369c-6a06-3bb9-d952-0adf0050e573",
+          "value": "urn:uuid:118e3da0-d990-5b0d-9869-44bf1b5e31f1"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "json_pointer": "/entry/223/resource/subject/reference",
+        "expression": "Bundle.entry[223].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:118e3da0-d990-5b0d-9869-44bf1b5e31f1' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-13-unit",
+      "control_id": "test-13-original",
+      "patient_id": "007c369c-6a06-3bb9-d952-0adf0050e573",
+      "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/223/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/223/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/223/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/223/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "resource_full_url": "urn:uuid:007c369c-6a06-3bb9-800d-a2471d20dd40",
+        "json_pointer": "/entry/223/resource/valueQuantity/code",
+        "expression": "Bundle.entry[223].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-14-status",
+      "control_id": "test-14-original",
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/1600/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1600/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "97983629-5546-c21b-e494-28f1e7472f8c",
+        "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+        "json_pointer": "/entry/1600/resource/status",
+        "expression": "Bundle.entry[1600].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-14-reference",
+      "control_id": "test-14-original",
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/1600/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1600/resource/subject/reference",
+          "before": "urn:uuid:97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+          "value": "urn:uuid:3e42b097-5286-5bfd-82db-a0e879b80419"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "97983629-5546-c21b-e494-28f1e7472f8c",
+        "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+        "json_pointer": "/entry/1600/resource/subject/reference",
+        "expression": "Bundle.entry[1600].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:3e42b097-5286-5bfd-82db-a0e879b80419' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-14-unit",
+      "control_id": "test-14-original",
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/1600/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/1600/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1600/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/1600/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "97983629-5546-c21b-e494-28f1e7472f8c",
+        "resource_full_url": "urn:uuid:97983629-5546-c21b-e494-28f1e7472f8c",
+        "json_pointer": "/entry/1600/resource/valueQuantity/code",
+        "expression": "Bundle.entry[1600].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-15-status",
+      "control_id": "test-15-original",
+      "patient_id": "c2e59c64-2e77-a738-7945-351e0c199f47",
+      "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/88/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/88/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "json_pointer": "/entry/88/resource/status",
+        "expression": "Bundle.entry[88].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-15-reference",
+      "control_id": "test-15-original",
+      "patient_id": "c2e59c64-2e77-a738-7945-351e0c199f47",
+      "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/88/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/88/resource/subject/reference",
+          "before": "urn:uuid:c2e59c64-2e77-a738-7945-351e0c199f47",
+          "value": "urn:uuid:0325eba4-8e12-5b68-ae4a-44ede3f89d5b"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "json_pointer": "/entry/88/resource/subject/reference",
+        "expression": "Bundle.entry[88].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:0325eba4-8e12-5b68-ae4a-44ede3f89d5b' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-15-unit",
+      "control_id": "test-15-original",
+      "patient_id": "c2e59c64-2e77-a738-7945-351e0c199f47",
+      "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/88/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/88/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/88/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/88/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "resource_full_url": "urn:uuid:c2e59c64-2e77-a738-9b05-d7ce52c54c80",
+        "json_pointer": "/entry/88/resource/valueQuantity/code",
+        "expression": "Bundle.entry[88].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-16-status",
+      "control_id": "test-16-original",
+      "patient_id": "06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/339/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/339/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "json_pointer": "/entry/339/resource/status",
+        "expression": "Bundle.entry[339].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-16-reference",
+      "control_id": "test-16-original",
+      "patient_id": "06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/339/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/339/resource/subject/reference",
+          "before": "urn:uuid:06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+          "value": "urn:uuid:e1faccbf-8b69-5e9b-b8ac-4b6c9e5f6146"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "json_pointer": "/entry/339/resource/subject/reference",
+        "expression": "Bundle.entry[339].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:e1faccbf-8b69-5e9b-b8ac-4b6c9e5f6146' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-16-unit",
+      "control_id": "test-16-original",
+      "patient_id": "06be1445-70a6-5c40-ffb9-ab17944c2f4d",
+      "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/339/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/339/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/339/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/339/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "resource_full_url": "urn:uuid:06be1445-70a6-5c40-c6bc-736cc0486ea7",
+        "json_pointer": "/entry/339/resource/valueQuantity/code",
+        "expression": "Bundle.entry[339].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-17-status",
+      "control_id": "test-17-original",
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/6599/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/6599/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "json_pointer": "/entry/6599/resource/status",
+        "expression": "Bundle.entry[6599].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-17-reference",
+      "control_id": "test-17-original",
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/6599/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/6599/resource/subject/reference",
+          "before": "urn:uuid:ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+          "value": "urn:uuid:bd117c0f-4862-50bd-900e-b8e48b0a14c5"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "json_pointer": "/entry/6599/resource/subject/reference",
+        "expression": "Bundle.entry[6599].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:bd117c0f-4862-50bd-900e-b8e48b0a14c5' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-17-unit",
+      "control_id": "test-17-original",
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/6599/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/6599/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/6599/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/6599/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "resource_full_url": "urn:uuid:ad9e91e7-2bdc-eeae-b9d5-53731f394d90",
+        "json_pointer": "/entry/6599/resource/valueQuantity/code",
+        "expression": "Bundle.entry[6599].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-18-status",
+      "control_id": "test-18-original",
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/106/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/106/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "json_pointer": "/entry/106/resource/status",
+        "expression": "Bundle.entry[106].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-18-reference",
+      "control_id": "test-18-original",
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/106/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/106/resource/subject/reference",
+          "before": "urn:uuid:468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+          "value": "urn:uuid:c1690f21-0363-580d-a4a1-b971142fa832"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "json_pointer": "/entry/106/resource/subject/reference",
+        "expression": "Bundle.entry[106].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:c1690f21-0363-580d-a4a1-b971142fa832' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-18-unit",
+      "control_id": "test-18-original",
+      "patient_id": "468b138f-2c3e-9f27-b3b3-f1d2c35dbee8",
+      "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/106/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/106/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/106/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/106/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "resource_full_url": "urn:uuid:468b138f-2c3e-9f27-1dec-1234e3290bae",
+        "json_pointer": "/entry/106/resource/valueQuantity/code",
+        "expression": "Bundle.entry[106].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-19-status",
+      "control_id": "test-19-original",
+      "patient_id": "a2634da0-e594-9179-3046-226ad2583911",
+      "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/1552/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1552/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "json_pointer": "/entry/1552/resource/status",
+        "expression": "Bundle.entry[1552].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-19-reference",
+      "control_id": "test-19-original",
+      "patient_id": "a2634da0-e594-9179-3046-226ad2583911",
+      "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/1552/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1552/resource/subject/reference",
+          "before": "urn:uuid:a2634da0-e594-9179-3046-226ad2583911",
+          "value": "urn:uuid:a6ea0873-e90f-5911-b8a0-d39df5544de5"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "json_pointer": "/entry/1552/resource/subject/reference",
+        "expression": "Bundle.entry[1552].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:a6ea0873-e90f-5911-b8a0-d39df5544de5' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-19-unit",
+      "control_id": "test-19-original",
+      "patient_id": "a2634da0-e594-9179-3046-226ad2583911",
+      "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/1552/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/1552/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1552/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/1552/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "resource_full_url": "urn:uuid:a2634da0-e594-9179-b846-19eb0ed8d08a",
+        "json_pointer": "/entry/1552/resource/valueQuantity/code",
+        "expression": "Bundle.entry[1552].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-20-status",
+      "control_id": "test-20-original",
+      "patient_id": "867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/228/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/228/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "867dd685-52f3-ac4b-844e-8d2905d80095",
+        "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+        "json_pointer": "/entry/228/resource/status",
+        "expression": "Bundle.entry[228].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-20-reference",
+      "control_id": "test-20-original",
+      "patient_id": "867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/228/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/228/resource/subject/reference",
+          "before": "urn:uuid:867dd685-52f3-ac4b-990d-e3feb97c506e",
+          "value": "urn:uuid:3af0b790-37c5-5d4d-92c4-e839528863bd"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "867dd685-52f3-ac4b-844e-8d2905d80095",
+        "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+        "json_pointer": "/entry/228/resource/subject/reference",
+        "expression": "Bundle.entry[228].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:3af0b790-37c5-5d4d-92c4-e839528863bd' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-20-unit",
+      "control_id": "test-20-original",
+      "patient_id": "867dd685-52f3-ac4b-990d-e3feb97c506e",
+      "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/228/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/228/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/228/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/228/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "867dd685-52f3-ac4b-844e-8d2905d80095",
+        "resource_full_url": "urn:uuid:867dd685-52f3-ac4b-844e-8d2905d80095",
+        "json_pointer": "/entry/228/resource/valueQuantity/code",
+        "expression": "Bundle.entry[228].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-21-status",
+      "control_id": "test-21-original",
+      "patient_id": "57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/210/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/210/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "json_pointer": "/entry/210/resource/status",
+        "expression": "Bundle.entry[210].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-21-reference",
+      "control_id": "test-21-original",
+      "patient_id": "57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/210/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/210/resource/subject/reference",
+          "before": "urn:uuid:57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+          "value": "urn:uuid:08bc5190-4d4a-563e-85a1-1fd23c10f228"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "json_pointer": "/entry/210/resource/subject/reference",
+        "expression": "Bundle.entry[210].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:08bc5190-4d4a-563e-85a1-1fd23c10f228' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-21-unit",
+      "control_id": "test-21-original",
+      "patient_id": "57e3b14d-44d4-abad-3fb4-77c5ef55cfd5",
+      "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/210/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/210/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/210/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/210/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "resource_full_url": "urn:uuid:57e3b14d-44d4-abad-5281-6c31fc1587f9",
+        "json_pointer": "/entry/210/resource/valueQuantity/code",
+        "expression": "Bundle.entry[210].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-22-status",
+      "control_id": "test-22-original",
+      "patient_id": "ff512c84-447f-bfee-8529-6a4209da1579",
+      "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/1621/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1621/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "json_pointer": "/entry/1621/resource/status",
+        "expression": "Bundle.entry[1621].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-22-reference",
+      "control_id": "test-22-original",
+      "patient_id": "ff512c84-447f-bfee-8529-6a4209da1579",
+      "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/1621/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1621/resource/subject/reference",
+          "before": "urn:uuid:ff512c84-447f-bfee-8529-6a4209da1579",
+          "value": "urn:uuid:6425d739-b5a0-59b3-b1c9-b4845d35d7b1"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "json_pointer": "/entry/1621/resource/subject/reference",
+        "expression": "Bundle.entry[1621].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:6425d739-b5a0-59b3-b1c9-b4845d35d7b1' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-22-unit",
+      "control_id": "test-22-original",
+      "patient_id": "ff512c84-447f-bfee-8529-6a4209da1579",
+      "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/1621/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/1621/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/1621/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/1621/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "resource_full_url": "urn:uuid:ff512c84-447f-bfee-6018-10c2c92a83e4",
+        "json_pointer": "/entry/1621/resource/valueQuantity/code",
+        "expression": "Bundle.entry[1621].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-23-status",
+      "control_id": "test-23-original",
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/496/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/496/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "json_pointer": "/entry/496/resource/status",
+        "expression": "Bundle.entry[496].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-23-reference",
+      "control_id": "test-23-original",
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/496/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/496/resource/subject/reference",
+          "before": "urn:uuid:a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+          "value": "urn:uuid:cd695b27-d4d1-583f-a5da-60f506d547ac"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "json_pointer": "/entry/496/resource/subject/reference",
+        "expression": "Bundle.entry[496].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:cd695b27-d4d1-583f-a5da-60f506d547ac' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-23-unit",
+      "control_id": "test-23-original",
+      "patient_id": "a2b61c0a-6085-ca0f-dacd-7aa144f79583",
+      "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/496/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/496/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/496/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/496/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "resource_full_url": "urn:uuid:a2b61c0a-6085-ca0f-0bab-e3f2b35492a9",
+        "json_pointer": "/entry/496/resource/valueQuantity/code",
+        "expression": "Bundle.entry[496].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-24-status",
+      "control_id": "test-24-original",
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/208/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/208/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "json_pointer": "/entry/208/resource/status",
+        "expression": "Bundle.entry[208].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-24-reference",
+      "control_id": "test-24-original",
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/208/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/208/resource/subject/reference",
+          "before": "urn:uuid:d219a50e-31ae-7837-d092-933a508cc9fc",
+          "value": "urn:uuid:70d897d5-c14e-5a63-a4c1-f969a7ba7238"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "json_pointer": "/entry/208/resource/subject/reference",
+        "expression": "Bundle.entry[208].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:70d897d5-c14e-5a63-a4c1-f969a7ba7238' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-24-unit",
+      "control_id": "test-24-original",
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/208/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/208/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/208/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/208/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "resource_full_url": "urn:uuid:d219a50e-31ae-7837-c7a3-3e509e2637f9",
+        "json_pointer": "/entry/208/resource/valueQuantity/code",
+        "expression": "Bundle.entry[208].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-25-status",
+      "control_id": "test-25-original",
+      "patient_id": "11e421b0-fe76-004a-62b3-d36985f78310",
+      "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+      "expected_issue": {
+        "category": "invalid_observation_status",
+        "primary_json_pointer": "/entry/722/resource/status",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/722/resource/status",
+          "before": "final",
+          "value": "completed"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "invalid_observation_status",
+        "severity": "error",
+        "issue_code": "code-invalid",
+        "kind": "fhir-r4-conformance",
+        "resource_id": "11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "json_pointer": "/entry/722/resource/status",
+        "expression": "Bundle.entry[722].resource.status",
+        "explanation": "Observation.status 'completed' is outside the FHIR R4 ObservationStatus value set.",
+        "review_action": "Confirm the correct status in the source system."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-25-reference",
+      "control_id": "test-25-original",
+      "patient_id": "11e421b0-fe76-004a-62b3-d36985f78310",
+      "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+      "expected_issue": {
+        "category": "broken_patient_reference",
+        "primary_json_pointer": "/entry/722/resource/subject/reference",
+        "related_json_pointers": [],
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/722/resource/subject/reference",
+          "before": "urn:uuid:11e421b0-fe76-004a-62b3-d36985f78310",
+          "value": "urn:uuid:1355c7d3-13cf-519e-bb2b-30dfd4a046cc"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "broken_patient_reference",
+        "severity": "error",
+        "issue_code": "not-found",
+        "kind": "bundle-reference-integrity",
+        "resource_id": "11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "json_pointer": "/entry/722/resource/subject/reference",
+        "expression": "Bundle.entry[722].resource.subject.reference",
+        "explanation": "The subject UUID 'urn:uuid:1355c7d3-13cf-519e-bb2b-30dfd4a046cc' has no matching resource in this transaction Bundle.",
+        "review_action": "Verify the patient identity and supply or restore the matching Patient reference."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    },
+    {
+      "case_id": "test-25-unit",
+      "control_id": "test-25-original",
+      "patient_id": "11e421b0-fe76-004a-62b3-d36985f78310",
+      "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+      "expected_issue": {
+        "category": "incompatible_observation_unit",
+        "primary_json_pointer": "/entry/722/resource/valueQuantity/code",
+        "related_json_pointers": [
+          "/entry/722/resource/valueQuantity/unit"
+        ],
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality"
+      },
+      "changes": [
+        {
+          "op": "replace",
+          "path": "/entry/722/resource/valueQuantity/code",
+          "before": "mg/dL",
+          "value": "cm"
+        },
+        {
+          "op": "replace",
+          "path": "/entry/722/resource/valueQuantity/unit",
+          "before": "mg/dL",
+          "value": "cm"
+        }
+      ],
+      "detected": true,
+      "matched_finding": {
+        "category": "incompatible_observation_unit",
+        "severity": "warning",
+        "issue_code": "value",
+        "kind": "project-data-quality",
+        "resource_id": "11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "resource_full_url": "urn:uuid:11e421b0-fe76-004a-22f4-9c00f319b0f5",
+        "json_pointer": "/entry/722/resource/valueQuantity/code",
+        "expression": "Bundle.entry[722].resource.value.code",
+        "explanation": "LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length.",
+        "review_action": "Check the original result and its unit before correcting the coding or the number."
+      },
+      "classification_matches": true,
+      "baseline_finding_count": 0,
+      "false_positives": []
+    }
+  ]
+}

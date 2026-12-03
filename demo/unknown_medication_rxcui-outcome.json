@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"code-invalid","details":{"text":"RxCUI '999999999' is absent from the frozen current and historical RxNorm snapshot."},"diagnostics":"Verify the RxCUI and terminology version against the source medication.","expression":["Bundle.entry[25].resource.medication.coding[0].code"]}]}

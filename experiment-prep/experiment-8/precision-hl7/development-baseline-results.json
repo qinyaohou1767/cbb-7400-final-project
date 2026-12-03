@@ -1,0 +1,2835 @@
+{
+  "scope": "Frozen development originals only",
+  "inputs": {
+    "archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+    "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19"
+  },
+  "configuration": {
+    "flags": [
+      "-version",
+      "4.0.1",
+      "-tx",
+      "n/a",
+      "-no-http-access",
+      "-disable-default-resource-fetcher",
+      "-show-message-ids"
+    ],
+    "validation_timeout": null,
+    "threshold": "no error or fatal",
+    "validator_sha256": "c7c901a978bf9edc8511ffc957cdfa64bda72c500c6461cfe97a254d97759407",
+    "us_core_sha256": "2a2604f037d10e43f76b1a9a9b34053682e9c74f2448a159f31302652005aae5",
+    "definitions_sha256": {
+      "disability-adjusted-life-years.json": "9d1bc2906388cc9371199ac2a3d1ff74ab4c694596f393f4265309cfcbc60117",
+      "iso4217-r4-offline.json": "62bdcc28006e2dd76f3c42f931ac7638dc221dd108014c7f9c3641ef8baf174a",
+      "quality-adjusted-life-years.json": "94aa7984e00e0d33c6884751d721a6869b800ea94380b7c5a4c07050c86a6d55"
+    }
+  },
+  "passed": 20,
+  "total": 20,
+  "pass_rate": 1.0,
+  "control_results": [
+    {
+      "case_id": "known-currency",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1,
+        "warning": 1
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "PaymentReconciliation"
+          ],
+          "operation_outcome_code": "invariant"
+        }
+      }
+    },
+    {
+      "case_id": "invalid-currency",
+      "status": "failed",
+      "counts_by_severity": {
+        "information": 1,
+        "error": 2,
+        "warning": 1
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {
+        "UNABLE_TO_INFER_CODESYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'ZZZ' in the ValueSet 'http://hl7.org/fhir/ValueSet/currencies|4.0.1'",
+          "location": [
+            "PaymentReconciliation.paymentAmount.currency"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_16": {
+          "count": 1,
+          "message": "The value provided ('ZZZ') was not found in the value set 'CurrencyCode' (http://hl7.org/fhir/ValueSet/currencies|4.0.1), and a code is required from this value set  (error message = The System URI could not be determined for the code 'ZZZ' in the ValueSet 'http://hl7.org/fhir/ValueSet/currencies|4.0.1'; The provided code '#ZZZ' was not found in the value set 'http://hl7.org/fhir/ValueSet/currencies|4.0.1')",
+          "location": [
+            "PaymentReconciliation.paymentAmount.currency"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      },
+      "warnings": {
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "PaymentReconciliation"
+          ],
+          "operation_outcome_code": "invariant"
+        }
+      }
+    },
+    {
+      "case_id": "decimal-extension",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1,
+        "warning": 1
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Patient"
+          ],
+          "operation_outcome_code": "invariant"
+        }
+      }
+    },
+    {
+      "case_id": "invalid-extension-type",
+      "status": "failed",
+      "counts_by_severity": {
+        "information": 1,
+        "error": 2,
+        "warning": 1
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {
+        "Extension_EXT_Type": {
+          "count": 1,
+          "message": "The Extension 'http://synthetichealth.github.io/synthea/disability-adjusted-life-years' definition allows for the types [decimal] but found type string",
+          "location": [
+            "Patient.extension[0]"
+          ],
+          "operation_outcome_code": "structure"
+        },
+        "Type_Specific_Checks_DT_Decimal_Valid": {
+          "count": 1,
+          "message": "The value 'wrong type' is not a valid decimal",
+          "location": [
+            "Patient.extension[0].value.ofType(string)"
+          ],
+          "operation_outcome_code": "invalid"
+        }
+      },
+      "warnings": {
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Patient"
+          ],
+          "operation_outcome_code": "invariant"
+        }
+      }
+    }
+  ],
+  "errors": {},
+  "warnings": {
+    "All_observations_should_have_a_performer": {
+      "bundles": 20,
+      "issues": 7399,
+      "example_case_id": "dev-01",
+      "example": "Best Practice Recommendation: In general, all observations should have a performer",
+      "location": [
+        "Bundle.entry[80].resource/*Observation/023d1fdc-faa0-dd49-4d51-830b1c47dee1*/"
+      ]
+    },
+    "Error_validating_code_running_without_terminology_services": {
+      "bundles": 20,
+      "issues": 7838,
+      "example_case_id": "dev-01",
+      "example": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+      "location": [
+        "Bundle.entry[80].resource/*Observation/023d1fdc-faa0-dd49-4d51-830b1c47dee1*/.value.ofType(Quantity)"
+      ]
+    },
+    "TERMINOLOGY_TX_WARNING": {
+      "bundles": 20,
+      "issues": 738,
+      "example_case_id": "dev-01",
+      "example": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+      "location": [
+        "Bundle.entry[68].resource/*MedicationRequest/023d1fdc-faa0-dd49-4a4a-7645aca1dc6c*/.dosageInstruction[0].timing.repeat.periodUnit"
+      ]
+    },
+    "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+      "bundles": 20,
+      "issues": 961,
+      "example_case_id": "dev-01",
+      "example": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+      "location": [
+        "Bundle.entry[82].resource/*Observation/023d1fdc-faa0-dd49-0a12-1ff62a00a79f*/.value.ofType(Quantity)"
+      ]
+    },
+    "Terminology_TX_NoValid_13": {
+      "bundles": 20,
+      "issues": 1272,
+      "example_case_id": "dev-01",
+      "example": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+      "location": [
+        "Bundle.entry[4].resource/*DocumentReference/a1b0af59-d076-546e-b333-5eeb2bf535de*/.content[0].format"
+      ]
+    },
+    "Terminology_TX_NoValid_17": {
+      "bundles": 20,
+      "issues": 20,
+      "example_case_id": "dev-01",
+      "example": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.address[0].state"
+      ]
+    },
+    "Terminology_TX_NoValid_2_CC": {
+      "bundles": 20,
+      "issues": 20,
+      "example_case_id": "dev-01",
+      "example": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.identifier[2].type"
+      ]
+    },
+    "Type_Specific_Checks_DT_URL_Resolve": {
+      "bundles": 20,
+      "issues": 5196,
+      "example_case_id": "dev-01",
+      "example": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.identifier[0].system"
+      ]
+    },
+    "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+      "bundles": 20,
+      "issues": 20,
+      "example_case_id": "dev-01",
+      "example": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.address[0].state"
+      ]
+    },
+    "UNKNOWN_CODESYSTEM": {
+      "bundles": 20,
+      "issues": 44427,
+      "example_case_id": "dev-01",
+      "example": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.communication[0].language.coding[0].system"
+      ]
+    },
+    "UNKNOWN_CODESYSTEM_VERSION": {
+      "bundles": 20,
+      "issues": 20,
+      "example_case_id": "dev-01",
+      "example": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.communication[0].language.coding[0].system"
+      ]
+    },
+    "code-invalid": {
+      "bundles": 20,
+      "issues": 2479,
+      "example_case_id": "dev-01",
+      "example": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+      "location": [
+        "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.extension[0].extension[0].value.ofType(Coding)"
+      ]
+    },
+    "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+      "bundles": 20,
+      "issues": 20227,
+      "example_case_id": "dev-01",
+      "example": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+      "location": [
+        "Bundle.entry[1].resource/*Encounter/023d1fdc-faa0-dd49-853c-dd48c7369768*/"
+      ]
+    },
+    "Terminology_TX_ValueSet_NotFound": {
+      "bundles": 19,
+      "issues": 441,
+      "example_case_id": "dev-01",
+      "example": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+      "location": [
+        "Bundle.entry[756].resource/*ImagingStudy/023d1fdc-faa0-dd49-74f4-e2b437e92b52*/.procedureCode[0]"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "dev-01",
+      "entries": 1151,
+      "source_sha256": "13664fcf2601e15952dfbd3a7dddcaceb7b46074b4b1ba39af2b8474a6d60681",
+      "patient_id": "023d1fdc-faa0-dd49-bb75-95de866a3c67",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 3890,
+        "warning": 4806
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 78,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 214,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 2294,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/023d1fdc-faa0-dd49-bb75-95de866a3c67*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1083,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/023d1fdc-faa0-dd49-853c-dd48c7369768*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 50,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/a1b0af59-d076-546e-b333-5eeb2bf535de*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 33,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[68].resource/*MedicationRequest/023d1fdc-faa0-dd49-4a4a-7645aca1dc6c*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 488,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[80].resource/*Observation/023d1fdc-faa0-dd49-4d51-830b1c47dee1*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 503,
+          "message": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[80].resource/*Observation/023d1fdc-faa0-dd49-4d51-830b1c47dee1*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 53,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[82].resource/*Observation/023d1fdc-faa0-dd49-0a12-1ff62a00a79f*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 6,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[756].resource/*ImagingStudy/023d1fdc-faa0-dd49-74f4-e2b437e92b52*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-02",
+      "entries": 643,
+      "source_sha256": "3871ed9a1d80d5be7231414420b180768e1e1d65d04a13cd6de2259e9946ea06",
+      "patient_id": "1de1434f-b0c9-eb34-66a1-b68a35cf1d4a",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 2410,
+        "warning": 2650
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 183,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 136,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1208,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/1de1434f-b0c9-eb34-66a1-b68a35cf1d4a*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 514,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/1de1434f-b0c9-eb34-fec9-9b5201f94702*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 245,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/1de1434f-b0c9-eb34-e894-42d9c648ea28*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 55,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/1de1434f-b0c9-eb34-e894-42d9c648ea28*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 244,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/1de1434f-b0c9-eb34-e894-42d9c648ea28*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 20,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[4].resource/*Observation/1de1434f-b0c9-eb34-1066-d312b23b922e*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 38,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[28].resource/*DocumentReference/9b9517d4-77c6-8ef6-1e0e-c87ad6d784dc*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 3,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[353].resource/*ImagingStudy/1de1434f-b0c9-eb34-77f6-fda19bea16bd*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-03",
+      "entries": 2657,
+      "source_sha256": "86a3026d8facdda949e619753791d7055c7f911d710ae61ff26f8574cc259fbb",
+      "patient_id": "bdadb212-4430-51dc-60af-74867a7a6a19",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 8445,
+        "warning": 9943
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 104,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 550,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 4355,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bdadb212-4430-51dc-60af-74867a7a6a19*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 2556,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/bdadb212-4430-51dc-d2f9-99862ec4a94b*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 88,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[5].resource/*DocumentReference/1dcd13f8-09f3-d349-0d0b-cc89133d0b00*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 125,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[49].resource/*ImagingStudy/bdadb212-4430-51dc-f0dd-be4bfccf3816*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 989,
+          "message": "Unable to validate code '181171005' in system 'http://snomed.info/sct' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[49].resource/*ImagingStudy/bdadb212-4430-51dc-f0dd-be4bfccf3816*/.series[0].bodySite"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 69,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[115].resource/*MedicationRequest/bdadb212-4430-51dc-ec53-19048932ec11*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 993,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[129].resource/*Observation/bdadb212-4430-51dc-54b4-ecf050428807*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 110,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[131].resource/*Observation/bdadb212-4430-51dc-bad4-22d0048a5dc0*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        }
+      }
+    },
+    {
+      "case_id": "dev-04",
+      "entries": 388,
+      "source_sha256": "bd6c00f5fc1a59141d16c545f1e11c036c0fba8f7719f09be99c43b4027e3855",
+      "patient_id": "2a34b2b5-0c16-a155-42db-ed61788719e7",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1236,
+        "warning": 2019
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 23,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 75,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1385,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a34b2b5-0c16-a155-42db-ed61788719e7*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 364,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/2a34b2b5-0c16-a155-75e2-ec20a751b567*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 21,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[5].resource/*DocumentReference/6ad96597-6742-bb74-0173-fb7f3a001120*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 63,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[53].resource/*Observation/2a34b2b5-0c16-a155-a69c-36d28ef0d278*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 8,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[53].resource/*Observation/2a34b2b5-0c16-a155-a69c-36d28ef0d278*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 58,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[53].resource/*Observation/2a34b2b5-0c16-a155-a69c-36d28ef0d278*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 12,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[54].resource/*Observation/2a34b2b5-0c16-a155-dd17-0f637e9bfe66*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 6,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[98].resource/*ImagingStudy/2a34b2b5-0c16-a155-8b54-04e28809f084*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-05",
+      "entries": 981,
+      "source_sha256": "d8a73c9371a660b7cea1888968059289a3cfc1e0bfc5b43353b6c00e52790069",
+      "patient_id": "bbd222f5-64c8-c53d-4a2d-e7c11081c0fe",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 3272,
+        "warning": 4301
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 79,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 181,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 2182,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/bbd222f5-64c8-c53d-4a2d-e7c11081c0fe*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 911,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/bbd222f5-64c8-c53d-2956-3d6cad693ebb*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 47,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/8f5edc7c-0d86-4fcf-fc3b-c7891e3dc3f9*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 41,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[65].resource/*MedicationRequest/bbd222f5-64c8-c53d-89ce-c43b09071fa0*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 384,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[81].resource/*Observation/bbd222f5-64c8-c53d-774c-dae6ddf54c3a*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 401,
+          "message": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[81].resource/*Observation/bbd222f5-64c8-c53d-774c-dae6ddf54c3a*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 53,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[83].resource/*Observation/bbd222f5-64c8-c53d-f091-fab1862104d4*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 18,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[134].resource/*ImagingStudy/bbd222f5-64c8-c53d-2584-c0ade61a1f6d*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-06",
+      "entries": 511,
+      "source_sha256": "884b183364923c5fa749a3289d524fa858c4d3cbd6af40763cbd3924a27d91d2",
+      "patient_id": "7da13671-470c-f0ce-c59d-58036273abd3",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1693,
+        "warning": 2392
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 61,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 118,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1429,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/7da13671-470c-f0ce-c59d-58036273abd3*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 460,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/7da13671-470c-f0ce-e720-e7909c8f61ed*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 119,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/7da13671-470c-f0ce-ff25-140797ccbb46*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 18,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/7da13671-470c-f0ce-ff25-140797ccbb46*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 124,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/7da13671-470c-f0ce-ff25-140797ccbb46*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 24,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[4].resource/*Observation/7da13671-470c-f0ce-d7a1-e5b2ad9ff27c*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 32,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[19].resource/*DocumentReference/11cdc9bf-0c8a-74c5-f59a-068516059aff*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 3,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[505].resource/*ImagingStudy/7da13671-470c-f0ce-55e0-f9b1db92209d*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-07",
+      "entries": 991,
+      "source_sha256": "d50c7859357de02a344785ab5ff230ee519390bfb4aee4e2d811a89abfc581fe",
+      "patient_id": "50de77f4-9851-2a48-b150-fb72d5310a2c",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 3180,
+        "warning": 4611
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 79,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 253,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 2797,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50de77f4-9851-2a48-b150-fb72d5310a2c*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 921,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/50de77f4-9851-2a48-f6a6-bd4e9a9ac365*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 69,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[6].resource/*DocumentReference/dfaf66c2-0d26-9699-4d9b-2f241000824f*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 211,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[52].resource/*Observation/50de77f4-9851-2a48-e31b-051593bab933*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 22,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[52].resource/*Observation/50de77f4-9851-2a48-e31b-051593bab933*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 199,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[52].resource/*Observation/50de77f4-9851-2a48-e31b-051593bab933*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 44,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[53].resource/*Observation/50de77f4-9851-2a48-8405-dc24bf4115bd*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 12,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[412].resource/*ImagingStudy/50de77f4-9851-2a48-287f-11e02b13828d*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-08",
+      "entries": 606,
+      "source_sha256": "756c9c593b30f3618a9903202d2d28050528f214e43d30cc2a56c9a5e024c37a",
+      "patient_id": "e3dc59f3-8137-f8fe-63ab-81011e0cc3d3",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1994,
+        "warning": 2699
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 62,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 166,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1538,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e3dc59f3-8137-f8fe-63ab-81011e0cc3d3*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 554,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/e3dc59f3-8137-f8fe-b435-c026510b3866*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 48,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[6].resource/*DocumentReference/51624eef-f2d0-2b8b-e170-53283a1c4488*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 136,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[10].resource/*Observation/e3dc59f3-8137-f8fe-c7c7-3b198b363ba7*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 132,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[18].resource/*Observation/e3dc59f3-8137-f8fe-8c77-f1b2773111fd*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 18,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[18].resource/*Observation/e3dc59f3-8137-f8fe-8c77-f1b2773111fd*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 38,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[19].resource/*Observation/e3dc59f3-8137-f8fe-c7b7-a11b35e503d3*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 3,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[522].resource/*ImagingStudy/e3dc59f3-8137-f8fe-1034-53729587e2a5*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-09",
+      "entries": 603,
+      "source_sha256": "aabe4768d42d60d05c60fbdc06086862d53cdf91f15a369bad5f4949456976d6",
+      "patient_id": "aa4ee7cf-590e-beb7-adfe-56826cc69416",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1924,
+        "warning": 2930
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 72,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 111,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1745,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/aa4ee7cf-590e-beb7-adfe-56826cc69416*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 540,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/aa4ee7cf-590e-beb7-8c0e-f11b57b35294*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 27,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[6].resource/*DocumentReference/034bbe96-bafa-5834-0d96-6c1f7c7f8fbe*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 176,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[42].resource/*Observation/aa4ee7cf-590e-beb7-94e0-6bb45d14520b*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 22,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[42].resource/*Observation/aa4ee7cf-590e-beb7-94e0-6bb45d14520b*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 170,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[42].resource/*Observation/aa4ee7cf-590e-beb7-94e0-6bb45d14520b*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 54,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[43].resource/*Observation/aa4ee7cf-590e-beb7-7d73-a0b94c7c705b*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 9,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[87].resource/*ImagingStudy/aa4ee7cf-590e-beb7-a557-b5c8005570a9*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-10",
+      "entries": 737,
+      "source_sha256": "20e049fa8ab85eae88bb4bbc84760a57a80d19a3332470d85b9fd3fa17fed003",
+      "patient_id": "56c72bfc-f95b-a94f-a144-1a7303e5d3b4",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 2443,
+        "warning": 3148
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 72,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 162,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1596,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/56c72bfc-f95b-a94f-a144-1a7303e5d3b4*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 670,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/56c72bfc-f95b-a94f-8e54-49b4364bd4a3*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 36,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[5].resource/*DocumentReference/ec81cbf3-4e76-ec73-99e3-1e64f67cf9bc*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 15,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[66].resource/*ImagingStudy/56c72bfc-f95b-a94f-7b77-554e27c451bc*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 258,
+          "message": "Unable to validate code '700016008' in system 'http://snomed.info/sct' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[66].resource/*ImagingStudy/56c72bfc-f95b-a94f-7b77-554e27c451bc*/.series[0].bodySite"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 45,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[79].resource/*MedicationRequest/56c72bfc-f95b-a94f-2192-de40acc05c54*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 243,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[91].resource/*Observation/56c72bfc-f95b-a94f-576d-a4e442ab1744*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 47,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[100].resource/*Observation/56c72bfc-f95b-a94f-72be-6fc9c0b6961e*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        }
+      }
+    },
+    {
+      "case_id": "dev-11",
+      "entries": 1688,
+      "source_sha256": "06db7dbfe42218baad31b65216c411a3209a2372819df1c73d0074b8aecb117d",
+      "patient_id": "2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 5288,
+        "warning": 6742
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 106,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 461,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 3261,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2a56f430-d46f-53d0-7ce4-1c14fc3eaa1a*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1591,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/2a56f430-d46f-53d0-8ba7-d4e5cfedc515*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 99,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/bee02b45-1cc7-31d0-77ea-ee427757eec3*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 49,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[52].resource/*MedicationRequest/2a56f430-d46f-53d0-4b8b-94a754522db9*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 487,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[60].resource/*Observation/2a56f430-d46f-53d0-edce-60c75c5e11e5*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 491,
+          "message": "Unable to validate code '{score}' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[60].resource/*Observation/2a56f430-d46f-53d0-edce-60c75c5e11e5*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 133,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[60].resource/*Observation/2a56f430-d46f-53d0-edce-60c75c5e11e5*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 60,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[144].resource/*ImagingStudy/2a56f430-d46f-53d0-8d58-a704f39daf50*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-12",
+      "entries": 520,
+      "source_sha256": "6987d493b80cb2289d726aef592aca38c18aa884267d0da219a2854a57fcc2ae",
+      "patient_id": "50f91ad9-069e-341f-a692-61c63f913bc9",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 2012,
+        "warning": 2051
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 165,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 120,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 836,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/50f91ad9-069e-341f-a692-61c63f913bc9*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 404,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/50f91ad9-069e-341f-5c77-c6c4622ffe4f*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 34,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/d59a4c3c-8e7f-60db-7a79-78760a9541b8*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 209,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[8].resource/*Observation/50f91ad9-069e-341f-83c5-bec6e31ff6a8*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 48,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[8].resource/*Observation/50f91ad9-069e-341f-83c5-bec6e31ff6a8*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 207,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[8].resource/*Observation/50f91ad9-069e-341f-83c5-bec6e31ff6a8*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 18,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[9].resource/*Observation/50f91ad9-069e-341f-bdfc-41127d3b1ede*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 6,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[352].resource/*ImagingStudy/50f91ad9-069e-341f-7e95-29e4c3014136*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-13",
+      "entries": 371,
+      "source_sha256": "6d51f6a5932288e6f284812c70c562570041bb5a799487a621943c3b7c746590",
+      "patient_id": "e27945b6-1301-8368-791e-af7e499e077f",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1369,
+        "warning": 1623
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 99,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 80,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 808,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/e27945b6-1301-8368-791e-af7e499e077f*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 299,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/e27945b6-1301-8368-8b07-d7de096e46bc*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 134,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/e27945b6-1301-8368-a430-2329ad35390a*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 27,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/e27945b6-1301-8368-a430-2329ad35390a*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 132,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/e27945b6-1301-8368-a430-2329ad35390a*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 12,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[4].resource/*Observation/e27945b6-1301-8368-b601-18081ac01511*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 22,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[17].resource/*DocumentReference/e94c9655-4b4a-d04e-5140-7b163780a29e*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 6,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[86].resource/*ImagingStudy/e27945b6-1301-8368-e516-91c4fe78396b*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-14",
+      "entries": 1301,
+      "source_sha256": "cdb6cd164add064bc6b598da30bee095141f4911804a5356c5f6179d09514c95",
+      "patient_id": "32bd03b9-e977-8b9e-cb93-8e3f5e25ad20",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 3994,
+        "warning": 5800
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 86,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 275,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 3236,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/32bd03b9-e977-8b9e-cb93-8e3f5e25ad20*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1221,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/32bd03b9-e977-8b9e-f041-bbcc90ae2f54*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 55,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/cafe4037-442e-5b8d-0ea1-56a15c108c42*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 52,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[99].resource/*MedicationRequest/32bd03b9-e977-8b9e-a5b5-51ddd8d9f362*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 371,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[121].resource/*Observation/32bd03b9-e977-8b9e-ff50-c1fc79502081*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 381,
+          "message": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[121].resource/*Observation/32bd03b9-e977-8b9e-ff50-c1fc79502081*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 76,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[123].resource/*Observation/32bd03b9-e977-8b9e-ef11-ccff86b94c18*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 43,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[187].resource/*ImagingStudy/32bd03b9-e977-8b9e-345e-bd46e3a7cb43*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-15",
+      "entries": 317,
+      "source_sha256": "9f3d29b6c100bf4b35d5d79481358db09eed6aad0e1924a61918398624e1e66e",
+      "patient_id": "185bac72-df51-5270-a4b9-82150092bfe1",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1276,
+        "warning": 1179
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 112,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 66,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 395,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/185bac72-df51-5270-a4b9-82150092bfe1*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 240,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/185bac72-df51-5270-c806-dc1384716346*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 148,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/185bac72-df51-5270-1fc9-bbc4209b156a*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 36,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/185bac72-df51-5270-1fc9-bbc4209b156a*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 148,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[3].resource/*Observation/185bac72-df51-5270-1fc9-bbc4209b156a*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 12,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[4].resource/*Observation/185bac72-df51-5270-a429-201da13a4a66*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 18,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[27].resource/*DocumentReference/4cfadf7c-6e4f-a908-c267-5eb990ec120d*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-16",
+      "entries": 4495,
+      "source_sha256": "db4f0768d917a3da8db82ad560727e633de5b6e225ec649300da900356165816",
+      "patient_id": "2561f862-3e2e-bbce-98ea-ec0f70a39ed3",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 16914,
+        "warning": 16629
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 726,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 1352,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 6482,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/2561f862-3e2e-bbce-98ea-ec0f70a39ed3*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 4077,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/2561f862-3e2e-bbce-001a-8f4b869ab6c9*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 370,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[5].resource/*DocumentReference/c5cb95c6-7aac-2387-da0e-b3705b25ffa4*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 1565,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[109].resource/*Observation/2561f862-3e2e-bbce-b25e-d820f07a792b*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 1892,
+          "message": "Unable to validate code '10*3/uL' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[109].resource/*Observation/2561f862-3e2e-bbce-b25e-d820f07a792b*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 57,
+          "message": "UCUM Codes that contain human readable annotations like {INR} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[139].resource/*Observation/2561f862-3e2e-bbce-bdd0-6d7c36e653a9*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 44,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[152].resource/*MedicationRequest/2561f862-3e2e-bbce-538b-95e58351b6b5*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 60,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[293].resource/*ImagingStudy/2561f862-3e2e-bbce-2623-90979d0c6e46*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-17",
+      "entries": 1057,
+      "source_sha256": "fdbc50e818054fcde3a6732ac2178d2196587ab9592144452951ee307ddbe482",
+      "patient_id": "a5ddf80d-3a05-2ff6-437a-2ce7bd335058",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 3185,
+        "warning": 4850
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 79,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 291,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 2935,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/a5ddf80d-3a05-2ff6-437a-2ce7bd335058*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 983,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/a5ddf80d-3a05-2ff6-bad3-34bfa20862a5*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 71,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/fd34f396-c523-c17b-1d00-0b8205492a04*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 21,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[67].resource/*ImagingStudy/a5ddf80d-3a05-2ff6-9c3a-e9457d5dcaad*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 191,
+          "message": "Unable to validate code '700016008' in system 'http://snomed.info/sct' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[67].resource/*ImagingStudy/a5ddf80d-3a05-2ff6-9c3a-e9457d5dcaad*/.series[0].bodySite"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 36,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[130].resource/*MedicationRequest/a5ddf80d-3a05-2ff6-fe75-c26fd0075748*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 181,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[157].resource/*Observation/a5ddf80d-3a05-2ff6-4209-09142e215d02*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 58,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[158].resource/*Observation/a5ddf80d-3a05-2ff6-6dc1-456dc240946e*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        }
+      }
+    },
+    {
+      "case_id": "dev-18",
+      "entries": 498,
+      "source_sha256": "4a4b2cbbedc4ef8dfb51dace0409570a6d3b220cd6eac5a0de174831e16d533f",
+      "patient_id": "4046cb40-9571-7234-a8aa-7ff924aaf70c",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 1814,
+        "warning": 2004
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 119,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 119,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 959,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/4046cb40-9571-7234-a8aa-7ff924aaf70c*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 412,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/4046cb40-9571-7234-d0a2-0bcac07164b1*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 31,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[6].resource/*DocumentReference/a93c1ec6-5404-c793-7af5-96bd7a9cb4e5*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 155,
+          "message": "Unable to validate code 'cm' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[40].resource/*Observation/4046cb40-9571-7234-bea4-a813bdcc258f*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 31,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[40].resource/*Observation/4046cb40-9571-7234-bea4-a813bdcc258f*/.value.ofType(Quantity).code"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 152,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[40].resource/*Observation/4046cb40-9571-7234-bea4-a813bdcc258f*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 13,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[41].resource/*Observation/4046cb40-9571-7234-e4e3-f7e2b8074804*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 9,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[218].resource/*ImagingStudy/4046cb40-9571-7234-3dd9-ec8c20f8d9dd*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-19",
+      "entries": 766,
+      "source_sha256": "6c3cd518fc4e2b1a32309830512a18b1280357c98a616884220813106762ba5d",
+      "patient_id": "c0e3a655-c836-082c-6b0a-65a129542197",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 2579,
+        "warning": 3389
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 85,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 124,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 1768,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/c0e3a655-c836-082c-6b0a-65a129542197*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 685,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/c0e3a655-c836-082c-ed71-1e6a9c748d7d*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 30,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[4].resource/*DocumentReference/6fc4eea2-4ecc-5871-fdb7-6c975e936edb*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 38,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[28].resource/*MedicationRequest/c0e3a655-c836-082c-3bc8-deacae6e753b*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 291,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[40].resource/*Observation/c0e3a655-c836-082c-b81f-ab6b046b3bf6*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 295,
+          "message": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[40].resource/*Observation/c0e3a655-c836-082c-b81f-ab6b046b3bf6*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 63,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[42].resource/*Observation/c0e3a655-c836-082c-4358-298c237547af*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 6,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[273].resource/*ImagingStudy/c0e3a655-c836-082c-2d26-ae07898ab445*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    },
+    {
+      "case_id": "dev-20",
+      "entries": 1822,
+      "source_sha256": "6ec5c40e8f88e10bbeaa1de48b003e60ec04f788d2e85984c5e2fa1f7228622b",
+      "patient_id": "d3af5aa4-993f-0889-491f-c8f421989d6c",
+      "status": "passed",
+      "counts_by_severity": {
+        "information": 6224,
+        "warning": 7292
+      },
+      "uncapped": true,
+      "validator_banner": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (5 days old)",
+      "errors": {},
+      "warnings": {
+        "code-invalid": {
+          "count": 89,
+          "message": "Unable to validate code without using server because: Resolved system urn:oid:2.16.840.1.113883.6.238 (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.extension[0].extension[0].value.ofType(Coding)"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "Type_Specific_Checks_DT_URL_Resolve": {
+          "count": 342,
+          "message": "No definition could be found for URL value 'https://github.com/synthetichealth/synthea'",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.identifier[0].system"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Terminology_TX_NoValid_2_CC": {
+          "count": 1,
+          "message": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#SS)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.identifier[2].type"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "UNKNOWN_CODESYSTEM": {
+          "count": 3218,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' could not be found, so the code cannot be validated",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNKNOWN_CODESYSTEM_VERSION": {
+          "count": 1,
+          "message": "A definition for CodeSystem 'urn:ietf:bcp:47' version 'null' could not be found, so the code cannot be validated. Valid versions: 2.0.1",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.communication[0].language.coding[0].system"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "UNABLE_TO_INFER_CODESYSTEM_UNKNOWN_SYSTEM": {
+          "count": 1,
+          "message": "The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.address[0].state"
+          ],
+          "operation_outcome_code": "not-found"
+        },
+        "Terminology_TX_NoValid_17": {
+          "count": 1,
+          "message": "The value provided ('MA') was not found in the value set 'USPS Two Letter Alphabetic Codes' (http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable)  (error message = The System URI could not be determined for the code 'MA' in the ValueSet 'http://hl7.org/fhir/us/core/ValueSet/us-core-usps-state|6.1.0': a definition for the CodeSystem 'https://www.usps.com/' it includes could not be found)",
+          "location": [
+            "Bundle.entry[0].resource/*Patient/d3af5aa4-993f-0889-491f-c8f421989d6c*/.address[0].state"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "http://hl7.org/fhir/StructureDefinition/DomainResource#dom-6": {
+          "count": 1742,
+          "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+          "location": [
+            "Bundle.entry[1].resource/*Encounter/d3af5aa4-993f-0889-8a76-b0637b90597e*/"
+          ],
+          "operation_outcome_code": "invariant"
+        },
+        "Terminology_TX_NoValid_13": {
+          "count": 86,
+          "message": "The Coding provided (http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient) was not found in the value set 'DocumentReference Format Code Set' (http://hl7.org/fhir/ValueSet/formatcodes|4.0.1), and a code SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable).  (error message = The provided code 'http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode#urn:ihe:iti:xds:2017:mimeTypeSufficient ('mimeType Sufficient')' was not found in the value set 'http://hl7.org/fhir/ValueSet/formatcodes|4.0.1')",
+          "location": [
+            "Bundle.entry[5].resource/*DocumentReference/13502e43-70fb-47da-3ba2-dbf6d1770370*/.content[0].format"
+          ],
+          "operation_outcome_code": "code-invalid"
+        },
+        "TERMINOLOGY_TX_WARNING": {
+          "count": 46,
+          "message": "Unable to validate code without using server because: Resolved system http://unitsofmeasure.org (v3.0.1), but the definition doesn't include any codes, so the code has not been validated",
+          "location": [
+            "Bundle.entry[27].resource/*MedicationRequest/d3af5aa4-993f-0889-e1a8-79aee91a361d*/.dosageInstruction[0].timing.repeat.periodUnit"
+          ],
+          "operation_outcome_code": "informational"
+        },
+        "All_observations_should_have_a_performer": {
+          "count": 826,
+          "message": "Best Practice Recommendation: In general, all observations should have a performer",
+          "location": [
+            "Bundle.entry[99].resource/*Observation/d3af5aa4-993f-0889-2acc-5bc38ea30f9f*/"
+          ],
+          "operation_outcome_code": "invalid"
+        },
+        "Error_validating_code_running_without_terminology_services": {
+          "count": 845,
+          "message": "Unable to validate code '%' in system 'http://unitsofmeasure.org' because the validator is running without terminology services",
+          "location": [
+            "Bundle.entry[99].resource/*Observation/d3af5aa4-993f-0889-2acc-5bc38ea30f9f*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "TYPE_SPECIFIC_CHECKS_DT_QTY_UCUM_ANNOTATIONS": {
+          "count": 64,
+          "message": "UCUM Codes that contain human readable annotations like {score} can be misleading (e.g. they are ignored when comparing units). Best Practice is not to depend on annotations in the UCUM code, so this usage should be checked",
+          "location": [
+            "Bundle.entry[101].resource/*Observation/d3af5aa4-993f-0889-f226-54cf70e33d9f*/.value.ofType(Quantity)"
+          ],
+          "operation_outcome_code": "business-rule"
+        },
+        "Terminology_TX_ValueSet_NotFound": {
+          "count": 30,
+          "message": "ValueSet 'http://www.rsna.org/RadLex_Playbook.aspx' not found",
+          "location": [
+            "Bundle.entry[493].resource/*ImagingStudy/d3af5aa4-993f-0889-7ace-d803ee316224*/.procedureCode[0]"
+          ],
+          "operation_outcome_code": "code-invalid"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "experiment": 5,
+  "data_split": "test",
+  "input": "unmodified original Synthea FHIR R4 Bundles",
+  "source_archive_sha256": "171d47ce7583069da5b86d2b9c9511d02c6c2dd8d368c8caddf91e7c82779c89",
+  "manifest_sha256": "113022d955126a3a4854511d2d3f05fd179f6980ffe5ce493a52aca902f2ca19",
+  "auditor_source_sha256": "bfe81a4c9d4d57f77f200d27cafd753c60bbae91b74e88119d60e3127e7dd44b",
+  "environment": {
+    "os": "27.2.1",
+    "model": "Mac14,7",
+    "architecture": "arm64",
+    "cpu": "Apple M2",
+    "logical_cpu_count": 8,
+    "ram_bytes": 8589934592,
+    "python": "CPython 3.9.6",
+    "power_source_before_run": "Now drawing from 'AC Power'"
+  },
+  "started_utc": "2026-12-02T00:38:21.160464+00:00",
+  "ended_utc": "2026-12-02T00:38:33.252904+00:00",
+  "selection": {
+    "eligible_original_bundles": 80,
+    "sort": "By number of entries with a resource, then raw JSON byte count, then patient ID.",
+    "one_based_rank_ranges": {
+      "small": [
+        1,
+        5
+      ],
+      "medium": [
+        38,
+        42
+      ],
+      "large": [
+        76,
+        80
+      ]
+    }
+  },
+  "protocol": {
+    "warmups_per_bundle": 3,
+    "timed_repetitions_per_bundle": 10,
+    "total_timed_runs": 150,
+    "order": "Single Python process. After all warmups, each round runs every fixture once in shuffled order.",
+    "shuffle_seed": 7400,
+    "timed_work": "Start immediately before json.loads(raw bytes). Run audit_bundle, construct the FHIR R4 OperationOutcome, and serialize it with json.dumps before stopping the timer.",
+    "excluded_work": "Reading or decompressing files, process startup, printing to stdout, browser work and external validation.",
+    "p95": "Inclusive linear-interpolated empirical percentile of the 50 individual timings in each tier.",
+    "bytes": "Uncompressed original JSON. Decimal MB = bytes / 1,000,000."
+  },
+  "tier_results": {
+    "small": {
+      "bundle_count": 5,
+      "resource_count": {
+        "min": 196,
+        "median": 298,
+        "max": 338
+      },
+      "bundle_bytes": {
+        "min": 538828,
+        "median": 884693,
+        "max": 1118008
+      },
+      "timed_run_count": 50,
+      "mean_ms": 3.4775642,
+      "p95_ms": 5.149981400000001
+    },
+    "medium": {
+      "bundle_count": 5,
+      "resource_count": {
+        "min": 700,
+        "median": 709,
+        "max": 720
+      },
+      "bundle_bytes": {
+        "min": 2201114,
+        "median": 2419485,
+        "max": 2838834
+      },
+      "timed_run_count": 50,
+      "mean_ms": 9.96135582,
+      "p95_ms": 11.870242150000001
+    },
+    "large": {
+      "bundle_count": 5,
+      "resource_count": {
+        "min": 5924,
+        "median": 9263,
+        "max": 11472
+      },
+      "bundle_bytes": {
+        "min": 16840530,
+        "median": 26587718,
+        "max": 32225968
+      },
+      "timed_run_count": 50,
+      "mean_ms": 151.3408375,
+      "p95_ms": 207.4310984
+    }
+  },
+  "bundles": [
+    {
+      "tier": "small",
+      "fixture_id": "small-01",
+      "test_split_rank_by_resource_count": 1,
+      "patient_id": "2f41e489-8f66-3628-d4b9-f9b670e495c4",
+      "source_bundle": "Brain142_Smith67_2f41e489-8f66-3628-d4b9-f9b670e495c4.json",
+      "bundle_sha256": "7e6a8f2fd272e8c62269efde4feae9e3742a6b2dca227bd03738f94a43ed6907",
+      "resource_count": 196,
+      "bundle_bytes": 538828,
+      "observation_count": 102,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 2.3417875,
+      "p95_ms": 3.36179565
+    },
+    {
+      "tier": "small",
+      "fixture_id": "small-02",
+      "test_split_rank_by_resource_count": 2,
+      "patient_id": "45737bd5-f05a-0e87-e56d-1e01b12b3b53",
+      "source_bundle": "Chas63_Dibbert990_45737bd5-f05a-0e87-e56d-1e01b12b3b53.json",
+      "bundle_sha256": "f999b6fbb424329a3ae473ce25e5b5750ea2e989e746cdec26bd5e05816922e0",
+      "resource_count": 237,
+      "bundle_bytes": 660731,
+      "observation_count": 114,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 2.7369708999999998,
+      "p95_ms": 3.07587325
+    },
+    {
+      "tier": "small",
+      "fixture_id": "small-03",
+      "test_split_rank_by_resource_count": 3,
+      "patient_id": "4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4",
+      "source_bundle": "Blaine377_Stoltenberg489_4ead5b72-27dc-7f5a-b3d5-a91cb1e744b4.json",
+      "bundle_sha256": "f5439007d07155546f7dda3cc8601e5867b3fb1613ab7b4d5169fa963010031d",
+      "resource_count": 298,
+      "bundle_bytes": 1108173,
+      "observation_count": 91,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 4.4597709000000005,
+      "p95_ms": 5.89277065
+    },
+    {
+      "tier": "small",
+      "fixture_id": "small-04",
+      "test_split_rank_by_resource_count": 4,
+      "patient_id": "490a1eec-55b2-2b28-f610-fac68d703ce8",
+      "source_bundle": "Landon622_Labadie908_490a1eec-55b2-2b28-f610-fac68d703ce8.json",
+      "bundle_sha256": "2fe9ee6be440d8a4cdda0934e9bf4bf3cc0d8ac132b3bf0dcba1d6b2166ccabb",
+      "resource_count": 300,
+      "bundle_bytes": 1118008,
+      "observation_count": 91,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 4.1813332999999995,
+      "p95_ms": 4.8605936
+    },
+    {
+      "tier": "small",
+      "fixture_id": "small-05",
+      "test_split_rank_by_resource_count": 5,
+      "patient_id": "bee78750-70e4-61ba-af57-9a5f0f3586eb",
+      "source_bundle": "Lauretta754_Grant908_bee78750-70e4-61ba-af57-9a5f0f3586eb.json",
+      "bundle_sha256": "13de427252171c606c42e85be4776d7ed908135394770945d6350074a2c74f59",
+      "resource_count": 338,
+      "bundle_bytes": 884693,
+      "observation_count": 164,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 3.6679584,
+      "p95_ms": 3.91164565
+    },
+    {
+      "tier": "medium",
+      "fixture_id": "medium-01",
+      "test_split_rank_by_resource_count": 38,
+      "patient_id": "42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf",
+      "source_bundle": "Lekisha909_Danyelle408_Borer986_42c98fed-6a09-98fe-b6fc-c3b2b5cc78cf.json",
+      "bundle_sha256": "c13e86cb9b83ff674e93386cd969ab623c3ca3a6abaff6b30f51a50a841c7510",
+      "resource_count": 700,
+      "bundle_bytes": 2686975,
+      "observation_count": 155,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 10.312429199999999,
+      "p95_ms": 11.4672709
+    },
+    {
+      "tier": "medium",
+      "fixture_id": "medium-02",
+      "test_split_rank_by_resource_count": 39,
+      "patient_id": "157a7ab0-f465-4d45-8e83-4bc923faba0d",
+      "source_bundle": "Arron144_Spinka232_157a7ab0-f465-4d45-8e83-4bc923faba0d.json",
+      "bundle_sha256": "d64dd89c162eeb6766533e03a9c89e09981bdcd8a590943007e2a038eae853df",
+      "resource_count": 705,
+      "bundle_bytes": 2201114,
+      "observation_count": 298,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 9.3052209,
+      "p95_ms": 11.697066849999999
+    },
+    {
+      "tier": "medium",
+      "fixture_id": "medium-03",
+      "test_split_rank_by_resource_count": 40,
+      "patient_id": "d4176827-ad55-7702-dec3-38d3207a8ed9",
+      "source_bundle": "Yuette836_Prosacco716_d4176827-ad55-7702-dec3-38d3207a8ed9.json",
+      "bundle_sha256": "1589334e3f56cc792262a1ff7121ba0b84949771721c2f1a5042a039ef8532c5",
+      "resource_count": 709,
+      "bundle_bytes": 2838834,
+      "observation_count": 89,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 10.6439915,
+      "p95_ms": 12.768279099999999
+    },
+    {
+      "tier": "medium",
+      "fixture_id": "medium-04",
+      "test_split_rank_by_resource_count": 41,
+      "patient_id": "d219a50e-31ae-7837-d092-933a508cc9fc",
+      "source_bundle": "Mei233_Dyan186_Hodkiewicz467_d219a50e-31ae-7837-d092-933a508cc9fc.json",
+      "bundle_sha256": "70d510a9488f5355a7e52d34ebaa9b81ce0ff939d2fd9d64d53b108b5cbb0ac8",
+      "resource_count": 711,
+      "bundle_bytes": 2419485,
+      "observation_count": 247,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 9.688958300000001,
+      "p95_ms": 10.7141231
+    },
+    {
+      "tier": "medium",
+      "fixture_id": "medium-05",
+      "test_split_rank_by_resource_count": 42,
+      "patient_id": "5ba486ef-8165-126d-a3bb-6077d8d9498a",
+      "source_bundle": "Michale231_O'Connell601_5ba486ef-8165-126d-a3bb-6077d8d9498a.json",
+      "bundle_sha256": "76acd7f2c0c11728a232cfbd06471251faf516c378fab1f6b12ce8da33a5da38",
+      "resource_count": 720,
+      "bundle_bytes": 2393821,
+      "observation_count": 294,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 9.8561792,
+      "p95_ms": 11.09495625
+    },
+    {
+      "tier": "large",
+      "fixture_id": "large-01",
+      "test_split_rank_by_resource_count": 76,
+      "patient_id": "9ab952b0-16a8-2973-2753-3b8c5cf6a5e6",
+      "source_bundle": "Aleta47_Spencer878_9ab952b0-16a8-2973-2753-3b8c5cf6a5e6.json",
+      "bundle_sha256": "e2da39d5f31755d8d5c3f885c979baa39230a837d6b59624b041b2f95bb6c1cf",
+      "resource_count": 5924,
+      "bundle_bytes": 16840530,
+      "observation_count": 2133,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 79.8534126,
+      "p95_ms": 86.85659390000001
+    },
+    {
+      "tier": "large",
+      "fixture_id": "large-02",
+      "test_split_rank_by_resource_count": 77,
+      "patient_id": "2163d940-1786-5e9d-0b7b-7ceaa8dec213",
+      "source_bundle": "Eduardo902_Senger904_2163d940-1786-5e9d-0b7b-7ceaa8dec213.json",
+      "bundle_sha256": "2c9b883b353cd197c65f9c122851605879497f7fcbea068d5e199b5cba4be759",
+      "resource_count": 9155,
+      "bundle_bytes": 26587718,
+      "observation_count": 3999,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 151.23738319999998,
+      "p95_ms": 156.0816811
+    },
+    {
+      "tier": "large",
+      "fixture_id": "large-03",
+      "test_split_rank_by_resource_count": 78,
+      "patient_id": "ad9e91e7-2bdc-eeae-7052-65d3aeb811da",
+      "source_bundle": "Louetta798_Opal236_Roberts511_ad9e91e7-2bdc-eeae-7052-65d3aeb811da.json",
+      "bundle_sha256": "359f62a03a84e6777ece713d744af9d1ef32f2295c825facca189e510c2f9085",
+      "resource_count": 9263,
+      "bundle_bytes": 25936780,
+      "observation_count": 3866,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 149.0106501,
+      "p95_ms": 164.12884375
+    },
+    {
+      "tier": "large",
+      "fixture_id": "large-04",
+      "test_split_rank_by_resource_count": 79,
+      "patient_id": "9bcae05d-d7d3-9414-01d5-2f83c6d45e82",
+      "source_bundle": "Eloise59_Yvonne357_Heller342_9bcae05d-d7d3-9414-01d5-2f83c6d45e82.json",
+      "bundle_sha256": "db237cd5729ce8cdcb18cfc311c362be6177613b7c48d375ef644568ee79e0f0",
+      "resource_count": 10714,
+      "bundle_bytes": 31203298,
+      "observation_count": 3925,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 185.13667919999997,
+      "p95_ms": 206.97819185
+    },
+    {
+      "tier": "large",
+      "fixture_id": "large-05",
+      "test_split_rank_by_resource_count": 80,
+      "patient_id": "97983629-5546-c21b-9e5a-3b72e7ea4ce3",
+      "source_bundle": "Treva754_Schmidt332_97983629-5546-c21b-9e5a-3b72e7ea4ce3.json",
+      "bundle_sha256": "322c2c98d337f9de6343098a6c436fcbb37e92b266ef80824920826031e9e8f4",
+      "resource_count": 11472,
+      "bundle_bytes": 32225968,
+      "observation_count": 4459,
+      "expected_finding_count": 0,
+      "timed_run_count": 10,
+      "mean_ms": 191.4660624,
+      "p95_ms": 214.33490625
+    }
+  ],
+  "raw_timings_file": "experiment-5-timings.jsonl",
+  "raw_timings_sha256": "e1b1f9cc88e6e19dd50f58b361dd2a80c11c437be706abd8ae6f43b63cca0ef4"
+}

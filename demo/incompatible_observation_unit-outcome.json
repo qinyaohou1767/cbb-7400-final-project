@@ -1,0 +1,1 @@
+{"resourceType":"OperationOutcome","issue":[{"severity":"warning","code":"value","details":{"text":"LOINC 2339-0 is a mass concentration, but UCUM 'cm' measures length."},"diagnostics":"Check the original result and its unit before correcting the coding or the number.","expression":["Bundle.entry[351].resource.value.code"]}]}
