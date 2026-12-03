@@ -33,7 +33,7 @@ class AuditHandler(BaseHTTPRequestHandler):
         try:
             self.wfile.write(body)
         except (BrokenPipeError, ConnectionResetError):
-            # The browser can cancel a request when the user selects another file.
+
             pass
 
     def send_json(self, status, payload):

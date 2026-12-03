@@ -39,7 +39,7 @@ let uploadLimit = null;
 fetch("/api/config")
   .then(response => response.ok ? response.json() : null)
   .then(config => { if (config) uploadLimit = config.max_bundle_bytes; })
-  .catch(() => { /* The audit endpoint also enforces the limit. */ });
+  .catch(() => {  });
 
 function clearResults() {
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);

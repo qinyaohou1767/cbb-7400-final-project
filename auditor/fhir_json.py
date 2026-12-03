@@ -6,7 +6,7 @@ import json
 
 def loads(source):
     def reject_constant(value):
-        # Python accepts these JavaScript constants by default; JSON and FHIR do not.
+
         raise json.JSONDecodeError(f"Non-finite number {value} is not valid JSON", value, 0)
 
     return json.loads(source, parse_float=Decimal, parse_constant=reject_constant)

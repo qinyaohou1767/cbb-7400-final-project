@@ -97,7 +97,7 @@ def stage(scratch, prior_staged):
     jobs, rows = {}, []
     prior_inputs = historical_staged_inputs(prior_staged)
     prior_used = set()
-    # Stage the largest inputs first so that the most expensive batches can run first.
+
     labels.sort(key=lambda case: patients[case["patient_id"]]["bundle_entry_count"], reverse=True)
     with ZipFile(archive_path) as archive:
         for case in labels:
@@ -123,8 +123,8 @@ def stage(scratch, prior_staged):
                     prior_after = prior_inputs[f"{case_id}--after.json"]
                     after_bytes = prior_after.read_bytes()
                     prior_used.add(prior_after.name)
-                # Reverse the recorded edits in memory to check all cached fields against the
-                # frozen original, including the Decimal representation. Java sees the staged bytes.
+
+
                 before = loads(before_bytes)
                 for edit in case["changes"]:
                     parent, key = patch_parent(before, edit["path"])
@@ -193,7 +193,7 @@ def validate(batch_id, batch, args):
                f"-Duser.home={args.java_home}", "-jar", str(args.validator), *FLAGS,
                "-ig", str(args.us_core), "-ig", str(DEFINITIONS),
                "-output-style", "compact", "-output", str(output), *batch]
-    # Reuse completed outputs in the same scratch directory if an interrupted run resumes.
+
     signature = sha256(json.dumps([command, {p: digest(Path(p)) for p in batch}],
                                   sort_keys=True).encode()).hexdigest()
     completed = stem.with_suffix(".sha256")

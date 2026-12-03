@@ -128,8 +128,8 @@ def main():
                     group_key=(split,control['patient_id'],ra.get('effectiveDateTime'),
                                ra.get('encounter',{}).get('reference'),tuple(inbound_a),tuple(inbound_b))
                     if group_key not in groups:
-                        # Compare all common analytes in the linked report pair,
-                        # including source results that did not trigger alerts.
+
+
                         overlap=[]
                         for ia in inbound_a:
                             for ib in inbound_b:

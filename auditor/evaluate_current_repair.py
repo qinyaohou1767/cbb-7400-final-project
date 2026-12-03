@@ -73,7 +73,7 @@ def repair_policy_checks(rows):
 
 
 def _evidence_name(path):
-    # pathlib.is_relative_to is unavailable in Python 3.8, used on some machines.
+
     try:
         return str(path.relative_to(ROOT))
     except ValueError:

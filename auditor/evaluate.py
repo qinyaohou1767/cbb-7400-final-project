@@ -194,8 +194,8 @@ def evaluate(data_dir, split="development"):
                 if split == "development":
                     suffix = case["case_id"].rsplit("-", 1)[1]
                     saved = load_bundle(data_dir / group / VARIANT_FILES[suffix])
-                    # Compare independently of object key order while retaining
-                    # the Decimal exponents preserved by the FHIR serializer.
+
+
                     preserved = lambda value: json.loads(dumps_fhir(value), parse_float=lambda token: ("decimal", token))
                     if preserved(saved) != preserved(variant):
                         raise ValueError(f"Saved development variant differs from its patch for {case['case_id']}.")

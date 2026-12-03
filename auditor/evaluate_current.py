@@ -120,7 +120,7 @@ def apply_case(raw, case):
                 del parent[key]
             else:
                 raise ValueError("Unsupported or ineffective patch.")
-    # The JSON actually passed into detection must preserve all decimal tuples.
+
     serialized = dumps_fhir(variant)
     restored = loads_fhir(serialized)
     if exact(restored) != exact(variant):
@@ -251,7 +251,7 @@ def run(split, output_dir, benchmark=False):
     if len(patients) != manifest["split"]["counts"][split]:
         raise ValueError("Unexpected source patient count.")
     patient_index = {p["patient_id"]: p for p in patients}
-    # Read the original labels without regenerating their historical selection.
+
     frozen_paths = [DATA_DIR / ("development_cases.jsonl" if split == "development" else "test_cases.jsonl"),
                     DATA_DIR / "experiment-7" / f"{split}-cases.jsonl"]
     frozen = []
@@ -264,8 +264,8 @@ def run(split, output_dir, benchmark=False):
     if label_hashes[str(frozen_paths[0].relative_to(ROOT))] != metadata["sha256"]:
         raise ValueError("Frozen base labels differ from manifest.")
     historical = loads_fhir((DATA_DIR / "experiment-7" / f"{split}-results.json").read_bytes())
-    # The historical file has no label hash. Independently assert its selection
-    # and exact edits against the archived case_results, rather than old code hashes.
+
+
     old_cases = {r["case_id"]: r for r in historical["case_results"]}
     extended = frozen[metadata["case_count"]:]
     if (len(frozen) != 10 * PER_CATEGORY[split] or len(extended) != 7 * PER_CATEGORY[split]
@@ -400,7 +400,7 @@ def main():
     except (ValueError, OSError, KeyError, IndexError) as exc:
         parser.error(str(exc))
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    # Serialize all outputs before committing them; no partial result on data errors.
+
     rendered = ["".join(dumps_fhir(case) + "\n" for case in cases), dumps_fhir(result) + "\n",
                 "".join(json.dumps(row) + "\n" for row in timings)]
     for path, content in zip(paths, rendered):

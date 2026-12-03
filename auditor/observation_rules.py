@@ -91,7 +91,7 @@ def _freeze(value):
         return ("array", tuple(_freeze(item) for item in value))
     if isinstance(value, Decimal):
         return ("decimal", value.as_tuple())
-    # bool must stay distinct from int because Python otherwise treats True == 1.
+
     return (type(value).__name__, value)
 
 

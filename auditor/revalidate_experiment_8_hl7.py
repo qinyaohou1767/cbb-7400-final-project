@@ -180,7 +180,7 @@ def parse_outcomes(path, sources, version):
 
 
 def batches(jobs, bounded):
-    # Limit the number of issues retained by each Java process during rendering.
+
     current, entries = [], 0
     for file in sorted(jobs, key=lambda path: jobs[path]["entries"], reverse=True):
         size = jobs[file]["entries"]
@@ -336,8 +336,8 @@ def main():
             reports.update(future.result())
             print(f"Completed extended screening batch {futures[future]}/{len(retry_batches)}.", flush=True)
         detailed = unresolved(jobs, reports)
-        # Recheck the smallest complete pair from each error class to recover
-        # diagnostics beyond the limit without choosing based on error counts.
+
+
         smallest = {}
         for job in sorted(jobs.values(), key=lambda item: (item["entries"], item.get("case_id", ""))):
             if "category" in job:

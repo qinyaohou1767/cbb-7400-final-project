@@ -23,7 +23,7 @@ UUID_URN = re.compile(r"urn:uuid:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", r
 LOINC_SYSTEM = "http://loinc.org"
 UCUM_SYSTEM = "http://unitsofmeasure.org"
 BLOOD_GLUCOSE_MASS_CONCENTRATION = "2339-0"
-# Explicitly scoped to common UCUM length units. Other unit codes are outside this rule's coverage.
+
 UCUM_LENGTH_UNITS = frozenset({"m", "cm", "mm", "km", "um", "nm", "[in_i]", "[ft_i]"})
 RXNORM_SYSTEM = "http://www.nlm.nih.gov/research/umls/rxnorm"
 RXNORM_CODES = Path(__file__).with_name("data") / "rxnorm-rxcuis.txt.gz"
