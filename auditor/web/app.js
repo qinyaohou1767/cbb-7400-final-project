@@ -15,22 +15,25 @@ const findingsList = document.querySelector("#findings");
 const download = document.querySelector("#download-outcome");
 
 const ruleNames = {
-  invalid_observation_status: "无效状态",
-  broken_patient_reference: "断开的患者引用",
-  incompatible_observation_unit: "不相容单位",
-  missing_medication_rxnorm: "缺少 RxNorm 编码",
-  unknown_medication_rxcui: "未识别的 RxCUI",
-  broken_medication_reference: "断开的药物引用",
-  wrong_medication_reference_target: "药物引用目标类型错误",
-  missing_encounter_status: "缺少就诊状态",
-  missing_encounter_class: "缺少就诊类别",
-  reversed_encounter_period: "就诊起止时间颠倒",
-  missing_observation_loinc: "实验室结果缺少 LOINC 编码",
-  duplicate_observation: "疑似重复的 Observation",
-  implausible_observation_value: "不合理的血糖负值",
+  invalid_observation_status: "Invalid Observation status",
+  broken_patient_reference: "Broken Patient reference",
+  incompatible_observation_unit: "Incompatible glucose unit",
+  missing_medication_rxnorm: "Missing RxNorm code",
+  unknown_medication_rxcui: "Unrecognized RxCUI",
+  broken_medication_reference: "Broken Medication reference",
+  wrong_medication_reference_target: "Incorrect Medication reference target type",
+  missing_encounter_status: "Missing Encounter status",
+  missing_encounter_class: "Missing Encounter class",
+  reversed_encounter_period: "Encounter ends before it starts",
+  missing_observation_loinc: "Laboratory result missing a LOINC code",
+  duplicate_observation: "Possible duplicate Observation",
+  implausible_observation_value: "Implausible negative glucose value",
 };
-const severityNames = { error: "错误", warning: "警告" };
-const number = new Intl.NumberFormat("zh-CN");
+const severityNames = { error: "Error", warning: "Warning" };
+const number = new Intl.NumberFormat("en-US");
+const bytes = new Intl.NumberFormat("en-US", { style: "unit", unit: "byte", unitDisplay: "long" });
+const defaultFileName = fileName.textContent;
+const defaultFileMeta = fileMeta.textContent;
 let selectedFile = null;
 let activeRequest = null;
 let downloadUrl = null;
@@ -65,8 +68,8 @@ function chooseFile(file) {
   uploadError.hidden = true;
   status.textContent = "";
   runButton.disabled = !file;
-  fileName.textContent = file ? file.name : "选择或拖入 Bundle JSON";
-  fileMeta.textContent = file ? `${number.format(file.size)} 字节` : "文件在这台 Mac 上处理";
+  fileName.textContent = file ? file.name : defaultFileName;
+  fileMeta.textContent = file ? bytes.format(file.size) : defaultFileMeta;
 }
 
 function appendField(container, label, value, asCode = false) {
@@ -106,10 +109,10 @@ function findingCard(finding, index) {
 
   const body = document.createElement("dl");
   body.className = "finding-body";
-  appendField(body, "原因", finding.explanation);
-  appendField(body, "复核建议", finding.review_action);
+  appendField(body, "Explanation", finding.explanation);
+  appendField(body, "Suggested review", finding.review_action);
   if (finding.resource_full_url || finding.resource_id) {
-    appendField(body, "资源标识", finding.resource_full_url || finding.resource_id, true);
+    appendField(body, "Resource identifier", finding.resource_full_url || finding.resource_id, true);
   }
   card.append(summary, body);
   return card;
@@ -157,14 +160,14 @@ runButton.addEventListener("click", async () => {
   clearResults();
   uploadError.hidden = true;
   if (uploadLimit && file.size > uploadLimit) {
-    showError(`文件超过 ${number.format(uploadLimit / 1024 ** 2)} MiB 的本地上传上限。`);
+    showError(`The file exceeds the ${number.format(uploadLimit / 1024 ** 2)} MiB upload limit.`);
     return;
   }
 
   const controller = new AbortController();
   activeRequest = controller;
   runButton.disabled = true;
-  status.textContent = "正在检查…";
+  status.textContent = "Running audit…";
   results.setAttribute("aria-busy", "true");
   try {
     const response = await fetch("/api/audit", {
@@ -176,16 +179,17 @@ runButton.addEventListener("click", async () => {
     const data = await response.json();
     if (controller !== activeRequest) return;
     if (!response.ok) {
-      showError(data.error || "审计请求失败，请重试。");
+      showError(data.error || "The audit request failed. Please try again.");
       status.textContent = "";
       return;
     }
     renderResult(data, file);
-    status.textContent = `检查完成，${number.format(data.findings.length)} 条告警。`;
+    const findingCount = data.findings.length;
+    status.textContent = `Audit complete. ${number.format(findingCount)} ${findingCount === 1 ? "finding" : "findings"}.`;
   } catch (error) {
     if (controller === activeRequest && error.name !== "AbortError") {
       clearResults();
-      showError("无法完成审计。请确认本地服务已启动后重试。");
+      showError("The audit could not be completed. Make sure the local server is running and try again.");
       status.textContent = "";
     }
   } finally {

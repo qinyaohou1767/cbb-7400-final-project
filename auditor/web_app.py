@@ -46,42 +46,42 @@ class AuditHandler(BaseHTTPRequestHandler):
             return
         asset = ASSETS.get(path)
         if asset is None:
-            self.send_json(404, {"error": "未找到页面。"})
+            self.send_json(404, {"error": "Page not found."})
             return
         filename, content_type = asset
         self.send_body(200, (WEB_DIR / filename).read_bytes(), content_type)
 
     def do_POST(self):
         if urlsplit(self.path).path != "/api/audit":
-            self.send_json(404, {"error": "未找到审计接口。"})
+            self.send_json(404, {"error": "Audit endpoint not found."})
             return
         if self.headers.get_content_type() != "application/json":
-            self.send_json(415, {"error": "请选择 JSON 格式的 FHIR Bundle。"})
+            self.send_json(415, {"error": "Choose a FHIR Bundle in JSON format."})
             return
         try:
             length = int(self.headers.get("Content-Length", ""))
         except ValueError:
-            self.send_json(411, {"error": "无法读取文件大小，请重新选择文件。"})
+            self.send_json(411, {"error": "Could not determine the file size. Choose the file again."})
             return
         if length > MAX_BUNDLE_BYTES:
-            self.send_json(413, {"error": "文件超过 50 MiB 的本地上传上限。"})
+            self.send_json(413, {"error": f"The file exceeds the {MAX_BUNDLE_BYTES // (1024 ** 2)} MiB upload limit."})
             return
         if length <= 0:
-            self.send_json(400, {"error": "文件为空，请选择有效的 Bundle。"})
+            self.send_json(400, {"error": "The file is empty. Choose a valid FHIR Bundle."})
             return
 
         try:
             bundle = loads_fhir(self.rfile.read(length))
         except json.JSONDecodeError as exc:
-            self.send_json(400, {"error": f"无法解析 JSON。请检查第 {exc.lineno} 行、第 {exc.colno} 列。"})
+            self.send_json(400, {"error": f"Could not parse JSON. Check line {exc.lineno}, column {exc.colno}."})
             return
         except (UnicodeDecodeError, RecursionError):
-            self.send_json(400, {"error": "无法读取此 JSON 文件。请检查文件编码和结构。"})
+            self.send_json(400, {"error": "Could not read the JSON file. Check its encoding and structure."})
             return
         try:
             findings = audit_bundle(bundle)
         except ValueError as exc:
-            self.send_json(422, {"error": f"文件无法作为 FHIR Bundle 审计。{exc}"})
+            self.send_json(422, {"error": f"Could not audit this file as a FHIR Bundle. {exc}"})
             return
 
         resources = [entry["resource"] for entry in bundle.get("entry", []) if "resource" in entry]
